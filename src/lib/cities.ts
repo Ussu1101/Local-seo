@@ -15,7 +15,6 @@ export interface CityRecord {
   Top_Issue_2: string;
   Top_Issue_3: string;
   Neighborhoods: string;
-  Sources: string;
 }
 
 export const ALL_CITIES = cities as unknown as CityRecord[];
