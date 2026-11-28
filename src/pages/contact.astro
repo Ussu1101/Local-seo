@@ -7,7 +7,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import { CONTACT } from '../data/site';
 import { buildGraph } from '../lib/schema';
 
-const title = 'Contact Us — Vinyl Siding Repair & Partial Replacement in Michigan';
+const title = 'Contact Us — Vinyl Siding Repair & Partial Replacement';
 const description = 'Contact Vinyl Siding Repair by phone: (888) 555-0147, Mon–Sat. No online form — phone is the only way to book a repair-first inspection.';
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/contact/', origin).href;
@@ -33,7 +33,7 @@ const jsonld = buildGraph({
     <li><strong>Phone:</strong> <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a></li>
     <li><strong>Address:</strong> {CONTACT.address}</li>
     <li><strong>Hours:</strong> Mon–Sat</li>
-    <li><strong>Service area:</strong> 110 cities across Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe and Lenawee counties — <a href="/service-areas/">see all service areas</a>.</li>
+    <li><strong>Service area:</strong> 1,155 cities across Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado and Texas — <a href="/service-areas/">see all service areas</a>.</li>
   </ul>
 
   <SectionHeading kicker="Before you call" heading="What to have ready when you call" />

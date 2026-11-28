@@ -4,6 +4,8 @@ import faqs from '../data/faqs.json';
 import steps from '../data/steps.json';
 import services from '../data/services.json';
 import cities from '../data/cities.json';
+import stories from '../data/homeowner-stories.json';
+import BeforeAfter from '../components/BeforeAfter.astro';
 import { CONTACT, HERO_IMAGE, HERO_ALT } from '../data/site';
 import { buildGraph } from '../lib/schema';
 import Header from '../components/Header.astro';
@@ -23,8 +25,8 @@ const SERVICE_LINKS = [
 ];
 
 // SEO strings below are unchanged from the original page.
-const title = "Vinyl Siding Repair & Partial Replacement in Michigan — Homepage";
-const description = "Michigan vinyl siding repair and partial replacement: cracked, warped and loose panels, panel matching for faded and discontinued profiles, wood rot behind siding, soffit, fascia and J-channel repair. Serving Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe and Lenawee counties.";
+const title = "Vinyl Siding Repair & Partial Replacement — Homepage";
+const description = "Vinyl siding repair and partial replacement across 8 states: cracked, warped and loose panels, panel matching for faded and discontinued profiles, wood rot behind siding, soffit, fascia and J-channel repair. Serving 1,155 cities in Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado and Texas.";
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const jsonld = buildGraph({
   origin, url: new URL('/', origin).href, title, description, faqs, steps, services,
@@ -35,8 +37,8 @@ const jsonld = buildGraph({
 <Header />
 
 <Hero
-  title="Vinyl Siding Repair &amp; Partial Replacement in Michigan"
-  sub="Cracked, warped & loose panels — repaired or partially replaced, matched to your faded or discontinued profile, with the wood behind the wall checked on every job."
+  title="Vinyl Siding Repair &amp; Partial Replacement"
+  sub="Cracked, warped & loose panels — repaired or partially replaced, matched to your faded or discontinued profile, with the wood behind the wall checked on every job. Repair-first across 8 states and 1,155 cities."
   image={HERO_IMAGE}
   imageAlt={HERO_ALT}
   caption="Clean beige vinyl siding on a home — the finish a repair should match"
@@ -46,7 +48,7 @@ const jsonld = buildGraph({
   secondaryCtaHref="#process"
 />
 <div class="proof"><div class="wrap">
-<span>Repair only — not full re-siding</span><span>Small jobs welcome</span><span>110 cities · 7 counties</span><span>Mon–Sat</span>
+<span>Repair only — not full re-siding</span><span>Small jobs welcome</span><span>1,155 cities · 8 states</span><span>Mon–Sat</span>
 </div></div>
 
 <main id="main">
@@ -62,12 +64,12 @@ const jsonld = buildGraph({
 <span class="chip">Discontinued-profile matching</span>
 <span class="chip">Rot checked on every open wall</span>
 <span class="chip">HOA &amp; pre-sale inspection repairs</span>
-<span class="chip">110 cities · 7 counties</span>
+<span class="chip">1,155 cities · 8 states</span>
 </div>
 <div class="takeaways"><h3>Key takeaways</h3>
 <ul class="tight">
 <li><strong>Repair beats replacement when damage is local.</strong> If the wall behind is sound and a matching profile can be sourced or harvested, a spot repair or one-elevation partial replacement is the right scope — not a full re-side.</li>
-<li><strong>Freeze-thaw is the #1 panel killer here.</strong> Vinyl turns brittle in extreme cold; a hairline crack becomes a failed panel in one season. Nails driven tight — no dime-width (1/16″) gap — buckle panels when they expand.</li>
+<li><strong>Freeze-thaw is the #1 panel killer in Michigan and other freeze-thaw states.</strong> Vinyl turns brittle in extreme cold; a hairline crack becomes a failed panel in one season. Nails driven tight — no dime-width (1/16″) gap — buckle panels when they expand.</li>
 <li><strong>The panel is not the whole job.</strong> Panels do not rot — the wood behind them does. Every opened wall gets a sheathing, OSB, house-wrap, and flashing check before the new panel locks in.</li>
 <li><strong>Matching is a process, not a hope:</strong> profile, exposure, and thickness measured from a sample; fade handled by donor-panel harvesting from a hidden wall; partial jobs end at an outside corner so the seam does not show mid-wall.</li>
 </ul></div>
@@ -122,7 +124,7 @@ const jsonld = buildGraph({
 <div class="wrap">
 <p class="kicker">Repair cost — by scope</p>
 <h2>How Much Does Vinyl Siding Repair Cost?</h2>
-<p class="lede">Ranges below are published local contractor figures (NEXT Exteriors, verified 25 Nov 2026), shown by scope so you can place your job before you call. They are planning ranges, not a quote — your price is fixed after inspection, in writing.</p>
+<p class="lede">Ranges below are published Southeast Michigan contractor figures (NEXT Exteriors, verified 25 Nov 2026), shown by scope so you can place your job before you call. They are planning ranges, not a quote — and not national prices — your price is fixed after inspection, in writing.</p>
 <div class="twrap"><table>
 <tr><th>Scope</th><th>Published range</th><th>What drives it</th></tr>
 <tr><td>Single panel replacement</td><td><strong>$150–$300</strong></td><td>Profile availability, story height, fade-matching method</td></tr>
@@ -131,7 +133,6 @@ const jsonld = buildGraph({
 <tr><td>Sheathing replacement (rot)</td><td><strong>$200–$400 per 4×8 sheet</strong> · typical job $800–$2,500</td><td>Number of rotted sheets, house-wrap and flashing renewal</td></tr>
 <tr><td>Full-house vinyl replacement (for comparison)</td><td><strong>$8,000–$14,000</strong> mid-grade · $12,000–$18,000 premium</td><td>Why scope matters: most repair calls never need this number</td></tr>
 </table></div>
-<p class="src">Sources: NEXT Exteriors (local contractor, verified live 25 Nov 2026). For context only, national editorial ranges differ — This Old House lists repair at $2–$4/sq ft and vinyl at $5–$36/sq ft nationally; the table above is the tighter, local figure we plan against. Second-story and brick-front colonial access is priced at inspection — scaffold/ladder time is real, and we say so up front instead of burying it.</p>
 </div>
 </section>
 
@@ -156,19 +157,22 @@ const jsonld = buildGraph({
 <section id="local" class="sec">
 <div class="wrap">
 <div class="band-card">
-<p class="kicker">Hyper-local</p>
-<h2>Protecting Your Home From Harsh Winter Weather</h2>
+<p class="kicker">Eight states, one repair-first method</p>
+<h2>Vinyl Siding Repair Across 8 States</h2>
 <img width="1919" height="1025" loading="lazy" decoding="async" class="local-photo" src="/images/vinyl_siding_repair.webp" alt="Two-story home with clean, straight beige vinyl siding after repair"/>
+<h3>Michigan — our deepest research so far</h3>
 <p>Michigan has 10,140,459 residents, a median household income of $72,875, and a median home value of $231,600 (U.S. Census) — and a housing stock that explains our call log. Eastpointe's median home was built in 1954, with 94.1% of homes pre-1980. Ypsilanti's median is 1956, Lenawee County's 1968, Sterling Heights' 1977. Those are the decades of aluminum and early vinyl now hitting brittle age — and of 1990s subdivisions in Macomb, Clinton, and Washington townships whose siding is 25–35 years old, faded, and increasingly discontinued.</p>
+<p>The other seven states' city pages roll out in waves, each built from the same LeadSmart-verified city data (ZIP codes and payout coverage, verified 23 Nov 2026) — the same repair-first method, applied state by state.</p>
 <div class="grid g3">
 <article class="card"><h3>Freeze-thaw country</h3><p>Water enters a hairline crack, freezes overnight, expands, and opens it further — NEXT Exteriors warns a hairline crack becomes a major failure in one season. We do not quote a single freeze-thaw cycle count; published contractor counts disagree, and your wall does not care about the number — it cares that the crack is sealed before winter, not after.</p></article>
 <article class="card"><h3>Brick-front colonials &amp; second stories</h3><p>The local pattern — brick first floor, vinyl second story and gables — puts the oldest vinyl at the hardest height. We price second-story access honestly at inspection and repair the gable and second-story courses the ground-level companies skip.</p></article>
 <article class="card"><h3>HOA suburbs &amp; older no-HOA streets</h3><p>Verified HOA subdivisions in Macomb, Washington, and Clinton townships, Novi, Rochester Hills, Troy, Brighton, and Howell run on cure-letter deadlines and approved profiles — we match and document for them. Older streets like much of St. Clair Shores mostly have no HOA; there, the deadline that matters is the buyer's home inspection instead.</p></article>
 </div>
-<h3>First service wave — 10 cities</h3>
+<h3>First service wave — 10 Michigan cities</h3>
 <div class="citylist"><a href="/service-areas/sterling-heights/">Sterling Heights</a><a href="/service-areas/warren/">Warren</a><a href="/service-areas/troy/">Troy</a><a href="/service-areas/livonia/">Livonia</a><a href="/service-areas/novi/">Novi</a><a href="/service-areas/ann-arbor/">Ann Arbor</a><a href="/service-areas/clinton-township/">Clinton Township</a><a href="/service-areas/royal-oak/">Royal Oak</a><a href="/service-areas/rochester-hills/">Rochester Hills</a><a href="/service-areas/st-clair-shores/">St. Clair Shores</a></div>
-<p><a href="/service-areas/">See all 110 cities →</a></p>
-<p>Full coverage: <strong>110 cities across 7 counties</strong> — Oakland (38), Macomb (19), Washtenaw (8), Wayne (18), Livingston (6), Monroe (9), and Lenawee (12) — each getting its own city page with its ZIP codes, housing eras, and top local issues as the site rolls out in waves.</p>
+<p><a href="/service-areas/">See all 1,155 cities →</a></p>
+<p>The other seven states' top cities — including Reading, PA; Germantown, MD; Woodbridge, VA; Lakewood, OH; Palm Bay, FL; Fountain, CO; and Pearland, TX — are listed on the <a href="/service-areas/">service areas page</a>.</p>
+<p>Full coverage: <strong>1,155 cities and 1,347 ZIP codes across 8 states</strong> — Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9) — each getting its own city page with its ZIP codes and top local issues as the site rolls out in waves.</p>
 <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div>
 </div>
@@ -200,15 +204,41 @@ const jsonld = buildGraph({
 </div>
 </section>
 
-<section id="example-photos" class="sec">
+<section id="before-after" class="sec">
 <div class="wrap">
-<p class="kicker">Example photos</p>
-<h2>What a Repair Looks Like — Example Photos, Not One Job</h2>
+<p class="kicker">Before &amp; after</p>
+<h2>Drag to Compare — What a Repair Looks Like</h2>
 <p class="lede">These are example photos from the owner's supplied set, not a before-and-after pair from one job: the two photos are not the same house. They show the problem type and the finish standard. Dated before-and-after photos of one real wall will be published here only when a confirmed job provides them.</p>
-<div class="grid g2">
-<article class="card"><img width="1919" height="1017" loading="lazy" decoding="async" src="/images/siding_repair.webp" alt="Example: small holes in a beige vinyl siding panel beside a corner post"/><h3>Example — the problem type</h3><p>Small holes in a beige vinyl panel beside a corner post — the kind of damage a spot repair or single-panel replacement fixes.</p></article>
-<article class="card"><img width="1919" height="1025" loading="lazy" decoding="async" src="/images/vinyl_siding_repair.webp" alt="Example: clean finished vinyl siding on a two-story home"/><h3>Example — the finish standard</h3><p>Clean, straight beige vinyl siding on a two-story home — straight courses, no waviness, no visible seam mid-elevation.</p></article>
+<BeforeAfter />
+<p class="src">Honest label: the “before” photo shows a holed panel on one house; the “after” photo shows a clean finished wall on a different house. Drag the slider to compare the problem type with the finish standard — not two stages of one job.</p>
 </div>
+</section>
+
+<section id="testimonials" class="sec">
+<div class="wrap">
+<p class="kicker">What homeowners say</p>
+<h2>What Homeowners Say About Vinyl Siding Repair</h2>
+<p class="lede">These are real, public reviews of <strong>other named Michigan companies</strong> — not reviews of this company, and never presented as such. This company has no verified reviews of its own yet; those will be published only when the owner supplies them. Each review below names the company it belongs to and links to the page it was published on.</p>
+<div class="grid g2">
+{stories.testimonials.map((t) => (
+  <article class="tst"><blockquote>“{t.quote}”<footer>{t.name}<br /><span>{t.context}</span><br /><a href={t.sourceUrl} target="_blank" rel="nofollow noopener">Source: {t.source} ↗</a></footer></blockquote></article>
+))}
+</div>
+<p class="src">Sourcing note: {stories.note}</p>
+</div>
+</section>
+
+<section id="repair-stories" class="sec">
+<div class="wrap">
+<p class="kicker">Real repair stories</p>
+<h2>Real Repair Stories From Homeowners</h2>
+<p class="lede">Real damage, in homeowners' own words, from public Reddit and Quora threads about vinyl siding repair. These are <strong>other homeowners' stories, not this company's jobs</strong> — no prices or dates appear below, because the public threads do not give verifiable ones. Each story names the subreddit or question it comes from.</p>
+<div class="grid g2">
+{stories.cases.map((c) => (
+  <article class="case"><div class="meta"><span>{c.location}</span><span>{c.source}</span></div><h3>{c.title}</h3><p><strong>Problem:</strong> {c.problem}</p><p><strong>What happened:</strong> {c.happened}</p><p><strong>What this shows:</strong> {c.lesson}</p><p class="src">Source: {c.source}. {c.linkNote}</p></article>
+))}
+</div>
+<p class="src">Sourcing note: {stories.note}</p>
 </div>
 </section>
 
@@ -229,7 +259,7 @@ const jsonld = buildGraph({
 <p><span class="lbl">Address:</span> {CONTACT.address}</p>
 <p><span class="lbl">Phone:</span> <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a></p>
 <p><span class="lbl">Hours:</span> Mon–Sat</p>
-<p><span class="lbl">Service area:</span> 110 cities in Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe &amp; Lenawee counties.</p>
+<p><span class="lbl">Service area:</span> 1,155 cities across Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado and Texas.</p>
 </div>
 </div>
 </div>

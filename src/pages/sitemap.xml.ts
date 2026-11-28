@@ -1,13 +1,17 @@
 import type { APIRoute } from 'astro';
 import servicesFull from '../data/services-full.json';
-import { FIRST_TEN, SIDING_PILLARS } from '../lib/cities';
+import { FIRST_TEN, SIDING_PILLARS, BUILT_CITY_SLUGS, STATES } from '../lib/cities';
 import { COMBO_PAGES_ENABLED } from '../data/site';
+import { stateUrl } from '../lib/urls';
 
 // Every route the build actually produces. thank-you and 404 are NOT listed.
+// Built city pages: 79, not 80 — Texas has only 9 cities, so its top 10 is 9.
+// BUILT_CITY_SLUGS is the source of truth; combo pages stay MI first-10 only.
 const paths = ['/', '/services/', '/service-areas/', '/about/', '/contact/', '/privacy-policy/'];
 for (const s of servicesFull as any[]) paths.push(`/services/${s.slug}/`);
+for (const st of STATES) paths.push(stateUrl(st.slug));
+for (const slug of BUILT_CITY_SLUGS) paths.push(`/service-areas/${slug}/`);
 for (const c of FIRST_TEN) {
-  paths.push(`/service-areas/${c.slug}/`);
   if (COMBO_PAGES_ENABLED) {
     for (const slug of SIDING_PILLARS) paths.push(`/service-areas/${c.slug}/${slug}/`);
   }
