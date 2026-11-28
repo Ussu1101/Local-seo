@@ -1,0 +1,636 @@
+[
+ {
+  "code": "PA",
+  "name": "Pennsylvania",
+  "slug": "pennsylvania",
+  "cities": 373,
+  "zips": 397,
+  "payoutMin": 120,
+  "payoutMax": 137.5,
+  "topCities": [
+   {
+    "City": "Reading",
+    "Slug": "reading-pa",
+    "PayoutMax": 137.5,
+    "Population_2020": "95100",
+    "Zips": "19611"
+   },
+   {
+    "City": "Wernersville",
+    "Slug": "wernersville-pa",
+    "PayoutMax": 137.5,
+    "Population_2020": "2771",
+    "Zips": "19565"
+   },
+   {
+    "City": "Mohrsville",
+    "Slug": "mohrsville-pa",
+    "PayoutMax": 137.5,
+    "Population_2020": "469",
+    "Zips": "19541"
+   },
+   {
+    "City": "Kempton",
+    "Slug": "kempton-pa",
+    "PayoutMax": 137.5,
+    "Population_2020": "159",
+    "Zips": "19529"
+   },
+   {
+    "City": "Lancaster",
+    "Slug": "lancaster-pa",
+    "PayoutMax": 120,
+    "Population_2020": "58051",
+    "Zips": "17601; 17602; 17603"
+   },
+   {
+    "City": "Harrisburg",
+    "Slug": "harrisburg-pa",
+    "PayoutMax": 120,
+    "Population_2020": "50080",
+    "Zips": "17103; 17109; 17111; 17112; 17113"
+   },
+   {
+    "City": "York",
+    "Slug": "york-pa",
+    "PayoutMax": 120,
+    "Population_2020": "44793",
+    "Zips": "17401; 17402; 17403; 17404; 17406; 17407; 17408"
+   },
+   {
+    "City": "Altoona",
+    "Slug": "altoona-pa",
+    "PayoutMax": 120,
+    "Population_2020": "43951",
+    "Zips": "16601; 16602"
+   },
+   {
+    "City": "State College",
+    "Slug": "state-college-pa",
+    "PayoutMax": 120,
+    "Population_2020": "40787",
+    "Zips": "16801; 16803"
+   },
+   {
+    "City": "Williamsport",
+    "Slug": "williamsport-pa",
+    "PayoutMax": 120,
+    "Population_2020": "27770",
+    "Zips": "17701; 17702"
+   }
+  ]
+ },
+ {
+  "code": "MD",
+  "name": "Maryland",
+  "slug": "maryland",
+  "cities": 269,
+  "zips": 303,
+  "payoutMin": 120,
+  "payoutMax": 124,
+  "topCities": [
+   {
+    "City": "Germantown",
+    "Slug": "germantown-md",
+    "PayoutMax": 124,
+    "Population_2020": "91249",
+    "Zips": "20874; 20876"
+   },
+   {
+    "City": "Silver Spring",
+    "Slug": "silver-spring-md",
+    "PayoutMax": 124,
+    "Population_2020": "81015",
+    "Zips": "20901; 20902; 20903; 20904; 20905; 20906; 20910"
+   },
+   {
+    "City": "Gaithersburg",
+    "Slug": "gaithersburg-md",
+    "PayoutMax": 124,
+    "Population_2020": "69629",
+    "Zips": "20877; 20878; 20879; 20882"
+   },
+   {
+    "City": "Bethesda",
+    "Slug": "bethesda-md",
+    "PayoutMax": 124,
+    "Population_2020": "68056",
+    "Zips": "20814; 20816; 20817"
+   },
+   {
+    "City": "Rockville",
+    "Slug": "rockville-md",
+    "PayoutMax": 124,
+    "Population_2020": "67099",
+    "Zips": "20850; 20851; 20852; 20853"
+   },
+   {
+    "City": "Potomac",
+    "Slug": "potomac-md",
+    "PayoutMax": 124,
+    "Population_2020": "47018",
+    "Zips": "20854"
+   },
+   {
+    "City": "Olney",
+    "Slug": "olney-md",
+    "PayoutMax": 124,
+    "Population_2020": "35820",
+    "Zips": "20832"
+   },
+   {
+    "City": "Montgomery Village",
+    "Slug": "montgomery-village-md",
+    "PayoutMax": 124,
+    "Population_2020": "34893",
+    "Zips": "20886"
+   },
+   {
+    "City": "Clarksburg",
+    "Slug": "clarksburg-md",
+    "PayoutMax": 124,
+    "Population_2020": "29051",
+    "Zips": "20871"
+   },
+   {
+    "City": "Takoma Park",
+    "Slug": "takoma-park-md",
+    "PayoutMax": 124,
+    "Population_2020": "17638",
+    "Zips": "20912"
+   }
+  ]
+ },
+ {
+  "code": "VA",
+  "name": "Virginia",
+  "slug": "virginia",
+  "cities": 259,
+  "zips": 304,
+  "payoutMin": 120,
+  "payoutMax": 122.5,
+  "topCities": [
+   {
+    "City": "Woodbridge",
+    "Slug": "woodbridge-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "44668",
+    "Zips": "22191; 22192; 22193"
+   },
+   {
+    "City": "Manassas",
+    "Slug": "manassas-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "42773",
+    "Zips": "20109; 20110; 20111; 20112"
+   },
+   {
+    "City": "Gainesville",
+    "Slug": "gainesville-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "18112",
+    "Zips": "20155"
+   },
+   {
+    "City": "Triangle",
+    "Slug": "triangle-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "9589",
+    "Zips": "22172"
+   },
+   {
+    "City": "Dumfries",
+    "Slug": "dumfries-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "5677",
+    "Zips": "22025; 22026"
+   },
+   {
+    "City": "Nokesville",
+    "Slug": "nokesville-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "1619",
+    "Zips": "20181"
+   },
+   {
+    "City": "Haymarket",
+    "Slug": "haymarket-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "1545",
+    "Zips": "20169"
+   },
+   {
+    "City": "Quantico",
+    "Slug": "quantico-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "578",
+    "Zips": "22134"
+   },
+   {
+    "City": "Bristow",
+    "Slug": "bristow-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "NOT AVAILABLE",
+    "Zips": "20136"
+   },
+   {
+    "City": "Catharpin",
+    "Slug": "catharpin-va",
+    "PayoutMax": 122.5,
+    "Population_2020": "NOT AVAILABLE",
+    "Zips": "20143"
+   }
+  ]
+ },
+ {
+  "code": "OH",
+  "name": "Ohio",
+  "slug": "ohio",
+  "cities": 80,
+  "zips": 85,
+  "payoutMin": 120,
+  "payoutMax": 140,
+  "topCities": [
+   {
+    "City": "Lakewood",
+    "Slug": "lakewood-oh",
+    "PayoutMax": 140,
+    "Population_2020": "50940",
+    "Zips": "44107"
+   },
+   {
+    "City": "Euclid",
+    "Slug": "euclid-oh",
+    "PayoutMax": 140,
+    "Population_2020": "49689",
+    "Zips": "44117; 44123; 44132"
+   },
+   {
+    "City": "Strongsville",
+    "Slug": "strongsville-oh",
+    "PayoutMax": 140,
+    "Population_2020": "46487",
+    "Zips": "44136; 44149"
+   },
+   {
+    "City": "Westlake",
+    "Slug": "westlake-oh",
+    "PayoutMax": 140,
+    "Population_2020": "34238",
+    "Zips": "44145"
+   },
+   {
+    "City": "North Olmsted",
+    "Slug": "north-olmsted-oh",
+    "PayoutMax": 140,
+    "Population_2020": "32439",
+    "Zips": "44070"
+   },
+   {
+    "City": "North Royalton",
+    "Slug": "north-royalton-oh",
+    "PayoutMax": 140,
+    "Population_2020": "31328",
+    "Zips": "44133"
+   },
+   {
+    "City": "Solon",
+    "Slug": "solon-oh",
+    "PayoutMax": 140,
+    "Population_2020": "24260",
+    "Zips": "44139"
+   },
+   {
+    "City": "Maple Heights",
+    "Slug": "maple-heights-oh",
+    "PayoutMax": 140,
+    "Population_2020": "23681",
+    "Zips": "44137"
+   },
+   {
+    "City": "Rocky River",
+    "Slug": "rocky-river-oh",
+    "PayoutMax": 140,
+    "Population_2020": "21751",
+    "Zips": "44116"
+   },
+   {
+    "City": "Broadview Heights",
+    "Slug": "broadview-heights-oh",
+    "PayoutMax": 140,
+    "Population_2020": "19936",
+    "Zips": "44147"
+   }
+  ]
+ },
+ {
+  "code": "MI",
+  "name": "Michigan",
+  "slug": "michigan",
+  "cities": 110,
+  "zips": 171,
+  "payoutMin": 120.0,
+  "payoutMax": 141.5,
+  "topCities": [
+   {
+    "City": "Novi",
+    "Slug": "novi",
+    "PayoutMax": 141.5,
+    "Population_2020": "66232",
+    "Zips": "48374; 48375; 48377"
+   },
+   {
+    "City": "Royal Oak",
+    "Slug": "royal-oak",
+    "PayoutMax": 141.5,
+    "Population_2020": "58203",
+    "Zips": "48067; 48073"
+   },
+   {
+    "City": "Troy",
+    "Slug": "troy",
+    "PayoutMax": 141.5,
+    "Population_2020": "87306",
+    "Zips": "48083; 48084; 48085; 48098"
+   },
+   {
+    "City": "Clinton Township",
+    "Slug": "clinton-township",
+    "PayoutMax": 139,
+    "Population_2020": "100532",
+    "Zips": "48035; 48036; 48038"
+   },
+   {
+    "City": "Saint Clair Shores",
+    "Slug": "st-clair-shores",
+    "PayoutMax": 139,
+    "Population_2020": "58872",
+    "Zips": "48080; 48081; 48082"
+   },
+   {
+    "City": "Sterling Heights",
+    "Slug": "sterling-heights",
+    "PayoutMax": 139,
+    "Population_2020": "134340",
+    "Zips": "48310; 48312; 48313; 48314"
+   },
+   {
+    "City": "Warren",
+    "Slug": "warren",
+    "PayoutMax": 139,
+    "Population_2020": "139395",
+    "Zips": "48088; 48089; 48091; 48092; 48093"
+   },
+   {
+    "City": "Ann Arbor",
+    "Slug": "ann-arbor",
+    "PayoutMax": 137.5,
+    "Population_2020": "123892",
+    "Zips": "48103; 48104; 48105; 48108"
+   },
+   {
+    "City": "Livonia",
+    "Slug": "livonia",
+    "PayoutMax": 120,
+    "Population_2020": "95527",
+    "Zips": "48150; 48152; 48154"
+   }
+  ]
+ },
+ {
+  "code": "FL",
+  "name": "Florida",
+  "slug": "florida",
+  "cities": 36,
+  "zips": 59,
+  "payoutMin": 108.5,
+  "payoutMax": 124.5,
+  "topCities": [
+   {
+    "City": "Jacksonville Beach",
+    "Slug": "jacksonville-beach-fl",
+    "PayoutMax": 124.5,
+    "Population_2020": "23830",
+    "Zips": "32250"
+   },
+   {
+    "City": "Atlantic Beach",
+    "Slug": "atlantic-beach-fl",
+    "PayoutMax": 124.5,
+    "Population_2020": "13505",
+    "Zips": "32233"
+   },
+   {
+    "City": "Neptune Beach",
+    "Slug": "neptune-beach-fl",
+    "PayoutMax": 124.5,
+    "Population_2020": "7210",
+    "Zips": "32266"
+   },
+   {
+    "City": "Palm Bay",
+    "Slug": "palm-bay-fl",
+    "PayoutMax": 122,
+    "Population_2020": "119751",
+    "Zips": "32905; 32907; 32908; 32909"
+   },
+   {
+    "City": "Deltona",
+    "Slug": "deltona-fl",
+    "PayoutMax": 122,
+    "Population_2020": "93700",
+    "Zips": "32725; 32738"
+   },
+   {
+    "City": "Melbourne",
+    "Slug": "melbourne-fl",
+    "PayoutMax": 122,
+    "Population_2020": "84727",
+    "Zips": "32901; 32904; 32934; 32935; 32940"
+   },
+   {
+    "City": "Daytona Beach",
+    "Slug": "daytona-beach-fl",
+    "PayoutMax": 122,
+    "Population_2020": "71599",
+    "Zips": "32114; 32117; 32118; 32119; 32124"
+   },
+   {
+    "City": "Port Orange",
+    "Slug": "port-orange-fl",
+    "PayoutMax": 122,
+    "Population_2020": "62621",
+    "Zips": "32127; 32128; 32129"
+   },
+   {
+    "City": "Titusville",
+    "Slug": "titusville-fl",
+    "PayoutMax": 122,
+    "Population_2020": "48797",
+    "Zips": "32780; 32796"
+   },
+   {
+    "City": "Ormond Beach",
+    "Slug": "ormond-beach-fl",
+    "PayoutMax": 122,
+    "Population_2020": "43073",
+    "Zips": "32174; 32176"
+   }
+  ]
+ },
+ {
+  "code": "CO",
+  "name": "Colorado",
+  "slug": "colorado",
+  "cities": 19,
+  "zips": 19,
+  "payoutMin": 132.5,
+  "payoutMax": 137.5,
+  "topCities": [
+   {
+    "City": "Fountain",
+    "Slug": "fountain-co",
+    "PayoutMax": 137.5,
+    "Population_2020": "29801",
+    "Zips": "80817"
+   },
+   {
+    "City": "Usaf Academy",
+    "Slug": "usaf-academy-co",
+    "PayoutMax": 137.5,
+    "Population_2020": "6608",
+    "Zips": "80840"
+   },
+   {
+    "City": "Manitou Springs",
+    "Slug": "manitou-springs-co",
+    "PayoutMax": 137.5,
+    "Population_2020": "4864",
+    "Zips": "80829"
+   },
+   {
+    "City": "Cascade",
+    "Slug": "cascade-co",
+    "PayoutMax": 137.5,
+    "Population_2020": "1628",
+    "Zips": "80809"
+   },
+   {
+    "City": "Calhan",
+    "Slug": "calhan-co",
+    "PayoutMax": 137.5,
+    "Population_2020": "765",
+    "Zips": "80808"
+   },
+   {
+    "City": "Green Mountain Falls",
+    "Slug": "green-mountain-falls-co",
+    "PayoutMax": 137.5,
+    "Population_2020": "647",
+    "Zips": "80819"
+   },
+   {
+    "City": "Peyton",
+    "Slug": "peyton-co",
+    "PayoutMax": 137.5,
+    "Population_2020": "214",
+    "Zips": "80831"
+   },
+   {
+    "City": "Yoder",
+    "Slug": "yoder-co",
+    "PayoutMax": 137.5,
+    "Population_2020": "NOT AVAILABLE",
+    "Zips": "80864"
+   },
+   {
+    "City": "Platteville",
+    "Slug": "platteville-co",
+    "PayoutMax": 134.5,
+    "Population_2020": "2959",
+    "Zips": "80651"
+   },
+   {
+    "City": "La Salle",
+    "Slug": "la-salle-co",
+    "PayoutMax": 134.5,
+    "Population_2020": "2361",
+    "Zips": "80645"
+   }
+  ]
+ },
+ {
+  "code": "TX",
+  "name": "Texas",
+  "slug": "texas",
+  "cities": 9,
+  "zips": 9,
+  "payoutMin": 123,
+  "payoutMax": 137.5,
+  "topCities": [
+   {
+    "City": "Pearland",
+    "Slug": "pearland-tx",
+    "PayoutMax": 137.5,
+    "Population_2020": "125824",
+    "Zips": "77584"
+   },
+   {
+    "City": "Lake Jackson",
+    "Slug": "lake-jackson-tx",
+    "PayoutMax": 137.5,
+    "Population_2020": "28182",
+    "Zips": "77566"
+   },
+   {
+    "City": "Angleton",
+    "Slug": "angleton-tx",
+    "PayoutMax": 137.5,
+    "Population_2020": "19429",
+    "Zips": "77515"
+   },
+   {
+    "City": "Freeport",
+    "Slug": "freeport-tx",
+    "PayoutMax": 137.5,
+    "Population_2020": "10696",
+    "Zips": "77541"
+   },
+   {
+    "City": "Rosharon",
+    "Slug": "rosharon-tx",
+    "PayoutMax": 137.5,
+    "Population_2020": "1362",
+    "Zips": "77583"
+   },
+   {
+    "City": "League City",
+    "Slug": "league-city-tx",
+    "PayoutMax": 132.5,
+    "Population_2020": "114344",
+    "Zips": "77573"
+   },
+   {
+    "City": "Friendswood",
+    "Slug": "friendswood-tx",
+    "PayoutMax": 132.5,
+    "Population_2020": "41065",
+    "Zips": "77546"
+   },
+   {
+    "City": "Sugar Land",
+    "Slug": "sugar-land-tx",
+    "PayoutMax": 123,
+    "Population_2020": "111040",
+    "Zips": "77479"
+   },
+   {
+    "City": "Rosenberg",
+    "Slug": "rosenberg-tx",
+    "PayoutMax": 123,
+    "Population_2020": "38252",
+    "Zips": "77471"
+   }
+  ]
+ }
+]

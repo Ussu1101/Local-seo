@@ -5,10 +5,10 @@
  * until then they are kept OUT of structured data (schema.org) on purpose.
  */
 export const SITE = {
-  name: 'Vinyl Siding Repair & Partial Replacement — Michigan',
-  shortName: 'Michigan Vinyl Siding Repair',
+  name: 'Vinyl Siding Repair & Partial Replacement',
+  shortName: 'Vinyl Siding Repair',
   locale: 'en_US',
-  region: 'MI',
+  region: 'US',
 };
 
 export const CONTACT = {
@@ -27,8 +27,8 @@ export const CONTACT_CONFIRMED = false;
 /**
  * Combo pages (/service-areas/<city>/<service>/) are built ONLY for the
  * first 10 cities x the 6 siding pillar services (60 pages max). The
- * remaining 100 cities are data-ready in cities.json, not built, to avoid
- * thin pages. Set false to stop building combo pages entirely.
+ * remaining cities are data-ready in cities-all.json (1,155 total), not built,
+ * to avoid thin pages. Set false to stop building combo pages entirely.
  */
 export const COMBO_PAGES_ENABLED = true;
 
@@ -39,7 +39,15 @@ export const HERO_ALT =
 /** Phrases already used on the page (headings, FAQ, services) — no invented terms. */
 export const KEYWORDS = [
   'vinyl siding repair',
-  'vinyl siding partial replacement Michigan',
+  'vinyl siding repair Pennsylvania',
+  'vinyl siding repair Maryland',
+  'vinyl siding repair Virginia',
+  'vinyl siding repair Ohio',
+  'vinyl siding repair Michigan',
+  'vinyl siding repair Florida',
+  'vinyl siding repair Colorado',
+  'vinyl siding repair Texas',
+  'vinyl siding partial replacement',
   'cracked vinyl siding repair',
   'warped vinyl siding repair',
   'loose vinyl siding panels',
@@ -54,13 +62,6 @@ export const KEYWORDS = [
   'HOA siding violation repair',
   'pre-sale inspection siding repair',
   'vinyl siding repair cost',
-  'Oakland County vinyl siding repair',
-  'Macomb County vinyl siding repair',
-  'Washtenaw County vinyl siding repair',
-  'Wayne County vinyl siding repair',
-  'Livingston County vinyl siding repair',
-  'Monroe County vinyl siding repair',
-  'Lenawee County vinyl siding repair',
 ].join(', ');
 
 /** One owner-supplied photo per first-wave city page. Rotation uses only the
