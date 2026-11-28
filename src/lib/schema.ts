@@ -1,5 +1,5 @@
 import { SITE, CONTACT, CONTACT_CONFIRMED, HERO_IMAGE } from '../data/site';
-import { normalizeCounty } from './cities';
+import { STATES, BUILT_CITY_SLUGS, findAllCity, displayCity } from './cities';
 
 const strip = (h: string) =>
   h
@@ -59,7 +59,22 @@ export function buildGraph(opts: {
   const pageId = `${url}#webpage`;
   const heroUrl = origin + HERO_IMAGE;
 
-  const counties = [...new Set(cities.map((c) => normalizeCounty(c.County)))];
+  /** Site-wide service area: the 8 states + the built city pages ("City, ST").
+   *  Rochester Hills has no cities-all.json record of its own — its page is
+   *  built from the Rochester record (folded ZIPs), so it maps to that record
+   *  and still renders as "Rochester Hills, MI". */
+  const builtCityArea = (slug: string): Record<string, unknown> | null => {
+    if (slug === 'rochester-hills') {
+      const c = findAllCity('rochester');
+      return c ? { '@type': 'City', name: `Rochester Hills, ${c.State}` } : null;
+    }
+    const c = findAllCity(slug);
+    return c ? { '@type': 'City', name: `${displayCity(c.City)}, ${c.State}` } : null;
+  };
+  const areaServed: Record<string, unknown>[] = [
+    ...STATES.map((s) => ({ '@type': 'AdministrativeArea', name: s.name })),
+    ...BUILT_CITY_SLUGS.map(builtCityArea).filter((c): c is Record<string, unknown> => c !== null),
+  ];
 
   const business: Record<string, unknown> = {
     '@type': ['HomeAndConstructionBusiness', 'LocalBusiness'],
@@ -68,10 +83,7 @@ export function buildGraph(opts: {
     url: origin + '/',
     description,
     image: heroUrl,
-    areaServed: [
-      ...counties.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County` })),
-      ...cities.map((c) => ({ '@type': 'City', name: `${c.City}, MI` })),
-    ],
+    areaServed,
     knowsAbout: [
       'Vinyl siding repair', 'Partial siding replacement', 'Vinyl siding panel matching',
       'Wood rot and sheathing repair', 'Soffit, fascia and J-channel repair',
@@ -83,7 +95,7 @@ export function buildGraph(opts: {
       name: 'Vinyl siding repair services',
       itemListElement: services.map((s) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: strip(s.name), description: strip(s.desc), areaServed: 'Southeast Michigan' },
+        itemOffered: { '@type': 'Service', name: strip(s.name), description: strip(s.desc), areaServed },
       })),
     };
   }
@@ -123,7 +135,7 @@ export function buildGraph(opts: {
       name: strip(service.name), description: strip(service.description),
       url: service.url ?? url,
       provider: { '@id': bizId },
-      areaServed: 'Southeast Michigan',
+      areaServed,
     });
   }
 

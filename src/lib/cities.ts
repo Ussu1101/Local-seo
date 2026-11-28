@@ -124,3 +124,61 @@ export const COUNTIES = [...new Set(ALL_CITIES.map((c) => normalizeCounty(c.Coun
 export function citiesByCounty(county: string): CityRecord[] {
   return ALL_CITIES.filter((c) => normalizeCounty(c.County) === county);
 }
+
+/* ---- 8-state data (Phase 1, Nov 2026) ---- */
+import citiesAll from '../data/cities-all.json';
+import statesData from '../data/states.json';
+
+export interface AllCityRecord extends CityRecord {
+  State: string;
+  ZipsList: string[];
+  PayoutMax: number;
+  PayoutMin: number;
+  Population2024: number | null;
+  OriginalId: number;
+  Slug: string;
+  Rich: boolean;
+}
+
+export const ALL_CITIES_ALL = citiesAll as unknown as AllCityRecord[];
+export const STATES = statesData as unknown as {
+  code: string; name: string; slug: string; cities: number; zips: number;
+  payoutMin: number; payoutMax: number;
+  topCities: { City: string; Slug: string; PayoutMax: number; Population_2020: string; Zips: string }[];
+}[];
+
+export const STATE_NAMES: Record<string, string> = {
+  PA: 'Pennsylvania', MD: 'Maryland', VA: 'Virginia', OH: 'Ohio',
+  MI: 'Michigan', FL: 'Florida', CO: 'Colorado', TX: 'Texas',
+};
+
+export function stateName(code: string): string { return STATE_NAMES[code] ?? code; }
+export function stateBySlug(slug: string) { return STATES.find((s) => s.slug === slug); }
+export function citiesByState(code: string): AllCityRecord[] {
+  return ALL_CITIES_ALL.filter((c) => c.State === code);
+}
+export function findAllCity(slug: string): AllCityRecord | undefined {
+  return ALL_CITIES_ALL.find((c) => c.Slug === slug);
+}
+function popNum(c: AllCityRecord): number {
+  const n = parseInt(c.Population_2020, 10);
+  return Number.isNaN(n) ? -1 : n;
+}
+/** Top 10 built city pages per state: MI = the existing FIRST_TEN (rich data);
+ *  other states = highest payout, then largest 2020 population. */
+export function topTenByState(code: string): AllCityRecord[] {
+  if (code === 'MI') return FIRST_TEN.map((e) => ALL_CITIES_ALL.find((c) => c.City === e.record.City)!).filter(Boolean);
+  return [...citiesByState(code)]
+    .sort((a, b) => b.PayoutMax - a.PayoutMax || popNum(b) - popNum(a))
+    .slice(0, 10);
+}
+/** Slugs of the 80 built city pages (MI first 10 + top 10 per other state). */
+export const BUILT_CITY_SLUGS: string[] = [
+  ...FIRST_TEN.map((e) => e.slug),
+  ...(['PA', 'MD', 'VA', 'OH', 'FL', 'CO', 'TX'] as const).flatMap((code) =>
+    topTenByState(code).map((c) => c.Slug)),
+];
+export function isBuiltCity(slug: string): boolean { return BUILT_CITY_SLUGS.includes(slug); }
+export function displayAllCity(c: AllCityRecord): string { return displayCity(c.City); }
+export const TOTAL_CITIES = ALL_CITIES_ALL.length; // 1155
+export const TOTAL_ZIPS = ALL_CITIES_ALL.reduce((n, c) => n + c.ZipsList.length, 0); // 1347
