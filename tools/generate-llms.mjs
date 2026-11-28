@@ -1,8 +1,8 @@
 /**
  * generate-llms.mjs — rebuilds public/llms.txt from the site data so it never
  * goes stale (pattern from repo 5's generated llms.txt; our own code).
- * 8-state scope (Nov 2026): 1,155 cities, 1,347 ZIPs, LeadSmart Siding
- * payouts $108.50-$141.50, verified 2026-11-23. Built city pages: 1,154
+ * 8-state scope (Nov 2026): 1,155 cities, 1,347 ZIPs, service payouts
+ * $108.50-$141.50. Built city pages: 1,154
  * (every city except USAF Academy, Colorado — a federal military base with
  * no dedicated page). The Rochester Hills area page is an additional folded
  * page built from Rochester data.
@@ -43,8 +43,8 @@ lines.push('# Vinyl Siding Repair & Partial Replacement — 8 States');
 lines.push('');
 lines.push('Vinyl Siding Repair & Partial Replacement. Cracked, warped and loose panels,');
 lines.push('partial replacement, discontinued / faded panel matching, wood rot behind siding,');
-lines.push('soffit, fascia, trim and J-channel repair. No Google Business Profile. LeadSmart Siding');
-lines.push(`Services payouts $108.50-$141.50 across 8 states (PA, MD, VA, OH, MI, FL, CO, TX), verified 2026-11-23.`);
+lines.push('soffit, fascia, trim and J-channel repair. No Google Business Profile.');
+lines.push(`Service payouts $108.50-$141.50 across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).`);
 lines.push(`Coverage: 1,155 cities, ${totalZips} ZIP codes. ${built.size} city pages built (every city except USAF Academy, Colorado — a federal military base with no dedicated page).`);
 lines.push('');
 lines.push('## Pages');
