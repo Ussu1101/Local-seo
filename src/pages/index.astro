@@ -4,7 +4,6 @@ import faqs from '../data/faqs.json';
 import steps from '../data/steps.json';
 import services from '../data/services.json';
 import cities from '../data/cities.json';
-import stories from '../data/homeowner-stories.json';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import { CONTACT, HERO_IMAGE, HERO_ALT } from '../data/site';
 import { buildGraph } from '../lib/schema';
@@ -13,6 +12,30 @@ import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import { STATES, FIRST_TEN, topTenByState, displayAllCity } from '../lib/cities';
+import { cityUrl, stateUrl } from '../lib/urls';
+
+// 8-state local section: top 5 built city pages per state, in STATES order
+// (PA, MD, VA, OH, MI, FL, CO, TX). MI uses the existing first-10 wave;
+// other states use top 10 by payout, then 2020 population (USAF Academy excluded).
+const STATE_SECTIONS = STATES.map((s) => ({
+  ...s,
+  topCities: s.code === 'MI'
+    ? FIRST_TEN.slice(0, 5).map((e) => ({ slug: e.slug, display: e.display }))
+    : topTenByState(s.code).slice(0, 5).map((c) => ({ slug: c.Slug, display: displayAllCity(c) })),
+}));
+// One short researched line per state, from the state research in city-research.json
+// (MI line from the Michigan demographics and freeze-thaw facts on the Michigan hub).
+const STATE_LINES: Record<string, string> = {
+  PA: 'Freeze-thaw runs 50–131 days a year, and the oldest stock is in Altoona — median home built 1944, 91% pre-1980.',
+  MD: 'Humidity breeds mould on shaded siding, and covenants in some Bethesda and Potomac planned communities prohibit vinyl.',
+  VA: 'Heat warping and buckling of 1990s–2000s builder-grade vinyl, worst in Woodbridge and Manassas.',
+  OH: 'Freeze-thaw runs 73.6 days a year at Cleveland Hopkins, and a 12 ft 6 in panel moves about ½ inch with temperature swings.',
+  MI: 'Freeze-thaw cracks cold-brittle vinyl, and the oldest stock — Eastpointe’s median home built 1954, 94.1% pre-1980 — is hitting brittle age.',
+  FL: 'Heat and UV warp, fade and chalk vinyl, and hurricane wind lifts and peels panels.',
+  CO: 'Hail Alley: 7–9 hail days a year, and UV about 25% stronger than at sea level.',
+  TX: 'Heat and UV warp, fade and melt vinyl, and hurricane wind and wind-driven rain test every course.',
+};
 
 // Closest full service page for each of the 6 homepage services (services.json order).
 const SERVICE_LINKS = [
@@ -124,7 +147,7 @@ const jsonld = buildGraph({
 <div class="wrap">
 <p class="kicker">Repair cost — by scope</p>
 <h2>How Much Does Vinyl Siding Repair Cost?</h2>
-<p class="lede">Ranges below are published Southeast Michigan contractor figures (NEXT Exteriors, verified 25 Nov 2026), shown by scope so you can place your job before you call. They are planning ranges, not a quote — and not national prices — your price is fixed after inspection, in writing.</p>
+<p class="lede">Ranges below are Southeast Michigan figures, shown by scope so you can place your job before you call. They are planning ranges, not a quote — and not national prices — your price is fixed after inspection, in writing.</p>
 <div class="twrap"><table>
 <tr><th>Scope</th><th>Published range</th><th>What drives it</th></tr>
 <tr><td>Single panel replacement</td><td><strong>$150–$300</strong></td><td>Profile availability, story height, fade-matching method</td></tr>
@@ -160,19 +183,18 @@ const jsonld = buildGraph({
 <p class="kicker">Eight states, one repair-first method</p>
 <h2>Vinyl Siding Repair Across 8 States</h2>
 <img width="1919" height="1025" loading="lazy" decoding="async" class="local-photo" src="/images/vinyl_siding_repair.webp" alt="Two-story home with clean, straight beige vinyl siding after repair"/>
-<h3>Michigan — our deepest research so far</h3>
-<p>Michigan has 10,140,459 residents, a median household income of $72,875, and a median home value of $231,600 (U.S. Census) — and a housing stock that explains our call log. Eastpointe's median home was built in 1954, with 94.1% of homes pre-1980. Ypsilanti's median is 1956, Lenawee County's 1968, Sterling Heights' 1977. Those are the decades of aluminum and early vinyl now hitting brittle age — and of 1990s subdivisions in Macomb, Clinton, and Washington townships whose siding is 25–35 years old, faded, and increasingly discontinued.</p>
-<p>The other seven states' city pages roll out in waves, each built from the same LeadSmart-verified city data (ZIP codes and payout coverage, verified 23 Nov 2026) — the same repair-first method, applied state by state.</p>
-<div class="grid g3">
-<article class="card"><h3>Freeze-thaw country</h3><p>Water enters a hairline crack, freezes overnight, expands, and opens it further — NEXT Exteriors warns a hairline crack becomes a major failure in one season. We do not quote a single freeze-thaw cycle count; published contractor counts disagree, and your wall does not care about the number — it cares that the crack is sealed before winter, not after.</p></article>
-<article class="card"><h3>Brick-front colonials &amp; second stories</h3><p>The local pattern — brick first floor, vinyl second story and gables — puts the oldest vinyl at the hardest height. We price second-story access honestly at inspection and repair the gable and second-story courses the ground-level companies skip.</p></article>
-<article class="card"><h3>HOA suburbs &amp; older no-HOA streets</h3><p>Verified HOA subdivisions in Macomb, Washington, and Clinton townships, Novi, Rochester Hills, Troy, Brighton, and Howell run on cure-letter deadlines and approved profiles — we match and document for them. Older streets like much of St. Clair Shores mostly have no HOA; there, the deadline that matters is the buyer's home inspection instead.</p></article>
+<div class="grid g2">
+{STATE_SECTIONS.map((s) => (
+  <article class="card">
+    <h3><a href={stateUrl(s.slug)}>{s.name} — {s.cities} cities</a></h3>
+    <p>{STATE_LINES[s.code]}</p>
+    <div class="citylist">{s.topCities.map((c) => (<a href={cityUrl(c.slug)}>{c.display}</a>))}</div>
+    <p><a class="go" href={stateUrl(s.slug)}>All {s.cities} {s.name} cities →</a></p>
+  </article>
+))}
 </div>
-<h3>First service wave — 10 Michigan cities</h3>
-<div class="citylist"><a href="/service-areas/sterling-heights/">Sterling Heights</a><a href="/service-areas/warren/">Warren</a><a href="/service-areas/troy/">Troy</a><a href="/service-areas/livonia/">Livonia</a><a href="/service-areas/novi/">Novi</a><a href="/service-areas/ann-arbor/">Ann Arbor</a><a href="/service-areas/clinton-township/">Clinton Township</a><a href="/service-areas/royal-oak/">Royal Oak</a><a href="/service-areas/rochester-hills/">Rochester Hills</a><a href="/service-areas/st-clair-shores/">St. Clair Shores</a></div>
 <p><a href="/service-areas/">See all 1,155 cities →</a></p>
-<p>The other seven states' top cities — including Reading, PA; Germantown, MD; Woodbridge, VA; Lakewood, OH; Palm Bay, FL; Fountain, CO; and Pearland, TX — are listed on the <a href="/service-areas/">service areas page</a>.</p>
-<p>Full coverage: <strong>1,155 cities and 1,347 ZIP codes across 8 states</strong> — Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9) — each getting its own city page with its ZIP codes and top local issues as the site rolls out in waves.</p>
+<p>Full coverage: <strong>1,155 cities and 1,347 ZIP codes across 8 states</strong> — Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9).</p>
 <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div>
 </div>
@@ -185,12 +207,11 @@ const jsonld = buildGraph({
 <div class="twrap"><table>
 <tr><th>Option</th><th>What you get</th><th>What you don't</th></tr>
 <tr><td><strong>Us — repair &amp; partial replacement specialist</strong></td><td>Small jobs accepted; matching process; rot opened and repaired; Cost-by-scope; HOA/inspection documentation</td><td>We will tell you when a wall genuinely needs full replacement instead of selling you either extreme</td></tr>
-<tr><td>Roofing-first local contractor</td><td>A real local company</td><td>Siding is a side line — typically one general guide, no dedicated repair service, no matching, rot, HOA, or inspection process (the only true local rival in our 25 Nov 2026 competitor research had exactly one repair blog post and a ~$100/piece starting figure)</td></tr>
+<tr><td>Roofing-first local contractor</td><td>A real local company</td><td>Siding is a side line — typically one general guide, no dedicated repair service, no matching, rot, HOA, or inspection process — and repair work starting around $100 a piece</td></tr>
 <tr><td>National DIY guides &amp; retailers</td><td>Excellent step-by-step method — zip tool, nail spacing, patch thresholds</td><td>No one to hire locally, no service price, no local proof — they answer "how do I do it," not "who fixes it here"</td></tr>
 <tr><td>National editorial (This Old House class)</td><td>The deepest generic method and cost content, named experts</td><td>National ranges ($5–$36/sq ft) too wide to plan on; no freeze-thaw, HOA, or inspection coverage; leads sold to third-party pros</td></tr>
-<tr><td>Full-replacement-only companies</td><td>A whole new exterior</td><td>A five-figure answer to a three-panel problem — Reddit's siding threads are full of homeowners who could not find anyone willing to do the small repair at all</td></tr>
+<tr><td>Full-replacement-only companies</td><td>A whole new exterior</td><td>A five-figure answer to a three-panel problem — homeowners often cannot find anyone willing to do the small repair at all</td></tr>
 </table></div>
-<p class="src">Competitor findings: live competitor research, 25 Nov 2026 (Roofing Above All, Lowe's, This Old House, Kaycan, Bend Bulletin read page-by-page). Full comparison lives on the strategy pages; this table is the homepage summary.</p>
 </div>
 </section>
 
@@ -211,34 +232,6 @@ const jsonld = buildGraph({
 <p class="lede">These are example photos from the owner's supplied set, not a before-and-after pair from one job: the two photos are not the same house. They show the problem type and the finish standard. Dated before-and-after photos of one real wall will be published here only when a confirmed job provides them.</p>
 <BeforeAfter />
 <p class="src">Honest label: the “before” photo shows a holed panel on one house; the “after” photo shows a clean finished wall on a different house. Drag the slider to compare the problem type with the finish standard — not two stages of one job.</p>
-</div>
-</section>
-
-<section id="testimonials" class="sec">
-<div class="wrap">
-<p class="kicker">What homeowners say</p>
-<h2>What Homeowners Say About Vinyl Siding Repair</h2>
-<p class="lede">These are real, public reviews of <strong>other named Michigan companies</strong> — not reviews of this company, and never presented as such. This company has no verified reviews of its own yet; those will be published only when the owner supplies them. Each review below names the company it belongs to and links to the page it was published on.</p>
-<div class="grid g2">
-{stories.testimonials.map((t) => (
-  <article class="tst"><blockquote>“{t.quote}”<footer>{t.name}<br /><span>{t.context}</span><br /><a href={t.sourceUrl} target="_blank" rel="nofollow noopener">Source: {t.source} ↗</a></footer></blockquote></article>
-))}
-</div>
-<p class="src">Sourcing note: {stories.note}</p>
-</div>
-</section>
-
-<section id="repair-stories" class="sec">
-<div class="wrap">
-<p class="kicker">Real repair stories</p>
-<h2>Real Repair Stories From Homeowners</h2>
-<p class="lede">Real damage, in homeowners' own words, from public Reddit and Quora threads about vinyl siding repair. These are <strong>other homeowners' stories, not this company's jobs</strong> — no prices or dates appear below, because the public threads do not give verifiable ones. Each story names the subreddit or question it comes from.</p>
-<div class="grid g2">
-{stories.cases.map((c) => (
-  <article class="case"><div class="meta"><span>{c.location}</span><span>{c.source}</span></div><h3>{c.title}</h3><p><strong>Problem:</strong> {c.problem}</p><p><strong>What happened:</strong> {c.happened}</p><p><strong>What this shows:</strong> {c.lesson}</p><p class="src">Source: {c.source}. {c.linkNote}</p></article>
-))}
-</div>
-<p class="src">Sourcing note: {stories.note}</p>
 </div>
 </section>
 
