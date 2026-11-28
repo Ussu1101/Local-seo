@@ -8,7 +8,7 @@ import { CONTACT } from '../data/site';
 import { buildGraph } from '../lib/schema';
 
 const title = 'Privacy Policy — Vinyl Siding Repair & Partial Replacement in Michigan';
-const description = 'Privacy policy for Michigan Vinyl Siding Repair: this static site has no form, no accounts and collects no personal data on the site itself. Phone is the only way to contact us.';
+const description = 'Privacy policy for Vinyl Siding Repair: this static site has no form, no accounts and collects no personal data on the site itself. Phone is the only way to contact us.';
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/privacy-policy/', origin).href;
 const jsonld = buildGraph({
@@ -43,7 +43,7 @@ const jsonld = buildGraph({
   <p>If this site changes — for example, if a contact form or any analytics is ever added — this policy will be updated here first, with a new effective date, before the change goes live. Until then, the statement above is the whole of it: no form, no accounts, no tracking of our own, phone only.</p>
 
   <SectionHeading kicker="Questions" heading="Privacy questions" />
-  <p>Privacy questions can only be asked by phone, because phone is our only contact method: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>, Mon–Sat, Southeast Michigan.</p>
+  <p>Privacy questions can only be asked by phone, because phone is our only contact method: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>, Mon–Sat.</p>
 </div></section>
 </main>
 <Footer />

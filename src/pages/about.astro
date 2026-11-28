@@ -8,7 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { buildGraph } from '../lib/schema';
 
 const title = 'About — Vinyl Siding Repair & Partial Replacement in Michigan';
-const description = 'About Michigan Vinyl Siding Repair: a repair-first siding company serving 110 Michigan cities. No invented history, no fake credentials — what we do, how we work, and what is still to be confirmed.';
+const description = 'About Vinyl Siding Repair: a repair-first siding company serving 110 cities. No invented history, no fake credentials — what we do, how we work, and what is still to be confirmed.';
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/about/', origin).href;
 const jsonld = buildGraph({
@@ -23,9 +23,9 @@ const jsonld = buildGraph({
 <main id="main">
 <section class="sec"><div class="wrap">
   <p class="kicker">About us</p>
-  <h1>Repair-First Siding Help for Michigan Homes</h1>
-  <div class="answer-box"><strong>Direct answer:</strong> We are a Michigan siding company that does the job most companies will not take: the few-panel repair. Cracked, warped and loose panels, partial replacement, panel matching for faded and discontinued profiles, and wood rot restoration behind the siding — across 110 Michigan cities in 7 counties.</div>
-  <p class="lede">Most Michigan siding companies want the full replacement job. Most national guides only tell you how to do it yourself. We do the job in between — the few-panel repair, done properly, by a Michigan crew.</p>
+  <h1>Repair-First Siding Help for Your Home</h1>
+  <div class="answer-box"><strong>Direct answer:</strong> We are a siding company that does the job most companies will not take: the few-panel repair. Cracked, warped and loose panels, partial replacement, panel matching for faded and discontinued profiles, and wood rot restoration behind the siding — across 110 cities in 7 counties.</div>
+  <p class="lede">Most siding companies want the full replacement job. Most national guides only tell you how to do it yourself. We do the job in between — the few-panel repair, done properly, by a local crew.</p>
 
   <SectionHeading kicker="What we do" heading="What we do" />
   <ul class="tight">
@@ -44,10 +44,10 @@ const jsonld = buildGraph({
 
   <SectionHeading kicker="Honest limits" heading="What we do not claim" />
   <p>This page makes no claims about founding years, license numbers, insurance, review ratings or project counts, because none of those have been confirmed and published yet. When they are confirmed and verifiable, they will be added here — and only then.</p>
-  <p><strong>Real jobs and reviews are still pending from the owner.</strong> No case studies or customer reviews are published on this site, because none have been confirmed with dated job photos and verified reviews yet. A web search (28 Nov 2026) found real Michigan siding-repair reviews only for other companies — those belong to other companies and are never presented here as this company's work. Case studies and reviews will be added only when the owner supplies confirmed jobs and verified reviews.</p>
+  <p><strong>Real jobs and reviews are still pending from the owner.</strong> No case studies or customer reviews are published on this site, because none have been confirmed with dated job photos and verified reviews yet. A web search (28 Nov 2026) found real siding-repair reviews only for other companies — those belong to other companies and are never presented here as this company's work. Case studies and reviews will be added only when the owner supplies confirmed jobs and verified reviews.</p>
 
   <SectionHeading kicker="Where we work" heading="Where we work" />
-  <p>110 Michigan cities across Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe and Lenawee counties — <a href="/service-areas/">see all service areas</a>. The first 10 cities have dedicated pages; the rest roll out in waves from the same verified 110-city data.</p>
+  <p>110 cities across Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe and Lenawee counties — <a href="/service-areas/">see all service areas</a>. The first 10 cities have dedicated pages; the rest roll out in waves from the same verified 110-city data.</p>
 </div></section>
 </main>
 <CtaBand heading="Tell us about your wall" text="Cracked, warped or loose panels — or rot behind the siding. Call for a repair-first inspection." />
