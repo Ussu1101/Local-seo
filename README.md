@@ -97,7 +97,7 @@ cannot be pushed through a text-only GitHub push route, so they are never in
 the repo — but every build restores them automatically. `package.json` has a
 `prebuild` script (`node tools/extract-images.mjs`) that decodes the 11
 referenced images from `docs/homepage-export.html` (base64, in the repo) into
-`public/images/` before Astro builds, verifies each MD5 against the table in `public/images/README.md`
+`public/images/` before Astro builds, verifies each MD5 against the table in `docs/images-README.md`
 §13, and **fails the build loudly if any image is missing or mismatched**.
 `netlify.toml` runs `npm run build` (which runs `prebuild` automatically) and
 publishes `dist`, so a GitHub → Netlify deploy now shows images. The 2 banned
@@ -105,7 +105,7 @@ files (`vinyl_repair.webp`, `vinyl_services.webp`) are intentionally not
 restored by prebuild — they are unreferenced by every page. Manual restore is
 still possible with `python3 tools/extract-images.py` or by uploading the 11
 originals plus the 2 crops from the owner's media library; verify with
-`md5sum` against the table in `public/images/README.md`.
+`md5sum` against the table in `docs/images-README.md`.
 
 ## Real jobs & reviews — pending from the owner (28 Nov 2026)
 
