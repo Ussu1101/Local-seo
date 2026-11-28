@@ -1296,5 +1296,82 @@
    "vinyl-siding-repair",
    "soffit-fascia"
   ]
+ },
+ {
+  "slug": "hoa-violation-pre-sale-inspection-repair",
+  "name": "HOA Violation & Pre-Sale Inspection Repair",
+  "title": "HOA Violation & Pre-Sale Inspection Repair — Cure-Letter Fixes & Inspector-Listed Siding Repairs",
+  "category": "Siding",
+  "description": "HOA cure-letter repairs matched to your approved profile and color, with dated photo documentation for the association — and fast inspector-listed repairs (cracked, warped, loose or missing panels, rotted trim, failed caulk and flashing) that keep a sale closing on time.",
+  "answer": "Yes — an HOA cure letter and a pre-sale inspection list are both fixed the same way: repair the flagged panels to the approved profile, document it with dated photos, and do it before the deadline. Repair visible damage before selling, but do not do a full replacement — it rarely pays back. An inspector flags cracked or loose siding; in one real sample report it was written up as 'improperly attached', usually an afternoon's reseat — but once written up it becomes documented buyer leverage for a lower offer or repair credit, so fix it before the inspection, not after.",
+  "priceNote": "Priced after inspection — no published Michigan figure for HOA or pre-sale repair work. Your fixed price comes after the wall is inspected.",
+  "image": "/images/vinyl_siding_repair.webp",
+  "imageAlt": "Two-story home with clean, straight beige vinyl siding after repair",
+  "imageWidth": 1919,
+  "imageHeight": 1025,
+  "problems": [
+   "HOA cure letter with a deadline — subdivisions run on cure-letter deadlines and approved profiles; a repair in the wrong profile or color gets rejected and the clock keeps running.",
+   "Approved-profile matching — HOA subdivisions in Macomb, Washington, and Clinton townships, Novi, Rochester Hills, Troy, Brighton, and Howell require the approved profile; matching is the job, not just the repair.",
+   "Inspector write-up becomes buyer leverage — cracked or loose siding flagged in the report, in one real sample report written up as 'improperly attached', becomes documented leverage for a lower offer or repair credit.",
+   "Full replacement before a sale rarely pays back — visible damage should be repaired, not re-sided; a full replacement is the expensive answer to a small problem."
+  ],
+  "materials": [
+   "Approved-profile matching — profile, exposure and thickness identified from a sample, matched to the association's approved profile and color.",
+   "Dated photo documentation — opened-wall and finished-wall photos for the HOA file and for the buyer's inspector.",
+   "Donor-panel harvest — a weathered panel from a hidden wall of your own house when new stock would glare against a faded wall.",
+   "Caulk and flashing renewal — failed caulk and flashing at windows, doors and hose bibs corrected so the same leak does not come back."
+  ],
+  "process": [
+   {
+    "name": "Read the letter or report",
+    "body": "The cure letter or inspection report is read first — the exact violation or flagged item, the deadline, and the approved profile are identified before anything comes off."
+   },
+   {
+    "name": "Inspect",
+    "body": "The damaged panels, trim, caulk and flashing are photographed in daylight, and the sheathing is probed where a panel is loose."
+   },
+   {
+    "name": "Match",
+    "body": "Profile, exposure and fade are matched to the approved profile. When new stock would glare, a weathered donor panel is harvested from a hidden wall of your own house."
+   },
+   {
+    "name": "Repair",
+    "body": "Panels are replaced or reseated, nails centered in the slot every 12–16 inches, heads left a dime's width (1/16 inch) above the nailing fin, panel overlap 1 to 1¼ inches."
+   },
+   {
+    "name": "Document",
+    "body": "The finished wall is photographed with you, dated, for the HOA file or the buyer's inspector — including opened-wall photos where rot was found."
+   },
+   {
+    "name": "Close the file",
+    "body": "The repair is confirmed against the cure letter or the inspection item, so the violation is cleared or the item comes off the report before closing."
+   }
+  ],
+  "benefits": [
+   "Deadline met — cure-letter work is scheduled against the association's deadline, not after it.",
+   "The violation actually clears — matched to the approved profile, so the repair is not rejected for the wrong color.",
+   "Sale stays on time — inspector-listed items are fixed before the re-inspection, not negotiated after.",
+   "Dated photos you keep — the same set goes to the HOA or the buyer's inspector."
+  ],
+  "faqs": [
+   {
+    "q": "Should I repair my siding before selling my home?",
+    "a": "Yes for visible damage, no to a full replacement. Fix cracked, warped, rotted or loose sections — usually much cheaper than re-siding — because a full replacement rarely pays back at sale."
+   },
+   {
+    "q": "Will a home inspector flag cracked or loose siding?",
+    "a": "Yes. In one real sample report it was written up as 'improperly attached' — usually an afternoon's reseat — but once written up it becomes documented buyer leverage for a lower offer or repair credit. Fix it before the inspection."
+   },
+   {
+    "q": "What does an HOA cure letter need from a siding repair?",
+    "a": "The repair matched to the association's approved profile and color, done before the cure deadline, with dated photos for the file. If the approved profile is discontinued, a donor-panel harvest from a hidden wall of your own house is the honest match."
+   }
+  ],
+  "related": [
+   "siding-repair",
+   "vinyl-siding-repair",
+   "panel-color-matching",
+   "wood-rot-sheathing-repair"
+  ]
  }
 ]
