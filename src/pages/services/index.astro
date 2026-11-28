@@ -10,8 +10,8 @@ import servicesFull from '../../data/services-full.json';
 import { buildGraph } from '../../lib/schema';
 import { serviceUrl } from '../../lib/urls';
 
-const title = 'Siding, Roofing & Exterior Services in Michigan';
-const description = 'All 17 services: vinyl siding repair, installation and replacement, fiber cement, roofing, roof inspection, exterior remodeling, soffit and fascia, gutters and trim — 110 cities.';
+const title = 'Siding, Roofing & Exterior Services — 1,155 Cities, 8 States';
+const description = 'All 17 services: vinyl siding repair, installation, replacement, fiber cement, roofing, roof inspection, exterior remodeling, soffit, fascia, gutters and trim — 1,155 cities, 8 states.';
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/services/', origin).href;
 const jsonld = buildGraph({
@@ -30,8 +30,9 @@ const groups = ['Siding', 'Roofing', 'Exterior'].map((cat) => ({
 <main id="main">
 <section class="sec"><div class="wrap">
   <p class="kicker">Our services</p>
-  <h1>Siding, Roofing &amp; Exterior Services in Michigan</h1>
+  <h1>Siding, Roofing &amp; Exterior Services — 1,155 Cities, 8 States</h1>
   <p class="lede">Repair-first siding work is what this company is built on — cracked, warped and loose panels, partial replacement, panel matching and wood rot restoration. Roofing and exterior services are the same crew, the same inspection-first method, and the same honest scope: priced after inspection, never from a photo.</p>
+  <p class="lede">We work in <strong>1,155 cities across 8 states</strong> — Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9) — with dedicated city pages for the top 10 cities in each state. Michigan is where our research is deepest; the other states are served the same way, with the same inspection-first method. <a href="/service-areas/">See all service areas →</a></p>
   <div class="answer-box"><strong>Direct answer:</strong> Yes — most damaged siding can be repaired without re-siding the whole house, and most roof and trim problems are local too. Every service below starts with an inspection that decides the scope in writing: repair, replace, or nothing yet.</div>
   {groups.map((g) => (
     <>
@@ -43,7 +44,7 @@ const groups = ['Siding', 'Roofing', 'Exterior'].map((cat) => ({
       </div>
     </>
   ))}
-  <div class="price-note"><strong>Cost:</strong> Published ranges (NEXT Exteriors, verified 25 Nov 2026) apply to vinyl siding repair: single panel $150–$300; small section of 3–5 panels $400–$800; corner trim / J-channel $300–$600; sheathing $200–$400 per 4×8 sheet (typical rot job $800–$2,500); full-house replacement $8,000–$14,000 mid-grade. Roofing and other exterior services are priced after inspection — no published figure for those services.</div>
+  <div class="price-note"><strong>Cost:</strong> Published Southeast Michigan contractor figures (NEXT Exteriors, verified 25 Nov 2026) apply to vinyl siding repair: single panel $150–$300; small section of 3–5 panels $400–$800; corner trim / J-channel $300–$600; sheathing $200–$400 per 4×8 sheet (typical rot job $800–$2,500); full-house replacement $8,000–$14,000 mid-grade. These are Southeast Michigan figures, not prices for the other seven states — prices there are fixed after inspection, never from a photo. Roofing and other exterior services are priced after inspection — no published figure for those services.</div>
 </div></section>
 </main>
 <CtaBand heading="Not sure which service you need?" text="Describe the problem — cracked panels, a leak, rotted trim — and we will tell you honestly which service fits, after inspection." />
