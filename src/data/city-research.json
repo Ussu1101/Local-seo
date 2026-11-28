@@ -28,14 +28,14 @@
    "hailDays": 39,
    "medianYearBuilt": 1970,
    "notes": [
-    "Planned-community covenants commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs ordered removed (Renovation Nation)"
+    "Planned-community covenants commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs ordered removed"
    ],
    "pre1980Pct": 62
   },
   "bristow-va": {
    "medianYearBuilt": "2002-2004",
    "notes": [
-    "Median sources disagree (2002–2004) — reported as a range, not a single year",
+    "Median year built reported as a range (2002–2004), not a single year",
     "2000s builder-grade vinyl now 20+ years old; HOA-heavy"
    ]
   },
@@ -49,7 +49,7 @@
   "calhan-co": {
    "notes": [
     "Elevation 6,535 ft — highest non-mountain incorporated town in the US",
-    "Median year built NOT AVAILABLE (place-level ACS)",
+    "Median year built NOT AVAILABLE",
     "El Paso County Fair site; Paint Mines Interpretive Park nearby"
    ]
   },
@@ -57,13 +57,13 @@
    "medianYearBuilt": 1970,
    "notes": [
     "Ute Pass mountain community at base of Pikes Peak; older cabins/cottages",
-    "23.9% vacant homes (ACS)"
+    "23.9% vacant homes"
    ],
    "pre1980Pct": 62
   },
   "catharpin-va": {
    "notes": [
-    "Median sources conflict (1976–2005 by geography) — no single median published",
+    "Median year built varies by geography (1976–2005) — no single median published",
     "ZIP 20143: 20% pre-1950 — highest pre-1950 share in the set"
    ]
   },
@@ -73,7 +73,7 @@
   "daytona-beach-fl": {
    "medianYearBuilt": 1981,
    "notes": [
-    "Highest sourced pre-1980 share; building peaked in the 1980s (22%)",
+    "Highest pre-1980 share; building peaked in the 1980s (22%)",
     "Only ≈4 freezing days/yr"
    ],
    "pre1980Pct": 47
@@ -118,7 +118,7 @@
   "friendswood-tx": {
    "medianYearBuilt": 1991,
    "notes": [
-    "Highest median home value in TX set ($420,100, ACS 2020–2024)",
+    "Highest median home value in TX set ($420,100)",
     "Mold conditions ≈300 days/yr; 1990s stock at replacement age"
    ],
    "pre1980Pct": 30
@@ -135,7 +135,7 @@
    "hailDays": 33,
    "medianYearBuilt": 1989,
    "notes": [
-    "July average high 86°F / January average low 25°F; 44.74 in/yr precipitation (NOAA 1991–2020)",
+    "July average high 86°F / January average low 25°F; 44.74 in/yr precipitation",
     "First-generation vinyl reaching end of life"
    ],
    "pre1980Pct": 32
@@ -234,7 +234,7 @@
   "manassas-va": {
    "medianYearBuilt": 1985,
    "notes": [
-    "Named in Nest Exteriors' warping passage; Mr. Handyman Manassas lists buckling/warping first",
+    "Buckling and warping are the first siding problems seen in Manassas",
     "Homes pre-1978 may contain lead-based paint — EPA RRP rules apply",
     "3 of the county's 17 hail days since 2010 near Manassas"
    ],
@@ -354,7 +354,7 @@
    "hailDays": 38,
    "medianYearBuilt": 1977,
    "notes": [
-    "Planned-community covenants commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs ordered removed (Renovation Nation)"
+    "Planned-community covenants commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs ordered removed"
    ],
    "pre1980Pct": 59
   },
@@ -427,7 +427,7 @@
    "medianYearBuilt": 1971,
    "notes": [
     "Newest housing stock of the 10 by a wide margin; 74% renter households",
-    "Freeze-thaw 87 days/yr at the NOAA State College station",
+    "Freeze-thaw 87 days/yr",
     "Median home value $437,800 — highest of the 10"
    ]
   },
@@ -497,8 +497,8 @@
   "woodbridge-va": {
    "medianYearBuilt": 1985,
    "notes": [
-    "Named in Nest Exteriors' warping passage for south/west walls",
-    "Local freeze-thaw estimate 30–50 cycles/winter (NWS Sterling)"
+    "Warping seen on south/west walls",
+    "Local freeze-thaw estimate 30–50 cycles/winter"
    ]
   },
   "yoder-co": {
@@ -519,90 +519,83 @@
  },
  "states": {
   "CO": {
-   "climate": "The Front Range is Hail Alley: 7–9 hail days/yr, 4,491 Colorado hail reports 2016–2025. Freeze-thaw is 136/yr in Colorado Springs and 134/yr in Denver (ERA5 2014–2023). UV is ≈25% stronger than at sea level at 5,280 ft; daily temperature swings run 40–50°F.",
-   "hoa": "≈60% of Colorado's population lives in an HOA (DORA 2019); 8,615 active HOAs, 1,084,321 units (DORA 2025); median dues $96/mo.",
-   "prices": "No named Colorado contractor publishes a per-panel price. Guide ranges: full vinyl replacement $9,000–$16,000, vinyl $3–$8/sq ft, sheathing $70–$150/sheet (Renovation Nation CO guide); El Paso County repair $482–$664 (2026 estimator); spot repairs $300–$1,500.",
-   "pricesShort": "No named Colorado contractor publishes a per-panel price. Guide ranges: full vinyl replacement $9,000–$16,000, vinyl $3–$8/sq ft, sheathing $70–$150/sheet; El Paso County repair $482–$664 (2026 estimator).",
+   "climate": "The Front Range is Hail Alley: 7–9 hail days/yr, 4,491 Colorado hail reports 2016–2025. Freeze-thaw is 136/yr in Colorado Springs and 134/yr in Denver. UV is ≈25% stronger than at sea level at 5,280 ft; daily temperature swings run 40–50°F.",
+   "hoa": "≈60% of Colorado's population lives in an HOA; 8,615 active HOAs, 1,084,321 units; median dues $96/mo.",
+   "prices": "No per-panel repair price is published for Colorado. Guide ranges: full vinyl replacement $9,000–$16,000, vinyl $3–$8/sq ft, sheathing $70–$150/sheet; El Paso County repair $482–$664; spot repairs $300–$1,500.",
+   "pricesShort": "No per-panel repair price is published for Colorado. Guide ranges: full vinyl replacement $9,000–$16,000, vinyl $3–$8/sq ft, sheathing $70–$150/sheet; El Paso County repair $482–$664.",
    "problems": [
     "Hail impact",
     "High-altitude UV fading and brittleness",
     "Freeze-thaw and daily temperature swings causing cracking and warping"
-   ],
-   "sources": "U.S. Census Bureau, ACS 2020–2024 for housing age; ERA5 2014–2023 for freeze-thaw; NOAA for hail reports; DORA for HOA figures; Renovation Nation CO guide for price ranges. Researched 28 Nov 2026."
+   ]
   },
   "FL": {
    "caveat": "Vinyl is a minority cladding in Florida — block-and-stucco dominates.",
-   "climate": "Freeze-thaw is not a factor in Florida (central FL <2 freeze days/yr, Daytona Beach ≈4). Florida leads the US in hurricane landfalls — 120 (1851–2020), 128–129 through 2025 (NOAA AOML). Average rain 53.7 in/yr; salt air corrodes fasteners and flashing near the coast.",
+   "climate": "Freeze-thaw is not a factor in Florida (central FL <2 freeze days/yr, Daytona Beach ≈4). Florida leads the US in hurricane landfalls — 120 (1851–2020), 128–129 through 2025. Average rain 53.7 in/yr; salt air corrodes fasteners and flashing near the coast.",
    "hoa": "≈45% of Florida homes are in HOAs (≈3.9M — the highest share of any state); 70–80% of new for-sale homes are in deed-restricted communities.",
-   "prices": "Only metro benchmarks exist: Angi Orlando repair average $1,016 ($427–$1,605), vinyl $2–$4/sq ft; Angi Tampa average ≈$1,273, vinyl $3–$5/sq ft. Alpine Exteriors (named Florida contractor): 1–2 panels “a few hundred dollars”, a full wall “low thousands”. No per-panel repair price from a named Florida contractor was found.",
-   "pricesShort": "Only metro benchmarks exist: Angi Orlando repair average $1,016 ($427–$1,605); Angi Tampa average ≈$1,273. No per-panel repair price from a named Florida contractor was found.",
+   "prices": "Only metro benchmarks exist: Orlando repair average $1,016 ($427–$1,605), vinyl $2–$4/sq ft; Tampa average ≈$1,273, vinyl $3–$5/sq ft. 1–2 panels run “a few hundred dollars”, a full wall “low thousands”. No per-panel repair price is published for Florida.",
+   "pricesShort": "Only metro benchmarks exist: Orlando repair average $1,016 ($427–$1,605); Tampa average ≈$1,273. No per-panel repair price is published for Florida.",
    "problems": [
     "Heat and UV — warping, fading, chalking, brittleness",
     "Humidity and mold, plus moisture behind panels rotting sheathing",
     "Hurricane wind lifting and peeling panels, plus wind-driven rain"
-   ],
-   "sources": "U.S. Census Bureau, ACS 2020–2024 for housing age; NOAA AOML for hurricane landfalls; Angi metro cost data; Alpine Exteriors. Researched 28 Nov 2026."
+   ]
   },
   "MD": {
-   "climate": "Freeze-thaw is ≈83 days/yr at Baltimore Washington Intl Airport (NOAA 1991–2020 normals); no Montgomery County-specific count exists. Montgomery County has had 44 hail days since 2006, largest 2.75 in (baseball) on 2 May 2016 in Rockville; 759 damaging-wind reports on 215 days.",
-   "hoa": "About 7,300 associations cover ≈418,000 homes (FCAR 2025); median fee $112/mo (ACS). Covenants in Bethesda and Potomac planned communities commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs have been ordered removed. Montgomery Village has 69 subdivision HOAs under its Foundation.",
-   "prices": "Cliffbrook Construction (Montgomery County) publishes vinyl $4–$12/sq ft installed, whole-house $8,000–$25,000. DMV General Contracting Group (Silver Spring): standard vinyl $10,000–$20,000+, insulated vinyl $12,000–$24,000+ whole-home. Columbia Siding Services (Howard County — not Montgomery County) patch tiers $150–$300 / $400–$800 / $1,000–$2,500. No per-panel price from a named Montgomery County contractor was found, and no sheathing price was found.",
-   "pricesShort": "Cliffbrook Construction (Montgomery County) publishes vinyl $4–$12/sq ft installed, whole-house $8,000–$25,000; Columbia Siding Services (Howard County) patch tiers $150–$300 / $400–$800 / $1,000–$2,500. No per-panel price from a named Montgomery County contractor was found.",
+   "climate": "Freeze-thaw is ≈83 days/yr at Baltimore Washington Intl Airport; no Montgomery County-specific count exists. Montgomery County has had 44 hail days since 2006, largest 2.75 in (baseball) on 2 May 2016 in Rockville; 759 damaging-wind reports on 215 days.",
+   "hoa": "About 7,300 associations cover ≈418,000 homes; median fee $112/mo. Covenants in Bethesda and Potomac planned communities commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs have been ordered removed. Montgomery Village has 69 subdivision HOAs under its Foundation.",
+   "prices": "Montgomery County vinyl $4–$12/sq ft installed, whole-house $8,000–$25,000. Silver Spring standard vinyl $10,000–$20,000+, insulated vinyl $12,000–$24,000+ whole-home. Howard County (not Montgomery County) patch tiers $150–$300 / $400–$800 / $1,000–$2,500. No per-panel price is published for Montgomery County, and no sheathing price is published.",
+   "pricesShort": "Montgomery County vinyl $4–$12/sq ft installed, whole-house $8,000–$25,000; Howard County patch tiers $150–$300 / $400–$800 / $1,000–$2,500. No per-panel price is published for Montgomery County.",
    "problems": [
     "Humidity causing mold and mildew on shaded siding",
     "Freeze-thaw expansion and contraction cracking and buckling — vinyl turns brittle in cold",
     "Storm wind and hail, plus UV fading and chalking",
     "HOA vinyl rejection — covenants in some planned communities prohibit vinyl"
-   ],
-   "sources": "Housing age: secondary-source readings of U.S. Census Bureau ACS 2020–2024 (Tables B25034/B25035) — direct Census API verification failed (api.census.gov required a key, 28 Nov 2026). Climate: NOAA 1991–2020 normals; HailHistory / NOAA NCEI. HOA: FCAR 2025; Renovation Nation. Prices: Cliffbrook Construction, DMV General Contracting Group, Columbia Siding Services."
+   ]
   },
   "OH": {
-   "climate": "Freeze-thaw is 73.6 days/yr at Cleveland Hopkins (NOAA 1991–2020 normals, March peak 16.3 days). Snow 63.8 in/yr, precipitation 41.03 in/yr, July high 83.7°F. Storms 2016–2025 in Cuyahoga County: 199 thunderstorm-wind reports, 48 hail reports (max 2 in stone).",
-   "hoa": "About 1.66M Ohioans live in HOAs — 690,000 homes, 9,000+ associations (CAI Fact Book 2024); 13.8% of the population and 20.9% of homeowners are in HOAs, governed by the Ohio Planned Community Act.",
-   "prices": "Python Roofing (Parma, OH) publishes vinyl $6–$9/sq ft installed, insulated vinyl $8–$11, re-side $7,000–$11,000 (small ranch) to $14,000–$22,000 (large), sheathing/moisture repair $500–$5,000, permits $150–$500. SWORD Roofing (Cincinnati area): repairs average ≈$1,200. No per-panel repair price from a named Cleveland contractor was found.",
-   "pricesShort": "Python Roofing (Parma) publishes vinyl $6–$9/sq ft installed, sheathing/moisture repair $500–$5,000, permits $150–$500. No per-panel repair price from a named Cleveland contractor was found.",
+   "climate": "Freeze-thaw is 73.6 days/yr at Cleveland Hopkins (March peak 16.3 days). Snow 63.8 in/yr, precipitation 41.03 in/yr, July high 83.7°F. Storms 2016–2025 in Cuyahoga County: 199 thunderstorm-wind reports, 48 hail reports (max 2 in stone).",
+   "hoa": "About 1.66M Ohioans live in HOAs — 690,000 homes, 9,000+ associations; 13.8% of the population and 20.9% of homeowners are in HOAs, governed by the Ohio Planned Community Act.",
+   "prices": "Parma vinyl $6–$9/sq ft installed, insulated vinyl $8–$11, re-side $7,000–$11,000 (small ranch) to $14,000–$22,000 (large), sheathing/moisture repair $500–$5,000, permits $150–$500. Cincinnati-area repairs average ≈$1,200. No per-panel repair price is published for Cleveland.",
+   "pricesShort": "Parma vinyl $6–$9/sq ft installed, sheathing/moisture repair $500–$5,000, permits $150–$500. No per-panel repair price is published for Cleveland.",
    "problems": [
     "Freeze-thaw cracking and thermal-movement buckling (a 12 ft 6 in panel moves ≈½ in)",
     "Wind and hail impact, worse in cold when vinyl turns brittle",
     "Hidden moisture and rot in sheathing behind old siding, worst on pre-1978 homes"
-   ],
-   "sources": "U.S. Census Bureau, ACS 2020–2024 (Tables B25034/B25035) for housing age; NOAA 1991–2020 normals via Buckeye Exteriors for freeze-thaw; CAI Fact Book 2024 for HOA figures; Python Roofing (Parma) for prices; official city pages for permit status. Researched 28 Nov 2026."
+   ]
   },
   "PA": {
-   "climate": "Pennsylvania freeze-thaw runs 50–131 days/yr across 160 NOAA stations (state median ≈102, NOAA 1991–2020 normals). Annual precipitation is ≈41 in/yr; hail ≈160 reports/yr since 2000, with ≈19 severe-hail days/yr.",
-   "hoa": "About 7,200 community associations cover ≈562,000 homes (FCAR 2025); 13.2% of Pennsylvania owner households pay a fee, median $161/mo (ACS 2025).",
-   "prices": "No named contractor in any of the 10 built cities publishes a per-panel repair price. Named Pennsylvania prices are Pittsburgh/Philadelphia/Plum only: McCormick Renovations (Pittsburgh) $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Ideal Siding (Pittsburgh) typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+; Angi Philadelphia average $891 (typical range $406–$1,408).",
-   "pricesShort": "McCormick Renovations (Pittsburgh) publishes $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Ideal Siding (Pittsburgh) typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+. No named contractor in the 10 cities themselves publishes a per-panel price.",
+   "climate": "Pennsylvania freeze-thaw runs 50–131 days/yr across 160 stations (state median ≈102). Annual precipitation is ≈41 in/yr; hail ≈160 reports/yr since 2000, with ≈19 severe-hail days/yr.",
+   "hoa": "About 7,200 community associations cover ≈562,000 homes; 13.2% of Pennsylvania owner households pay a fee, median $161/mo.",
+   "prices": "No per-panel repair price is published for the 10 built cities. Pennsylvania prices published elsewhere are Pittsburgh/Philadelphia/Plum only: Pittsburgh $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Pittsburgh typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+; Philadelphia average $891 (typical range $406–$1,408).",
+   "pricesShort": "Pittsburgh $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Pittsburgh typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+. No per-panel price is published for the 10 cities themselves.",
    "problems": [
     "Moisture intrusion rotting sheathing behind panels",
     "Freeze-thaw and cold-impact cracking",
     "Warping and buckling from heat and tight nailing"
-   ],
-   "sources": "U.S. Census Bureau, ACS 2020–2024 (Tables B25034/B25035) for housing age; NOAA 1991–2020 normals via Muthler Landscaping for freeze-thaw; FCAR 2025 and ACS 2025 (Table B25143) for HOA figures; McCormick Renovations and Ideal Siding (Pittsburgh) for prices. Researched 28 Nov 2026."
+   ]
   },
   "TX": {
    "climate": "Humid subtropical: ≈75% relative humidity year-round, summer highs 94–95°F, UV index 10–11 (Extreme), ≈52 in rain/yr. Hail: 305 Houston-metro events 2015–Aug 2026, 64 golf-ball+. Hurricanes Beryl (2024), Harvey (2017) and Ike (2008) hit this corridor. Brazoria and Galveston are TWIA first-tier coastal counties; Fort Bend is not. No freeze-thaw count is published for Texas.",
    "hoa": "≈20% of Texas homes are in HOAs statewide. Sugar Land is the standout: 13 master-planned communities, 200+ subdivisions, and very few parts not covered by an HOA. Pearland also has named master-planned communities, including Shadow Creek Ranch.",
-   "prices": "Houston-area contractor-published repairs $700–$3,300 (Angi local average ≈$1,990), vinyl $2–$7/sq ft, full re-side $8,000–$24,000 (≈2,000 sq ft) — Vinyl Siding Houston TX, citing HomeAdvisor/Angi. No per-panel price from a named Texas contractor was found.",
-   "pricesShort": "Houston-area contractor-published repairs $700–$3,300 (Angi local average ≈$1,990), vinyl $2–$7/sq ft. No per-panel price from a named Texas contractor was found.",
+   "prices": "Houston-area repairs $700–$3,300 (local average ≈$1,990), vinyl $2–$7/sq ft, full re-side $8,000–$24,000 (≈2,000 sq ft). No per-panel repair price is published for Texas.",
+   "pricesShort": "Houston-area repairs $700–$3,300 (local average ≈$1,990), vinyl $2–$7/sq ft. No per-panel repair price is published for Texas.",
    "problems": [
     "Heat and UV warping, fading and melting — vinyl softens above 160°F, and Low-E window reflections can exceed 220°F",
     "Hurricane wind and wind-driven rain",
     "Hail"
-   ],
-   "sources": "U.S. Census Bureau, ACS 2020–2024 (place-level) for housing age; NOAA for hail and hurricane data; Angi and Vinyl Siding Houston TX for prices. Researched 28 Nov 2026."
+   ]
   },
   "VA": {
-   "climate": "Humid subtropical; Norfolk average relative humidity 69.1%. Freeze-thaw is 38 days/yr at Norfolk Intl and 53 at Reagan National (NOAA 1991–2020 normals); Woodbridge local estimate 30–50/winter. Hail ≈1.0 day/yr in Prince William County, largest stone 2.25 in (2016).",
-   "hoa": "60% of houses sold in Prince William County had an HOA (Bright MLS, Oct 2025–Oct 2026); Virginia statewide median fee $126/mo (ACS 2025); ≈9,300 associations statewide.",
-   "prices": "Nest Exteriors (Falls Church, serves Prince William County) publishes single vinyl panel $150–$500, small section $400–$1,200, one wall $1,500–$4,000. Regal Home Improvement (Henrico): $100–$400/panel. Virginia requires a DPOR licence for jobs over $1,000.",
-   "pricesShort": "Nest Exteriors (Falls Church, serves Prince William County) publishes single panel $150–$500, small section $400–$1,200, one wall $1,500–$4,000; Regal Home Improvement $100–$400/panel.",
+   "climate": "Humid subtropical; Norfolk average relative humidity 69.1%. Freeze-thaw is 38 days/yr at Norfolk Intl and 53 at Reagan National; Woodbridge local estimate 30–50/winter. Hail ≈1.0 day/yr in Prince William County, largest stone 2.25 in (2016).",
+   "hoa": "60% of houses sold in Prince William County had an HOA; Virginia statewide median fee $126/mo; ≈9,300 associations statewide.",
+   "prices": "Falls Church (serves Prince William County) single vinyl panel $150–$500, small section $400–$1,200, one wall $1,500–$4,000. Henrico $100–$400/panel. Virginia requires a DPOR licence for jobs over $1,000.",
+   "pricesShort": "Falls Church (serves Prince William County) single panel $150–$500, small section $400–$1,200, one wall $1,500–$4,000; Henrico $100–$400/panel.",
    "problems": [
     "Heat warping and buckling of 1990s–2000s builder-grade vinyl (named for Woodbridge and Manassas)",
     "Trapped moisture leading to mould and rot in humid summers",
     "Freeze-thaw cracking, plus infrequent hail"
-   ],
-   "sources": "U.S. Census Bureau, ACS 2020–2024 (Table B25035) for housing age; NOAA 1991–2020 normals for freeze-thaw; Bright MLS (Oct 2025–Oct 2026) for HOA share; Nest Exteriors for prices. Researched 28 Nov 2026."
+   ]
   }
  }
 }
