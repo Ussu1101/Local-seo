@@ -85,7 +85,9 @@ const jsonld = buildGraph({
           <p>ZIPs: {c.ZipsList.join(', ')} · Payout: {fmt(c.PayoutMax)}{state.code === 'MI' ? ` · ${countyLabel(normalizeCounty(c.County))}` : ''}</p>
           <p>{isBuilt
             ? <a class="go" href={cityUrl(link)}>Vinyl siding repair in {displayAllCity(c)} →</a>
-            : 'City page coming in a later wave — coverage from the same 1,155-city data.'}</p>
+            : c.Slug === 'usaf-academy-co'
+              ? 'No dedicated page — the U.S. Air Force Academy is a federal military base with no private homeowner market.'
+              : 'City page coming in a later wave — coverage from the same 1,155-city data.'}</p>
         </article>
       );
     })}
