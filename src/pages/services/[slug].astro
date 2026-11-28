@@ -48,8 +48,8 @@ const jsonld = buildGraph({
   title={service.title}
   sub={service.description}
   image={service.image ?? '/images/Vinyl_repair_services__Header.webp'}
-  imageAlt={service.imageAlt || 'Damaged siding on a Michigan home — the kind of exterior damage homeowners call about'}
-  caption={service.image ? service.name + ' in Michigan' : 'Photo: damaged siding (hero image shows peeling painted wood siding, captioned as damaged siding, not vinyl)'}
+  imageAlt={service.imageAlt || 'Damaged siding on a home — the kind of exterior damage homeowners call about'}
+  caption={service.image ? service.name : 'Photo: damaged siding (hero image shows peeling painted wood siding, captioned as damaged siding, not vinyl)'}
   primaryCtaLabel={`Call ${CONTACT.phoneDisplay}`}
   primaryCtaHref={`tel:${CONTACT.phoneTel}`}
   secondaryCtaLabel="Browse all services"
@@ -96,11 +96,11 @@ const jsonld = buildGraph({
   </div>
 
   <SectionHeading kicker="Where we work" heading={`Get ${service.name} in these cities`} />
-  <p class="lede">This service is available across our first service wave — 10 cities with dedicated pages — and across all 110 Michigan cities in our coverage area.</p>
+  <p class="lede">This service is available across our first service wave — 10 cities with dedicated pages — and across all 110 cities in our coverage area.</p>
   <div class="citylist">
     {FIRST_TEN.map((c) => <a href={`/service-areas/${c.slug}/`}>{c.display}</a>)}
   </div>
-  <p><a href="/service-areas/">See all 110 Michigan cities →</a></p>
+  <p><a href="/service-areas/">See all 110 cities →</a></p>
 
   <SectionHeading kicker="Get started" heading="Call to book your free inspection" />
   <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the city, the problem, and whether there is an HOA or inspection deadline. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
