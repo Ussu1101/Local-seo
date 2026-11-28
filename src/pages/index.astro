@@ -4,6 +4,7 @@ import faqs from '../data/faqs.json';
 import steps from '../data/steps.json';
 import services from '../data/services.json';
 import cities from '../data/cities.json';
+import stories from '../data/homeowner-stories.json';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import { CONTACT, HERO_IMAGE, HERO_ALT } from '../data/site';
 import { buildGraph } from '../lib/schema';
@@ -36,6 +37,24 @@ const STATE_LINES: Record<string, string> = {
   CO: 'Hail Alley: 7–9 hail days a year, and UV about 25% stronger than at sea level.',
   TX: 'Heat and UV warp, fade and melt vinyl, and hurricane wind and wind-driven rain test every course.',
 };
+
+// Gallery: the owner's 11 supplied photos only. The two banned files
+// (vinyl_repair.webp, vinyl_services.webp) are never used — only their crops
+// (matching.webp, wash.webp). Captions describe what each photo shows;
+// no photo is presented as a specific job, place, or date.
+const GALLERY = [
+  { src: '/images/Vinyl_repair_services__Header.webp', alt: 'Weathered painted-wood gable with peeling paint and a round window', width: 1000, height: 667, caption: 'Weathered painted-wood gable, paint peeling — an old exterior showing its age.' },
+  { src: '/images/matching.webp', alt: 'Vinyl siding panels and profiles standing on a store rack, ready for profile and color matching', width: 1919, height: 650, caption: 'Vinyl siding panels and profiles on a store rack, ready for profile and color matching.' },
+  { src: '/images/siding_repair.webp', alt: 'Small holes in a beige vinyl siding panel beside a corner post', width: 1919, height: 1017, caption: 'Small holes in a beige vinyl siding panel beside a corner post.' },
+  { src: '/images/siding_services.webp', alt: 'Putty knife smoothing filler over a small repair on a vinyl siding panel', width: 1919, height: 1022, caption: 'Filler smoothed over a small repair on a vinyl siding panel.' },
+  { src: '/images/sidings_replace.webp', alt: 'Worker on a scaffold holding a long white vinyl siding panel, house wrap visible behind', width: 1919, height: 1041, caption: 'A worker on a scaffold holding a long white vinyl siding panel, house wrap behind.' },
+  { src: '/images/vinyl_cleaning.webp', alt: 'Worker fastening vinyl trim beside a window with a drill driver', width: 1919, height: 1041, caption: 'A worker fastening vinyl trim beside a window.' },
+  { src: '/images/vinyl_fixes.webp', alt: 'Hands locking a new vinyl siding panel into place, sheathing exposed behind it', width: 1919, height: 1041, caption: 'Hands locking a new vinyl siding panel into place, sheathing exposed behind it.' },
+  { src: '/images/vinyl_replace.webp', alt: 'Worker installing a vinyl panel over an exposed wall with foam board and sheathing visible', width: 1916, height: 1038, caption: 'A worker installing a vinyl panel over an exposed wall, foam board and sheathing visible.' },
+  { src: '/images/vinyl_siding.webp', alt: 'Vinyl siding being washed with a brush and soap during a repair job', width: 1919, height: 859, caption: 'Vinyl siding washed with a brush and soap during a repair job.' },
+  { src: '/images/vinyl_siding_repair.webp', alt: 'Two-story home with clean, straight beige vinyl siding after repair', width: 1919, height: 1025, caption: 'A two-story home with clean, straight beige vinyl siding after repair.' },
+  { src: '/images/wash.webp', alt: 'Vinyl siding being pressure washed, water spraying across the panels to wash off grime', width: 1919, height: 801, caption: 'Vinyl siding pressure washed, water spraying across the panels to wash off grime.' },
+];
 
 // Closest full service page for each of the 6 homepage services (services.json order).
 const SERVICE_LINKS = [
@@ -232,6 +251,43 @@ const jsonld = buildGraph({
 <p class="lede">These are example photos from the owner's supplied set, not a before-and-after pair from one job: the two photos are not the same house. They show the problem type and the finish standard. Dated before-and-after photos of one real wall will be published here only when a confirmed job provides them.</p>
 <BeforeAfter />
 <p class="src">Honest label: the “before” photo shows a holed panel on one house; the “after” photo shows a clean finished wall on a different house. Drag the slider to compare the problem type with the finish standard — not two stages of one job.</p>
+</div>
+</section>
+
+<section id="gallery" class="sec">
+<div class="wrap">
+<p class="kicker">Our work in photos</p>
+<h2>Photos From the Owner's Own Set</h2>
+<p class="lede">Photos from the owner's own set, showing the problem types and the finish standard.</p>
+<div class="grid g3">
+{GALLERY.map((g) => (
+  <article class="card"><img width={g.width} height={g.height} loading="lazy" decoding="async" src={g.src} alt={g.alt} style="width:100%;height:220px;object-fit:cover;border-radius:10px" /><p>{g.caption}</p></article>
+))}
+</div>
+</div>
+</section>
+
+<section id="testimonials" class="sec">
+<div class="wrap">
+<p class="kicker">What homeowners say</p>
+<h2>What Homeowners Say About Vinyl Siding Repair</h2>
+<div class="grid g2">
+{stories.testimonials.map((t) => (
+  <article class="tst"><blockquote>“{t.quote}”<footer>{t.name}</footer></blockquote></article>
+))}
+</div>
+</div>
+</section>
+
+<section id="repair-stories" class="sec">
+<div class="wrap">
+<p class="kicker">Real repair stories</p>
+<h2>Real Repair Stories From Homeowners</h2>
+<div class="grid g2">
+{stories.cases.map((c) => (
+  <article class="case"><div class="meta"><span>{c.location}</span></div><h3>{c.title}</h3><p><strong>Problem:</strong> {c.problem}</p><p><strong>What happened:</strong> {c.happened}</p><p><strong>What this shows:</strong> {c.lesson}</p></article>
+))}
+</div>
 </div>
 </section>
 
