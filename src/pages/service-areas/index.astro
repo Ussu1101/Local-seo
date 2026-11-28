@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ALL_CITIES, COUNTIES, citiesByCounty, countyLabel, displayCity, slugifyCity, FIRST_TEN, cityZips } from '../../lib/cities';
+import { buildGraph } from '../../lib/schema';
+import { cityUrl } from '../../lib/urls';
+
+const title = 'Service Areas — Vinyl Siding Repair in 110 Michigan Cities';
+const description = 'Vinyl siding repair and partial replacement across 110 Michigan cities in Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe and Lenawee counties.';
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL('/service-areas/', origin).href;
+const built = new Set(FIRST_TEN.map((c) => c.slug));
+const jsonld = buildGraph({
+  origin, url, title, description,
+  cities: ALL_CITIES.map((c) => ({ City: c.City, County: c.County })),
+  breadcrumbs: [{ name: 'Service Areas' }],
+  includeFaq: false, includeHowTo: false,
+});
+---
+<BaseLayout title={title} description={description} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Service Areas' }]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">Where we work</p>
+  <h1>Service Areas — 110 Michigan Cities, 7 Counties</h1>
+  <p class="lede">Vinyl siding repair and partial replacement across Southeast Michigan: 110 cities, 171 ZIP codes, in Oakland (38), Macomb (19), Washtenaw (8), Wayne (18), Livingston (6), Monroe (9) and Lenawee (12) counties.</p>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — we serve all 110 cities listed below. The first 10 cities have their own dedicated pages with ZIP codes, housing eras, neighbourhoods and top local issues. The remaining 100 cities are covered from the same data and get their own pages as the site rolls out in waves — they are data-ready, not built, so no thin city page is published before its local content is ready.</div>
+
+  <SectionHeading kicker="First service wave" heading="10 cities with dedicated pages" />
+  <div class="citylist">
+    {FIRST_TEN.map((c) => <a href={cityUrl(c.slug)}>{c.display}</a>)}
+  </div>
+
+  {COUNTIES.map((county) => (
+    <>
+      <SectionHeading kicker={countyLabel(county)} heading={`${countyLabel(county)} — ${citiesByCounty(county).length} cities`} />
+      <div class="area-grid">
+        {citiesByCounty(county).map((c) => {
+          const slug = slugifyCity(displayCity(c.City));
+          const isBuilt = built.has(slug);
+          return (
+            <article class="card">
+              <h3>{isBuilt ? <a href={cityUrl(slug)}>{displayCity(c.City)}</a> : displayCity(c.City)}</h3>
+              <p>ZIPs: {cityZips(c).join(', ')} · {countyLabel(c.County)}</p>
+              <p>{isBuilt ? <a class="go" href={cityUrl(slug)}>Vinyl siding repair in {displayCity(c.City)} →</a> : 'City page coming in a later wave — coverage from the same 110-city data.'}</p>
+            </article>
+          );
+        })}
+      </div>
+    </>
+  ))}
+</div></section>
+</main>
+<CtaBand heading="Your city is on the list — now tell us about the wall" text="Cracked, warped or loose panels, a faded profile nobody matches, or rot behind the siding: call for a repair-first inspection." />
+<Footer />
+</BaseLayout>

@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check-placeholders": "node tools/check-placeholders.mjs",
+    "seo-audit": "node tools/seo-audit.mjs",
+    "generate-llms": "node tools/generate-llms.mjs",
+    "verify": "npm run build && node tools/check-placeholders.mjs && node tools/seo-audit.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"

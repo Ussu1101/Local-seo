@@ -6,6 +6,23 @@ import services from '../data/services.json';
 import cities from '../data/cities.json';
 import { CONTACT, SHOW_PLACEHOLDER_LABELS, HERO_IMAGE, HERO_ALT } from '../data/site';
 import { buildGraph } from '../lib/schema';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+
+// Closest full service page for each of the 6 homepage services (services.json order).
+const SERVICE_LINKS = [
+  '/services/vinyl-siding-repair/',
+  '/services/siding-replacement/',
+  '/services/siding-repair/',
+  '/services/siding-repair/',
+  '/services/soffit-fascia/',
+  '/services/siding-repair/',
+];
 
 // SEO strings below are unchanged from the original page.
 const title = "Vinyl Siding Repair & Partial Replacement in Michigan — Homepage";
@@ -17,49 +34,19 @@ const jsonld = buildGraph({
 });
 ---
 <BaseLayout title={title} description={description} jsonld={jsonld}>
-<header class="site-header">
-<div class="topbar"><div class="wrap">
-<span><span class="stars" aria-hidden="true">★★★★★</span> <a href="#testimonials">Review Us</a></span>
-<span>☎ <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a></span>
-<span class="loc">📍 Sterling Heights, MI</span>
-<span>Mon–Sat · Southeast Michigan</span>
-</div></div>
-<div class="navbar"><div class="wrap navrow">
-<a class="brand" href="#top" aria-label="Vinyl Siding Repair Michigan — home">
-<svg class="brand-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#d8232a"/><path d="M5 10h22M5 16h22M5 22h22" stroke="#fff" stroke-width="3"/><path d="M5 22h9" stroke="#26467f" stroke-width="3"/></svg>
-<span class="brand-txt"><strong>Vinyl Siding Repair</strong><small>Michigan</small></span></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-<nav id="primary-nav" class="nav" aria-label="Primary">
-<a href="#top">Home</a>
-<a href="#services">Services</a>
-<a href="#cost">Costs</a>
-<a href="#process">Our Process</a>
-<a href="#answers">FAQs</a>
-<a href="#testimonials">Reviews</a>
-<a href="#before-after">Gallery</a>
-<a href="#local">Areas We Serve</a>
-<a href="#cta">Contact Us</a>
-</nav>
-</div></div>
-</header>
+<Header />
 
-<section class="hero" id="top">
-<div class="wrap hero-grid">
-<div class="hero-copy">
-<h1>Vinyl Siding Repair &amp; Partial Replacement in Michigan</h1>
-<div class="rule"></div>
-<p class="sub">Cracked, warped &amp; loose panels — repaired or partially replaced, matched to your faded or discontinued profile, with the wood behind the wall checked on every job.</p>
-<div class="cta-row">
-<a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a>
-<a class="btn btn-ghost" href="#cost">See Michigan Repair Costs</a>
-</div>
-</div>
-<figure class="hero-photo">
-<img src={HERO_IMAGE} alt={HERO_ALT} width="1000" height="667" fetchpriority="high" decoding="async" />
-<figcaption>Damaged, peeling siding — the kind of exterior damage Michigan homeowners call about</figcaption>
-</figure>
-</div>
-</section>
+<Hero
+  title="Vinyl Siding Repair &amp; Partial Replacement in Michigan"
+  sub="Cracked, warped & loose panels — repaired or partially replaced, matched to your faded or discontinued profile, with the wood behind the wall checked on every job."
+  image={HERO_IMAGE}
+  imageAlt={HERO_ALT}
+  caption="Damaged, peeling siding — the kind of exterior damage Michigan homeowners call about"
+  primaryCtaLabel="Request a Free Estimate"
+  primaryCtaHref="/quote/"
+  secondaryCtaLabel={`Call ${CONTACT.phoneDisplay}`}
+  secondaryCtaHref={`tel:${CONTACT.phoneTel}`}
+/>
 <div class="proof"><div class="wrap">
 <span>Repair only — not full re-siding</span><span>Small jobs welcome — even a few panels</span><span>110 Michigan cities · 7 counties</span><span>Mon–Sat · Southeast Michigan</span>
 </div></div>
@@ -95,7 +82,7 @@ const jsonld = buildGraph({
 <h2>Vinyl Siding Repair Services in Michigan</h2>
 <div class="svc-grid">
 {services.map((s, i) => (
-  <article class="card svc"><span class="svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3 set:html={s.name} /><p set:html={s.desc} /></article>
+  <ServiceCard name={s.name} desc={s.desc} href={SERVICE_LINKS[i]} index={i} />
 ))}
 </div>
 </div>
@@ -181,7 +168,8 @@ const jsonld = buildGraph({
 <article class="card"><h3>HOA suburbs &amp; older no-HOA streets</h3><p>Verified HOA subdivisions in Macomb, Washington, and Clinton townships, Novi, Rochester Hills, Troy, Brighton, and Howell run on cure-letter deadlines and approved profiles — we match and document for them. Older streets like much of St. Clair Shores mostly have no HOA; there, the deadline that matters is the buyer's home inspection instead.</p></article>
 </div>
 <h3>First service wave — 10 cities</h3>
-<div class="citylist"><span>Sterling Heights</span><span>Warren</span><span>Troy</span><span>Livonia</span><span>Novi</span><span>Ann Arbor</span><span>Clinton Township</span><span>Royal Oak</span><span>Rochester Hills</span><span>St. Clair Shores</span></div>
+<div class="citylist"><a href="/service-areas/sterling-heights/">Sterling Heights</a><a href="/service-areas/warren/">Warren</a><a href="/service-areas/troy/">Troy</a><a href="/service-areas/livonia/">Livonia</a><a href="/service-areas/novi/">Novi</a><a href="/service-areas/ann-arbor/">Ann Arbor</a><a href="/service-areas/clinton-township/">Clinton Township</a><a href="/service-areas/royal-oak/">Royal Oak</a><a href="/service-areas/rochester-hills/">Rochester Hills</a><a href="/service-areas/st-clair-shores/">St. Clair Shores</a></div>
+<p><a href="/service-areas/">See all 110 Michigan cities →</a></p>
 <p>Full coverage: <strong>110 Michigan cities across 7 counties</strong> — Oakland (38), Macomb (19), Washtenaw (8), Wayne (18), Livingston (6), Monroe (9), and Lenawee (12) — each getting its own city page with its ZIP codes, housing eras, and top local issues as the site rolls out in waves.</p>
 <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div>
@@ -210,14 +198,7 @@ const jsonld = buildGraph({
 <h2>Straight Answers — The Questions Homeowners Actually Ask</h2>
 <p class="lede">Question headings below are written exactly as homeowners search them, with precise short answers — separate from the service headings above.</p>
 
-<div class="faq">
-{faqs.map((f, i) => (
-  <details class="qa" open={i === 0}>
-    <summary><h2 set:html={f.q} /></summary>
-    <p set:html={f.a} />
-  </details>
-))}
-</div>
+<FaqAccordion faqs={faqs} />
 </div>
 </section>
 
@@ -239,13 +220,8 @@ const jsonld = buildGraph({
 <div class="wrap">
 <p class="kicker">Before &amp; after</p>
 <h2>Drag to Compare</h2>
-<div class="ba" id="baBox">
-<span class="tag" style="left:10px">BEFORE — holed panel</span><span class="tag" style="right:10px">AFTER — finished wall</span>
-<img width="1919" height="1017" loading="lazy" decoding="async" src="/images/siding_repair.webp" alt="Before: vinyl siding panel with small holes beside a corner post"/>
-<div class="after" id="baAfter"><img width="1919" height="1025" loading="lazy" decoding="async" src="/images/vinyl_siding_repair.webp" alt="After: clean finished vinyl siding on a two-storey home"/></div>
-<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Slide to compare before and after"/>
-</div>
-<p class="src">Illustrated pair, honestly labelled: the two photos are <strong>not the same house</strong>. They show the problem type and the finish standard. On the live site this slider is replaced job-by-job with dated photos of one real wall, same angle, before and after.</p>
+<BeforeAfter />
+
 </div>
 </section>
 
@@ -329,57 +305,12 @@ const jsonld = buildGraph({
 <p><span class="lbl">Service area:</span> 110 Michigan cities in Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe &amp; Lenawee counties.</p>
 </div>
 </div>
+<EstimateForm />
 </div>
 </section>
 
-<footer class="site"><div class="wrap">
-<div class="fcols">
-<div>
-<h3>Vinyl Siding Repair — Michigan</h3>
-<p style="color:var(--ink2);font-size:.97rem">Cracked, warped &amp; loose panels · panel matching · wood rot restoration · partial replacement — repair-first, no full re-side required.</p>
-<p style="color:var(--ink2);font-size:.97rem">☎ <a href={`tel:${CONTACT.phoneTel}`}><strong>{CONTACT.phoneDisplay}</strong></a></p>
-</div>
-<div>
-<h3>Services</h3>
-<ul>
-<li><a href="#services">Cracked, Warped &amp; Loose Panel Repair</a></li>
-<li><a href="#services">Partial Replacement</a></li>
-<li><a href="#services">Panel &amp; Colour Matching</a></li>
-<li><a href="#services">Wood Rot &amp; Sheathing Restoration</a></li>
-<li><a href="#services">Soffit, Fascia &amp; J-Channel Repair</a></li>
-<li><a href="#services">HOA &amp; Pre-Sale Inspection Repair</a></li>
-</ul>
-</div>
-<div>
-<h3>Quick Links</h3>
-<ul>
-<li><a href="#top">Home</a></li>
-<li><a href="#cost">Michigan Repair Costs</a></li>
-<li><a href="#process">Our Process</a></li>
-<li><a href="#answers">FAQs</a></li>
-<li><a href="#testimonials">Reviews</a></li>
-<li><a href="#before-after">Gallery</a></li>
-<li><a href="#local">Areas We Serve</a></li>
-<li><a href="#cta">Contact Us</a></li>
-</ul>
-</div>
-<div>
-<h3>Contact Us</h3>
-<ul>
-<li>☎ <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a></li>
-<li>📍 {CONTACT.address}</li>
-<li>Mon–Sat · Southeast Michigan</li>
-<li>110 cities · 7 counties</li>
-</ul>
-</div>
-</div>
-<p class="src" style="margin-top:26px">Sources cited on this page: competitor &amp; method research read 25 Nov 2026 — <a href="https://www.lowes.com/n/how-to/repairing-siding-on-house">Lowe's vinyl siding repair guide</a> · <a href="https://www.thisoldhouse.com/siding/how-to-repair-vinyl-siding">This Old House — how to repair vinyl siding</a> · <a href="https://www.thisoldhouse.com/siding/siding-repair-cost">This Old House — siding repair cost</a> · <a href="https://roofingaboveall.com/how-to-do-vinyl-siding-repair/">Roofing Above All — Michigan repair guide</a> · NEXT Exteriors published Michigan pricing (verified 25 Nov 2026) · U.S. Census Michigan demographics.</p>
-<p class="src">Homepage content build — GitHub repository → Netlify hosting → Astro static module; custom domain to be added in Netlify. Final address and phone update in one config change at launch.</p>
-</div>
-<div class="fbar">© 2026 Vinyl Siding Repair &amp; Partial Replacement — Michigan</div>
-</footer>
+<Footer />
 
-<a class="sticky-call" href={`tel:${CONTACT.phoneTel}`}>☎ Call {CONTACT.phoneDisplay} — Repair-First Inspection</a>
 
 
 

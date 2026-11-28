@@ -1,0 +1,41 @@
+---
+import { CONTACT } from '../data/site';
+interface Props {
+  title: string;
+  sub: string;
+  image: string;
+  imageAlt: string;
+  caption: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+}
+const {
+  title, sub, image, imageAlt, caption,
+  imageWidth = 1000, imageHeight = 667,
+  primaryCtaLabel = 'Request a Free Estimate', primaryCtaHref = '/quote/',
+  secondaryCtaLabel, secondaryCtaHref,
+} = Astro.props;
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 set:html={title} />
+      <div class="rule"></div>
+      <p class="sub">{sub}</p>
+      <div class="cta-row">
+        <a class="btn btn-call" href={primaryCtaHref}>{primaryCtaLabel}</a>
+        {secondaryCtaLabel && secondaryCtaHref
+          ? <a class="btn btn-ghost" href={secondaryCtaHref}>{secondaryCtaLabel}</a>
+          : <a class="btn btn-ghost" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a>}
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src={image} alt={imageAlt} width={imageWidth} height={imageHeight} fetchpriority="high" decoding="async" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  </div>
+</section>

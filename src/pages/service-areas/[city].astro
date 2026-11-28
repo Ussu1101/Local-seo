@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import servicesFull from '../../data/services-full.json';
+import { FIRST_TEN, SIDING_PILLARS, normalizeCounty, countyLabel, cityZips, cityNeighbourhoods, cityIssues, populationLabel } from '../../lib/cities';
+import { buildGraph, shortDesc } from '../../lib/schema';
+import { cityUrl, comboUrl } from '../../lib/urls';
+
+export async function getStaticPaths() {
+  return FIRST_TEN.map((c) => ({ params: { city: c.slug }, props: { entry: c } }));
+}
+
+const { entry } = Astro.props;
+const c = entry.record;
+const county = normalizeCounty(c.County);
+const city = entry.display;
+const title = `Vinyl Siding Repair in ${city}, MI | ${countyLabel(county)}`;
+const h1 = `Vinyl Siding Repair in ${city}, Michigan`;
+const description = shortDesc(`Vinyl siding repair and partial replacement in ${city}, MI (${countyLabel(county)}): cracked, warped and loose panels, panel matching for faded and discontinued profiles, wood rot behind siding. ZIPs ${cityZips(c).join(', ')}.`);
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL(cityUrl(entry.slug), origin).href;
+const issues = cityIssues(c);
+const neighbourhoods = cityNeighbourhoods(c);
+const pop = entry.populationOverride ?? populationLabel(c);
+const pillars = (servicesFull as any[]).filter((s) => (SIDING_PILLARS as readonly string[]).includes(s.slug));
+const faqs = [
+  {
+    q: `Can you replace just a few vinyl siding panels in ${city}, or do I need to re-side the whole house?`,
+    a: `Yes, a few panels can be replaced on their own in ${city}. A panel unlocks from the course below with a zip tool and a matched replacement locks back in. Whole-house replacement only enters the picture when damage covers more than half the total siding area, or the sheathing behind has failed across multiple walls.`,
+  },
+  {
+    q: `How much does vinyl siding repair cost in ${city}, Michigan?`,
+    a: `Single panel: $150–$300. Small section of 3–5 panels: $400–$800. Corner trim / J-channel: $300–$600. Rotted sheathing adds $200–$400 per 4×8 sheet (typical rot job $800–$2,500). Published NEXT Exteriors figures, verified 25 Nov 2026; your fixed price comes after inspection.`,
+  },
+  {
+    q: `What siding problems are most common in ${city}?`,
+    a: issues[0] ? `${issues[0]} The other two issues we see most here: ${issues[1] ?? ''} ${issues[2] ?? ''}`.trim() : `Cracked, warped and loose panels from Michigan freeze-thaw, faded and discontinued profiles, and wood rot behind the siding.`,
+  },
+];
+const jsonld = buildGraph({
+  origin, url, title, description, faqs,
+  cities: [{ City: c.City, County: c.County }],
+  breadcrumbs: [
+    { name: 'Service Areas', url: new URL('/service-areas/', origin).href },
+    { name: city },
+  ],
+  includeHowTo: false,
+});
+---
+<BaseLayout title={title} description={description} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[
+  { name: 'Home', url: '/' },
+  { name: 'Service Areas', url: '/service-areas/' },
+  { name: city },
+]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">{countyLabel(county)} · Michigan</p>
+  <h1>{h1}</h1>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {city} can usually be repaired or partially replaced without re-siding the whole house. We fix the damaged panels, match your profile, exposure and fade, check the sheathing and house wrap behind them for wood rot, and stop at a natural break — a corner, not the middle of your wall.</div>
+  <div class="city-facts">
+    <span>ZIPs: {cityZips(c).join(', ')}</span>
+    <span>{countyLabel(county)}</span>
+    <span>Population (2020): {pop}</span>
+    {entry.foldedFrom && <span>Area page built from {entry.foldedFrom} data — see note below</span>}
+  </div>
+  {entry.foldedFrom && (
+    <p class="note"><strong>About this page:</strong> Rochester Hills has no separate record in our 110-city data — the closest verified record is Rochester ({countyLabel(county)}, ZIPs {cityZips(c).join(', ')}). This page covers the Rochester Hills area using those folded ZIPs and the Rochester housing and issue research. Population for Rochester Hills itself is <strong>NOT AVAILABLE</strong> in our verified data, so no figure is published here — the 13,031 figure belongs to Rochester, not Rochester Hills.</p>
+  )}
+  <p class="lede">Michigan has 10,140,459 residents, a median household income of $72,875, and a median home value of $231,600 (U.S. Census) — and a housing stock that explains our call log. In {city}, the siding problems we see most are the three below, drawn from the city's own housing research.</p>
+
+  <SectionHeading kicker={`Top issues in ${city}`} heading={`The 3 siding problems we see most in ${city}`} />
+  <ol class="tight">
+    {issues.map((i: string) => <li>{i}</li>)}
+  </ol>
+
+  <SectionHeading kicker="Neighbourhoods" heading={neighbourhoods.length ? `Neighbourhoods we serve in ${city}` : `Coverage in ${city}`} />
+  {neighbourhoods.length ? (
+    <div class="citylist">{neighbourhoods.map((n: string) => <span>{n}</span>)}</div>
+  ) : (
+    <p>City-wide coverage in {city} — no verified named neighbourhood list was published in our research for this city, so none is invented here.</p>
+  )}
+
+  <SectionHeading kicker="Services in this city" heading={`Siding services in ${city}`} />
+  <div class="svc-grid">
+    {pillars.map((s: any, i: number) => (
+      <article class="card svc"><span class="svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3><a href={comboUrl(entry.slug, s.slug)}>{s.name} in {city}</a></h3><p>{s.description}</p><p><a class="go" href={comboUrl(entry.slug, s.slug)}>Learn more →</a></p></article>
+    ))}
+  </div>
+
+  <SectionHeading kicker="Frequently asked questions" heading={`${city} — straight answers`} />
+  <FaqAccordion faqs={faqs} />
+
+  <SectionHeading kicker="Get started" heading={`Request a free estimate in ${city}`} />
+  <EstimateForm city={city} />
+</div></section>
+</main>
+<CtaBand heading={`One cracked panel in ${city} is a small job — this winter, it becomes a wall`} text="Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you." />
+<Footer />
+</BaseLayout>

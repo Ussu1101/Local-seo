@@ -1,0 +1,7 @@
+---
+interface Props { kicker: string; heading: string; lede?: string }
+const { kicker, heading, lede } = Astro.props;
+---
+<p class="kicker">{kicker}</p>
+<h2>{heading}</h2>
+{lede && <p class="lede">{lede}</p>}

@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import servicesFull from '../../data/services-full.json';
+import { CONTACT, SHOW_PLACEHOLDER_LABELS } from '../../data/site';
+import { buildGraph, shortDesc } from '../../lib/schema';
+import { serviceUrl } from '../../lib/urls';
+import { FIRST_TEN } from '../../lib/cities';
+
+export async function getStaticPaths() {
+  return (servicesFull as any[]).map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL(serviceUrl(service.slug), origin).href;
+// Meta title stays short; the full service.title is the visible H1.
+const metaTitle = `${service.name} in Michigan | Vinyl Siding Repair`;
+const metaDescription = shortDesc(service.description);
+const related = (servicesFull as any[]).filter((s) => service.related.includes(s.slug));
+const isSiding = service.category === 'Siding';
+const jsonld = buildGraph({
+  origin, url, title: metaTitle, description: metaDescription,
+  faqs: service.faqs, services: [{ name: service.name, desc: service.description }],
+  breadcrumbs: [
+    { name: 'Services', url: new URL('/services/', origin).href },
+    { name: service.name },
+  ],
+  service: { name: service.name, description: service.description, url },
+  includeHowTo: false,
+});
+---
+<BaseLayout title={metaTitle} description={metaDescription} image={service.image ?? undefined} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+  { name: service.name },
+]} />
+<Hero
+  title={service.title}
+  sub={service.description}
+  image={service.image ?? '/images/Vinyl_repair_services__Header.webp'}
+  imageAlt={service.imageAlt || 'Damaged siding on a Michigan home — the kind of exterior damage homeowners call about'}
+  caption={service.image ? service.name + ' in Michigan' : 'Photo: damaged siding (hero image shows peeling painted wood siding, captioned as damaged siding, not vinyl)'}
+  primaryCtaLabel="Request a Free Estimate"
+  primaryCtaHref="/quote/"
+  secondaryCtaLabel={`Call ${CONTACT.phoneDisplay}`}
+  secondaryCtaHref={`tel:${CONTACT.phoneTel}`}
+/>
+<main id="main">
+<section class="sec"><div class="wrap">
+  <div class="answer-box"><strong>Direct answer:</strong> {service.answer}</div>
+  {!service.image && (
+    <div class="placeholder-slot"><strong>Photo placeholder — no real project photo for this service yet</strong>
+    No real photo of this service exists in the owner's 11 supplied photos, so no photo is shown here. A real job photo will replace this slot when one is available — never a stock or generated image presented as real work.</div>
+  )}
+  {service.image && (
+    <figure class="page-hero-img"><img src={service.image} alt={service.imageAlt} width={service.imageWidth} height={service.imageHeight} loading="lazy" decoding="async" /></figure>
+  )}
+  <div class="price-note"><strong>Cost:</strong> {service.priceNote}</div>
+
+  <SectionHeading kicker="The problems we fix" heading={`What goes wrong — ${service.name}`} />
+  <ul class="tight">
+    {service.problems.map((p: string) => <li>{p}</li>)}
+  </ul>
+
+  <SectionHeading kicker="Materials & options" heading="What the job is made of" />
+  <ul class="tight">
+    {service.materials.map((m: string) => <li>{m}</li>)}
+  </ul>
+
+  <SectionHeading kicker="Our process" heading="How the job runs — 6 steps" />
+  <div class="steps" id="process">
+    {service.process.map((st: any) => (
+      <div class="step"><div class="n"></div><div><h3>{st.name}</h3><p>{st.body}</p></div></div>
+    ))}
+  </div>
+
+  {isSiding && (
+    <>
+      <SectionHeading kicker="Recent Michigan repair jobs" heading="Recent work — placeholder case studies" />
+      {SHOW_PLACEHOLDER_LABELS && <p class="label">Placeholder case studies — replace with confirmed jobs before launch</p>}
+      <ul class="tight">
+        <li><strong>Clinton Township — the January crack (freeze-thaw panel failure), $240.</strong> Single-panel band, $150–$300.</li>
+        <li><strong>Rochester Hills — the melted second story (Low-E reflection warp), $690.</strong> Small-section band, $400–$800.</li>
+        <li><strong>Eastpointe — the small hole that wasn't (hidden rot behind the panel), $1,450.</strong> Rot-restoration band, $800–$2,500.</li>
+      </ul>
+      <p><a href="/#cases">Read the full case studies on the homepage →</a></p>
+    </>
+  )}
+
+  <SectionHeading kicker="Why homeowners call us first" heading="Why this service, why us" />
+  <ul class="tight">
+    {service.benefits.map((b: string) => <li>{b}</li>)}
+  </ul>
+
+  <SectionHeading kicker="Frequently asked questions" heading={`${service.name} — straight answers`} />
+  <FaqAccordion faqs={service.faqs} />
+
+  <SectionHeading kicker="Related services" heading="Related services" />
+  <div class="svc-grid">
+    {related.map((r: any, i: number) => (
+      <ServiceCard name={r.name} desc={r.description} href={serviceUrl(r.slug)} index={i} />
+    ))}
+  </div>
+
+  <SectionHeading kicker="Where we work" heading={`Get ${service.name} in these cities`} />
+  <p class="lede">This service is available across our first service wave — 10 cities with dedicated pages — and across all 110 Michigan cities in our coverage area.</p>
+  <div class="citylist">
+    {FIRST_TEN.map((c) => <a href={`/service-areas/${c.slug}/`}>{c.display}</a>)}
+  </div>
+  <p><a href="/service-areas/">See all 110 Michigan cities →</a></p>
+
+  <SectionHeading kicker="Get started" heading="Request a free estimate" />
+  <EstimateForm service={service.slug} />
+</div></section>
+</main>
+<CtaBand heading="One cracked panel is a small job — this winter, it becomes a wall" text="Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you." />
+<Footer />
+</BaseLayout>

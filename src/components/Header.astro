@@ -1,0 +1,30 @@
+---
+import { CONTACT } from '../data/site';
+import AnnouncementBar from './AnnouncementBar.astro';
+const current = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+---
+<AnnouncementBar />
+<header class="site-header">
+  <div class="topbar"><div class="wrap">
+    <span><span class="stars" aria-hidden="true">★★★★★</span> <a href="/#testimonials">Review Us</a></span>
+    <span>☎ <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a></span>
+    <span class="loc">📍 Sterling Heights, MI</span>
+    <span>Mon–Sat · Southeast Michigan</span>
+  </div></div>
+  <div class="navbar"><div class="wrap navrow">
+    <a class="brand" href="/" aria-label="Vinyl Siding Repair Michigan — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#b07a3f"/><path d="M5 10h22M5 16h22M5 22h22" stroke="#fff" stroke-width="3"/><path d="M5 22h9" stroke="#26467f" stroke-width="3"/></svg>
+      <span class="brand-txt"><strong>Vinyl Siding Repair</strong><small>Michigan</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="nav" aria-label="Primary">
+      <a href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a>
+      <a href="/services/" aria-current={isActive('/services/') ? 'page' : undefined}>Services</a>
+      <a href="/service-areas/" aria-current={isActive('/service-areas/') ? 'page' : undefined}>Areas We Serve</a>
+      <a href="/#process">Our Process</a>
+      <a href="/#answers">FAQs</a>
+      <a href="/about/" aria-current={isActive('/about/') ? 'page' : undefined}>About</a>
+      <a href="/quote/">Free Estimate</a>
+    </nav>
+  </div></div>
+</header>

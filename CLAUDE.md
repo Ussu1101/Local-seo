@@ -14572,3 +14572,12 @@ PDF ready hai — 23 pages, poori conversation ka handover, design aur content d
 
 --- USER | 2026-11-27 09:06:32 PKT ---
 hmaro jo sari conversation hoi h just usko copy paste krk pdf file bana do  jis tra hmari convo hoi out of the box kch nh krna khud s
+
+## 2026-11-28 premium build (Phases 2–6, 8, 11) — summary
+
+- 92 pages built: homepage + 15 service pages + areas index + 10 city pages + 60 combo pages (first-10 × 6 siding pillars, gated by `COMBO_PAGES_ENABLED`) + about + quote + 404 + thank-you. Sitemap 90 URLs (not thank-you/404); robots disallows both.
+- **The remaining 100 cities are data-ready, not built** — all 110 in `src/data/cities.json`; only the first 10 have pages, to avoid thin pages. Rochester Hills is built from the folded Rochester record with population NOT AVAILABLE.
+- Design: navy/charcoal + warm ivory + muted bronze accent (red replaced as primary accent). Homepage title/description/H1 and all 64 headings preserved verbatim (verified).
+- Form: `FORM_ENDPOINT = ''` (NOT CONNECTED) — form shows a call fallback, never a fake success. Thank-you page only after a real submission path is configured.
+- Verification: `npm run verify` (build + `tools/check-placeholders.mjs` + `tools/seo-audit.mjs`, both reimplemented from repo-5 patterns — repo 5 is GPL-3.0, so its code was NOT copied verbatim). Result: 0 errors, 1 warning (homepage description 284 chars, preserved verbatim). 92 unique titles/descriptions, 90 JSON-LD blocks all parse, no broken internal links.
+- Remaining config: real domain, real phone/address (+ `CONTACT_CONFIRMED = true`), form endpoint + real test submission, real reviews/case studies/photos. See README.md.

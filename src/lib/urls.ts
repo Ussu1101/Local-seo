@@ -1,0 +1,9 @@
+/** Central URL helpers (savvity-style routing, adapted for this site). */
+export const serviceUrl = (slug: string) => `/services/${slug}/`;
+export const servicesUrl = '/services/';
+export const areasUrl = '/service-areas/';
+export const cityUrl = (citySlug: string) => `/service-areas/${citySlug}/`;
+export const comboUrl = (citySlug: string, serviceSlug: string) =>
+  `/service-areas/${citySlug}/${serviceSlug}/`;
+export const quoteUrl = '/quote/';
+export const aboutUrl = '/about/';

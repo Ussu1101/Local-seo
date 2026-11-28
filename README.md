@@ -1,0 +1,165 @@
+# Michigan Vinyl Siding Repair & Partial Replacement
+
+Repair-first vinyl siding repair in Michigan: cracked, warped and loose panels,
+partial replacement, panel matching for faded and discontinued profiles, and wood
+rot restoration behind the siding — across 110 Michigan cities in 7 counties
+(Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe, Lenawee).
+
+LeadSmart rank-and-rent site (leads sold per call/lead, not a contractor's own
+jobs). No Google Business Profile. Ranking comes from content, structure and
+local entities — never from an invented address.
+
+## Stack
+
+Astro 5 (static, no database, no heavy JS), hand-written CSS (no Tailwind, no new
+dependencies — `astro` is the only dependency). Deploys to Netlify from this repo.
+
+## Build & develop
+
+```bash
+npm install
+npm run dev        # local dev server
+npm run build      # static build -> dist/
+npm run verify     # build + placeholder scan + SEO audit (see below)
+npm run generate-llms   # rebuild public/llms.txt from the data files
+```
+
+## Pages (92 built HTML files)
+
+| Route | Count | Notes |
+|---|---|---|
+| `/` | 1 | Homepage — title, description, H1, all 64 headings and all copy preserved verbatim from the original build |
+| `/services/` | 1 | All 15 services grouped by Siding / Roofing / Exterior |
+| `/services/<slug>/` | 15 | Per-service pages from `src/data/services-full.json` |
+| `/service-areas/` | 1 | All 110 cities grouped by county |
+| `/service-areas/<city>/` | 10 | First-10 cities only (see below) |
+| `/service-areas/<city>/<service>/` | 60 | First-10 cities × 6 siding pillar services, gated by `COMBO_PAGES_ENABLED` |
+| `/about/`, `/quote/` | 2 | About (honest, placeholder-labelled) and the estimate form page |
+| `/thank-you/`, `/404/` | 2 | Noindex, excluded from the sitemap |
+
+**The remaining 100 cities are data-ready, not built.** All 110 cities live in
+`src/data/cities.json` with ZIPs, county, payout, population, top issues and
+neighbourhoods. Only the first 10 have dedicated pages today, deliberately, to
+avoid publishing 100 thin city pages before their local content is ready. They
+roll out in waves from the same data file.
+
+**Rochester Hills has no record in `cities.json`** — only Rochester (Oakland,
+ZIPs 48306/48307/48309, $141.50, pop 13,031). The Rochester Hills area page is
+built from those folded ZIPs and the Rochester housing/issue research, and its
+population is published as NOT AVAILABLE — never invented.
+
+**"Saint Clair Shores"** is the file spelling for St. Clair Shores; pages render
+"St. Clair Shores". **Ann Arbor's county** literally reads "Washtenaw County" in
+the data; code normalises it to "Washtenaw" so schema never says
+"Washtenaw County County".
+
+## Config — everything that changes at launch (`src/data/site.ts`)
+
+| Flag / value | Current | What to do |
+|---|---|---|
+| `astro.config.mjs` `site:` | `https://michigan-vinyl-siding-repair.example.com` | **Placeholder domain — do NOT invent a domain.** Replace with the real custom domain when it is pointed at Netlify. Canonicals, OG, sitemap and schema all follow it. |
+| `CONTACT.phoneDisplay` / `phoneTel` | `(888) 555-0147` | **Temporary, owner-instructed fill.** Replace with the real number, then set `CONTACT_CONFIRMED = true`. |
+| `CONTACT.address` | `12480 Hall Road, Suite 210, Sterling Heights, MI 48313` | **Temporary random address, owner-instructed.** Replace with the real address before launch — a random address could belong to a real person/business. |
+| `CONTACT_CONFIRMED` | `false` | While false, phone/address never appear in JSON-LD. Set true only when the real number/address are final and verifiable. |
+| `SHOW_PLACEHOLDER_LABELS` | `true` | Small "placeholder" labels above the sample testimonials / case studies. Set false once they are replaced with verified ones. |
+| `FORM_ENDPOINT` / `FORM_PROVIDER` | `''` / `'none'` | **Form NOT connected.** See "Forms" below. |
+| `COMBO_PAGES_ENABLED` | `true` | Builds the 60 combo pages (10 cities × 6 siding pillars). Set false to stop building them entirely. Do not generate the full 110 × 15 cross-product — thin-page risk. |
+
+## Forms
+
+The estimate form (`src/components/EstimateForm.astro`) has service select,
+city/ZIP, preferred contact method, name, phone, message, validation and a
+honeypot field. It posts to `FORM_ENDPOINT` in `src/data/site.ts`.
+
+- **Default (`FORM_ENDPOINT = ''`): NOT CONNECTED.** The form shows a "form not
+  yet connected — call (888) 555-0147" message and never fakes a success. The
+  thank-you page is only reached after a real submission path is configured.
+- **To connect:** set `FORM_ENDPOINT` to a real endpoint — a Netlify Forms
+  action URL (recommended on Netlify hosting) or a Formspree endpoint — and
+  `FORM_PROVIDER` to `'netlify'` / `'formspree'` / `'webhook'`. Then test a real
+  submission end-to-end before announcing the form live.
+
+## Images — only the owner's 11 photos
+
+`public/images/` holds the 11 user-supplied photos plus 2 crops. No stock, no
+AI-generated images, no generated imagery presented as real work.
+
+- Hero `Vinyl_repair_services__Header.webp` shows peeling painted **wood**
+  siding — it is captioned as damaged siding, never as vinyl.
+- `vinyl_cleaning.webp` shows drill-fastening trim, NOT cleaning.
+- **Never use** `vinyl_repair.webp` (Vision Pro brand on the store rack) or
+  `vinyl_services.webp` (YouTube banner) — use only their crops
+  `matching.webp` / `wash.webp`.
+- Where a service has no real photo, the page shows a clearly labelled
+  placeholder slot, not a fake project photo.
+- The before/after slider is honestly labelled: the two photos are **not the
+  same house**. It is replaced job-by-job with dated photos of one real wall
+  when real jobs exist.
+
+**Image restore note:** `.webp` binaries cannot be pushed through a text-only
+GitHub push route. If `public/images/` is empty in the repo, restore with
+`python3 tools/extract-images.py` (decodes them from `docs/homepage-export.html`,
+which inlines all 11 images as base64) or upload the 11 originals plus the 2
+crops from the owner's media library. Verify with `md5sum` against the list in
+`CLAUDE.md` / `public/images/README.md`.
+
+## SEO
+
+- Per-page title/description/canonical/OG/Twitter via `BaseLayout` (with
+  `noindex` support for `/thank-you/` and `/404/`).
+- JSON-LD `@graph` in `src/lib/schema.ts`: WebSite, HomeAndConstructionBusiness
+  (NAP gated by `CONTACT_CONFIRMED`), WebPage, BreadcrumbList, Service,
+  FAQPage **only where the page visibly shows those FAQs**, HowTo (homepage
+  6-step process). `<` escaped as `\u003c`. **No Review/AggregateRating
+  anywhere** — the homepage reviews are placeholders.
+- `areaServed` is built from `cities.json` (all 110 cities + 7 counties, with
+  the Ann Arbor county fix).
+- Hand-written `sitemap.xml.ts` (90 URLs) and `robots.txt.ts` (disallows
+  `/thank-you/` and `/404/`). `public/llms.txt` is generated from the data
+  (`npm run generate-llms`).
+
+## Verification (reimplemented patterns from the reference-repo audits)
+
+Two post-build scripts in `tools/` — patterns borrowed from
+jonblakesilva/local-service-template-lite (repo 5), **reimplemented in our own
+code, not copied verbatim, because that repo is GPL-3.0** (the other four
+audited repos are MIT). See `~/workspace/Local-seo_Reference_Repos_Audit.md`
+and `~/workspace/Local-seo_Reference_Repo5_Audit.md`.
+
+- `npm run check-placeholders` — scans `dist/` for unreplaced placeholders.
+  It **reports** the known temporary placeholders (phone, address,
+  `example.com`) and exits 0 for them; it fails only on unexpected ones
+  (`REPLACE_WITH`, `TODO`, demo names, invented trust numbers like `4.9/5`).
+- `npm run seo-audit` — 1 H1 per page, title/description lengths, canonical,
+  noindex-vs-sitemap, alt + width/height on images, JSON-LD parse +
+  FAQ-visible check, broken internal links, orphan pages, required files.
+  Current result: **0 errors, 1 warning** — the homepage description is 284
+  chars because it is preserved verbatim from the original build.
+
+## Data & facts — do not invent
+
+- Cost table (NEXT Exteriors, verified 25 Nov 2026): single panel $150–$300;
+  3–5 panels $400–$800; trim/J-channel $300–$600; sheathing $200–$400 per 4×8
+  sheet; typical rot job $800–$2,500; full-house $8,000–$14,000 mid-grade.
+- Process measurements: 12–16 in nail spacing, 1/16 in dime gap, 1/2 in
+  movement per 12 ft, 1–1¼ in overlap, 1/4 in / 3/8 in expansion gaps.
+- Michigan facts: pop 10,140,459; median household income $72,875; median home
+  value $231,600 (U.S. Census). Freeze-thaw cycle counts are deliberately not
+  quoted as one number — Michigan contractor sources disagree.
+- Roofing/exterior services have **no researched content yet**: their pages say
+  so in plain terms ("priced after inspection — no published Michigan figure
+  for this service") and never invent a price, rating, warranty or year.
+- Services/FAQs/steps copy lives in `src/data/*.json` (verbatim from the
+  original page). City data lives in `src/data/cities.json` (110 cities).
+  Full handover: `CLAUDE.md`. Redesign notes: `docs/REDESIGN_NOTES.md`.
+
+## Remaining config (before launch)
+
+1. Real domain in `astro.config.mjs`.
+2. Real phone + address in `src/data/site.ts`, then `CONTACT_CONFIRMED = true`.
+3. Form endpoint (`FORM_ENDPOINT`) + a real test submission.
+4. Real reviews, real case studies with dated job photos, real project photos
+   for roofing/exterior services (replace the placeholder slots).
+5. `SHOW_PLACEHOLDER_LABELS = false` once testimonials/case studies are real.
+6. No external credentials are needed for the build itself. Netlify site
+   creation and domain pointing are owner steps (no Netlify site exists yet).

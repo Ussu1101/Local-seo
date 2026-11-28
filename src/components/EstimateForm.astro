@@ -1,0 +1,73 @@
+---
+import { CONTACT, FORM_ENDPOINT } from '../data/site';
+import servicesFull from '../data/services-full.json';
+interface Props { service?: string; city?: string; compact?: boolean }
+const { service = '', city = '', compact = false } = Astro.props;
+---
+<form class="estimate-form" id="estimate-form" method="post" novalidate data-endpoint={FORM_ENDPOINT}>
+  <div class="form-grid">
+    <label>Service needed
+      <select name="service" required>
+        <option value="">Choose a service…</option>
+        {servicesFull.map((s: any) => (
+          <option value={s.slug} selected={s.slug === service}>{s.name}</option>
+        ))}
+      </select>
+    </label>
+    <label>City or ZIP
+      <input type="text" name="city_zip" inputmode="text" autocomplete="postal-code" placeholder="e.g. Sterling Heights or 48313" value={city} required minlength="2" />
+    </label>
+    <label>Your name
+      <input type="text" name="name" autocomplete="name" placeholder="Full name" required minlength="2" />
+    </label>
+    <label>Phone
+      <input type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-5555" required pattern="[0-9+()\\-\\s]{7,}" />
+    </label>
+    <label>Preferred contact method
+      <select name="contact_method" required>
+        <option value="phone">Phone call</option>
+        <option value="text">Text message</option>
+        <option value="either">Either is fine</option>
+      </select>
+    </label>
+    {!compact && (
+      <label class="form-full">Tell us about the problem
+        <textarea name="message" rows="4" placeholder="Cracked panels? Loose panels? Rot behind the siding? How many panels, which wall, and is there an HOA or inspection deadline?"></textarea>
+      </label>
+    )}
+    {/* Honeypot — real users never see or fill this; bots do. */}
+    <label class="hp" aria-hidden="true">Leave this field empty
+      <input type="text" name="company" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+  <p class="form-note" id="form-note" role="status"></p>
+  <div class="cta-row">
+    <button class="btn btn-call" type="submit">Request My Free Estimate</button>
+    <a class="btn btn-ghost" href={`tel:${CONTACT.phoneTel}`}>Or call {CONTACT.phoneDisplay}</a>
+  </div>
+  {!FORM_ENDPOINT && (
+    <p class="form-fallback"><strong>Form not yet connected.</strong> Online estimates are not switched on yet — please call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and we will book your free estimate by phone. This form will not pretend your request was sent.</p>
+  )}
+</form>
+<script is:inline>
+(function(){
+  var form = document.getElementById('estimate-form');
+  if (!form) return;
+  var note = document.getElementById('form-note');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var hp = form.querySelector('[name="company"]');
+    if (hp && hp.value) { return; } // honeypot filled: silently drop
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var endpoint = form.getAttribute('data-endpoint') || '';
+    if (!endpoint) {
+      if (note) note.textContent = 'This form is not connected yet — please call ' + form.querySelector('a[href^="tel:"]')?.textContent?.replace('Or call ','') + ' to book your free estimate. Your details were not sent anywhere.';
+      return; // never a fake success
+    }
+    var data = new FormData(form);
+    fetch(endpoint, { method: 'POST', body: data })
+      .then(function(r){ if (r.ok) { window.location.href = '/thank-you/'; } else { throw new Error('submit failed'); } })
+      .catch(function(){ if (note) note.textContent = 'Something went wrong sending the form — please call us instead and we will book your estimate by phone.'; });
+  });
+})();
+</script>

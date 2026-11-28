@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import FaqAccordion from '../../../components/FaqAccordion.astro';
+import EstimateForm from '../../../components/EstimateForm.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import servicesFull from '../../../data/services-full.json';
+import { FIRST_TEN, SIDING_PILLARS, normalizeCounty, countyLabel, cityZips, cityIssues, populationLabel } from '../../../lib/cities';
+import { COMBO_PAGES_ENABLED } from '../../../data/site';
+import { buildGraph, shortDesc } from '../../../lib/schema';
+import { cityUrl, comboUrl, serviceUrl } from '../../../lib/urls';
+
+export async function getStaticPaths() {
+  if (!COMBO_PAGES_ENABLED) return [];
+  const services = (servicesFull as any[]).filter((s) => (SIDING_PILLARS as readonly string[]).includes(s.slug));
+  return FIRST_TEN.flatMap((entry) =>
+    services.map((s) => ({
+      params: { city: entry.slug, service: s.slug },
+      props: { entry, service: s },
+    })),
+  );
+}
+
+const { entry, service } = Astro.props;
+const c = entry.record;
+const county = normalizeCounty(c.County);
+const city = entry.display;
+const pop = entry.populationOverride ?? populationLabel(c);
+const issues = cityIssues(c);
+const title = `${service.name} in ${city}, MI`;
+const description = shortDesc(`${service.name} in ${city}, Michigan (${countyLabel(county)}): ${service.description} ZIPs ${cityZips(c).join(', ')}.`);
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL(comboUrl(entry.slug, service.slug), origin).href;
+const otherServices = (servicesFull as any[]).filter(
+  (s) => (SIDING_PILLARS as readonly string[]).includes(s.slug) && s.slug !== service.slug,
+);
+const jsonld = buildGraph({
+  origin, url, title, description,
+  faqs: service.faqs,
+  cities: [{ City: c.City, County: c.County }],
+  breadcrumbs: [
+    { name: 'Service Areas', url: new URL('/service-areas/', origin).href },
+    { name: city, url: new URL(cityUrl(entry.slug), origin).href },
+    { name: service.name },
+  ],
+  service: { name: `${service.name} in ${city}`, description, url },
+  includeHowTo: false,
+});
+---
+<BaseLayout title={title} description={description} image={service.image ?? undefined} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[
+  { name: 'Home', url: '/' },
+  { name: 'Service Areas', url: '/service-areas/' },
+  { name: city, url: cityUrl(entry.slug) },
+  { name: service.name },
+]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">{city} · {countyLabel(county)}</p>
+  <h1>{service.name} in {city}, Michigan</h1>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — {service.answer} In {city}, the work is done the same repair-first way: inspection first, scope in writing, and a match shown to you before you commit.</div>
+  <div class="city-facts">
+    <span>ZIPs: {cityZips(c).join(', ')}</span>
+    <span>{countyLabel(county)}</span>
+    <span>Population (2020): {pop}</span>
+  </div>
+  {service.image ? (
+    <figure class="page-hero-img"><img src={service.image} alt={service.imageAlt} width={service.imageWidth} height={service.imageHeight} loading="lazy" decoding="async" /></figure>
+  ) : (
+    <div class="placeholder-slot"><strong>Photo placeholder — no real project photo for this service yet</strong>
+    No real photo of this service exists in the owner's 11 supplied photos, so no photo is shown here. A real job photo will replace this slot when one is available — never a stock or generated image presented as real work.</div>
+  )}
+  <div class="price-note"><strong>Cost:</strong> {service.priceNote}</div>
+
+  <SectionHeading kicker={`Why ${city}`} heading={`What we see most in ${city}`} />
+  <ol class="tight">
+    {issues.map((i: string) => <li>{i}</li>)}
+  </ol>
+
+  <SectionHeading kicker="The problems we fix" heading={`What goes wrong — ${service.name}`} />
+  <ul class="tight">
+    {service.problems.map((p: string) => <li>{p}</li>)}
+  </ul>
+
+  <SectionHeading kicker="Our process" heading="How the job runs — 6 steps" />
+  <div class="steps" id="process">
+    {service.process.map((st: any) => (
+      <div class="step"><div class="n"></div><div><h3>{st.name}</h3><p>{st.body}</p></div></div>
+    ))}
+  </div>
+
+  <SectionHeading kicker="Why homeowners call us first" heading="Why this service, why us" />
+  <ul class="tight">
+    {service.benefits.map((b: string) => <li>{b}</li>)}
+  </ul>
+
+  <SectionHeading kicker="Frequently asked questions" heading={`${service.name} in ${city} — straight answers`} />
+  <FaqAccordion faqs={service.faqs} />
+
+  <SectionHeading kicker={`More in ${city}`} heading={`Other siding services in ${city}`} />
+  <div class="citylist">
+    {otherServices.map((s: any) => <a href={comboUrl(entry.slug, s.slug)}>{s.name} in {city}</a>)}
+  </div>
+  <p><a href={cityUrl(entry.slug)}>All siding services in {city} →</a> · <a href={serviceUrl(service.slug)}>{service.name} across Michigan →</a></p>
+
+  <SectionHeading kicker="Get started" heading={`Request a free estimate in ${city}`} />
+  <EstimateForm service={service.slug} city={city} />
+</div></section>
+</main>
+<CtaBand heading={`One cracked panel in ${city} is a small job — this winter, it becomes a wall`} text="Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you." />
+<Footer />
+</BaseLayout>

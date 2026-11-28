@@ -1,0 +1,10 @@
+---
+interface Props { name: string; desc: string; href: string; index: number }
+const { name, desc, href, index } = Astro.props;
+---
+<article class="card svc">
+  <span class="svc-n" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  <h3><a href={href} set:html={name} /></h3>
+  <p set:html={desc} />
+  <p><a class="go" href={href}>Learn more →</a></p>
+</article>

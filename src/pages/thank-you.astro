@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { CONTACT } from '../data/site';
+const title = 'Thank You — Your Estimate Request Was Received';
+const description = 'Thank you for requesting a free estimate. We will be in touch to book your repair-first inspection.';
+---
+<BaseLayout title={title} description={description} noindex>
+<Header />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">Thank you</p>
+  <h1>Your estimate request was received</h1>
+  <p class="lede">Thank you — your request is in. We will be in touch to book your repair-first inspection, where your fixed written price is set after the wall is opened and inspected.</p>
+  <p><strong>Need us sooner?</strong> Call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> — Mon–Sat, Southeast Michigan.</p>
+  <div class="cta-row">
+    <a class="btn btn-call" href="/">Back to the homepage</a>
+    <a class="btn btn-ghost" href="/services/">Browse services</a>
+  </div>
+  <p class="src">This page is only reached after a real form submission — it is not linked from the site navigation, and it is excluded from search engines and the sitemap.</p>
+</div></section>
+</main>
+<Footer />
+</BaseLayout>

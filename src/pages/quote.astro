@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import { CONTACT, FORM_ENDPOINT } from '../data/site';
+import { buildGraph } from '../lib/schema';
+
+const title = 'Request a Free Estimate — Vinyl Siding Repair in Michigan';
+const description = 'Request a free estimate for vinyl siding repair, partial replacement, panel matching or wood rot restoration in Michigan. Or call (888) 555-0147 for a repair-first inspection.';
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL('/quote/', origin).href;
+const jsonld = buildGraph({
+  origin, url, title, description,
+  breadcrumbs: [{ name: 'Request a Free Estimate' }],
+  includeFaq: false, includeHowTo: false,
+});
+---
+<BaseLayout title={title} description={description} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Request a Free Estimate' }]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">Get started</p>
+  <h1>Request a Free Estimate</h1>
+  <p class="lede">Tell us about the wall — cracked, warped or loose panels, a faded profile nobody matches, rot behind the siding, or an HOA or inspection deadline. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
+  <div class="answer-box"><strong>Direct answer:</strong> A free estimate starts with this form or a phone call, and ends with an inspection at your home. We do not quote a fixed price from photos, because the wall behind the panel is the job — and nobody can see that from a photo.</div>
+  <EstimateForm />
+  {!FORM_ENDPOINT && (
+    <p class="note"><strong>Prefer to talk?</strong> Call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> — Mon–Sat, Southeast Michigan. The online form is not connected yet, so calling is the fastest way to book.</p>
+  )}
+  <h2>What happens next</h2>
+  <ol class="tight">
+    <li><strong>You call or send the form.</strong> Tell us the city, the problem, and whether there is an HOA or inspection deadline.</li>
+    <li><strong>We inspect the wall.</strong> Every damaged panel, profile and exposure is mapped and photographed; the cause is identified before any panel comes off.</li>
+    <li><strong>You get a fixed written price.</strong> Patch, panel, partial replacement or rot restoration — decided in writing, with the matching result shown to you before you commit.</li>
+  </ol>
+  <p><strong>Address (temporary working detail):</strong> {CONTACT.address} · <strong>Phone (temporary):</strong> <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> · <strong>Hours:</strong> Mon–Sat · Southeast Michigan · <strong>Service area:</strong> 110 Michigan cities in 7 counties.</p>
+</div></section>
+</main>
+<Footer />
+</BaseLayout>

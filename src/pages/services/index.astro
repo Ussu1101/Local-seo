@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import servicesFull from '../../data/services-full.json';
+import { buildGraph } from '../../lib/schema';
+import { serviceUrl } from '../../lib/urls';
+
+const title = 'Siding, Roofing & Exterior Services in Michigan';
+const description = 'All 15 services: vinyl siding repair, installation and replacement, fiber cement, roofing, roof inspection, exterior remodeling, soffit and fascia, gutters and trim — 110 Michigan cities.';
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL('/services/', origin).href;
+const jsonld = buildGraph({
+  origin, url, title, description,
+  services: (servicesFull as any[]).map((s) => ({ name: s.name, desc: s.description })),
+  breadcrumbs: [{ name: 'Services' }],
+  includeFaq: false, includeHowTo: false,
+});
+const groups = ['Siding', 'Roofing', 'Exterior'].map((cat) => ({
+  cat, items: (servicesFull as any[]).filter((s) => s.category === cat),
+}));
+---
+<BaseLayout title={title} description={description} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Services' }]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">Our services</p>
+  <h1>Siding, Roofing &amp; Exterior Services in Michigan</h1>
+  <p class="lede">Repair-first siding work is what this company is built on — cracked, warped and loose panels, partial replacement, panel matching and wood rot restoration. Roofing and exterior services are the same crew, the same inspection-first method, and the same honest scope: priced after inspection, never from a photo.</p>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — most damaged siding in Michigan can be repaired without re-siding the whole house, and most roof and trim problems are local too. Every service below starts with an inspection that decides the scope in writing: repair, replace, or nothing yet.</div>
+  {groups.map((g) => (
+    <>
+      <SectionHeading kicker={g.cat} heading={`${g.cat} services`} />
+      <div class="svc-grid">
+        {g.items.map((s: any, i: number) => (
+          <ServiceCard name={s.name} desc={s.description} href={serviceUrl(s.slug)} index={i} />
+        ))}
+      </div>
+    </>
+  ))}
+  <div class="price-note"><strong>Cost:</strong> Published Michigan ranges (NEXT Exteriors, verified 25 Nov 2026) apply to vinyl siding repair: single panel $150–$300; small section of 3–5 panels $400–$800; corner trim / J-channel $300–$600; sheathing $200–$400 per 4×8 sheet (typical rot job $800–$2,500); full-house replacement $8,000–$14,000 mid-grade. Roofing and other exterior services are priced after inspection — no published Michigan figure for those services.</div>
+</div></section>
+</main>
+<CtaBand heading="Not sure which service you need?" text="Describe the problem — cracked panels, a leak, rotted trim — and we will tell you honestly which service fits, after inspection." />
+<Footer />
+</BaseLayout>

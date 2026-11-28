@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('http://localhost');
-  return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', base).href}\n`, {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-  });
+  return new Response(
+    `User-agent: *\nAllow: /\nDisallow: /thank-you/\nDisallow: /404/\n\nSitemap: ${new URL('/sitemap.xml', base).href}\n`,
+    { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+  );
 };

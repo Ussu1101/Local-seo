@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE, KEYWORDS, HERO_IMAGE, HERO_ALT } from '../data/site';
+import { serializeJsonLd } from '../lib/schema';
 
 interface Props {
   title: string;
@@ -63,7 +64,7 @@ const robots = noindex
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-{jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+{jsonld && <script type="application/ld+json" set:html={serializeJsonLd(jsonld)} />}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -76,6 +77,12 @@ const robots = noindex
   if(b&&n){
     b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
     n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});
+  }
+  // Reveal-on-scroll: subtle, respects prefers-reduced-motion via CSS.
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+    document.querySelectorAll('.sec, .card, .step, .case, .tst').forEach(function(el){el.classList.add('reveal');io.observe(el);});
   }
 })();
 </script>

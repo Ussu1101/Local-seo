@@ -1,4 +1,5 @@
 import { SITE, CONTACT, CONTACT_CONFIRMED, HERO_IMAGE } from '../data/site';
+import { normalizeCounty } from './cities';
 
 const strip = (h: string) =>
   h
@@ -12,23 +13,53 @@ type Step = { name: string; body: string };
 type Service = { name: string; desc: string };
 type City = { City: string; County: string };
 
+export interface BreadcrumbItem {
+  name: string;
+  url?: string;
+}
+
+/** Shorten a meta description to ~155 chars at a word boundary (Google truncates longer ones). */
+export function shortDesc(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+}
+
+/** JSON-LD serialiser: escapes `<` as \u003c so a `</script>` can never break out of the tag. */
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
 export function buildGraph(opts: {
   origin: string; // e.g. https://example.com (no trailing slash)
-  url: string;    // canonical page url
+  url: string; // canonical page url
   title: string;
   description: string;
-  faqs: Faq[];
-  steps: Step[];
-  services: Service[];
-  cities: City[];
+  faqs?: Faq[];
+  steps?: Step[];
+  services?: Service[];
+  cities?: City[];
+  /** Extra breadcrumb trail after Home, e.g. Services > Vinyl Siding Repair. */
+  breadcrumbs?: BreadcrumbItem[];
+  /** Single Service node for a service / combo page. */
+  service?: { name: string; description: string; url?: string };
+  /** Set false on pages that do not show FAQs (no FAQPage then). */
+  includeFaq?: boolean;
+  /** Set false on pages without the 6-step process (no HowTo then). */
+  includeHowTo?: boolean;
 }) {
-  const { origin, url, title, description, faqs, steps, services, cities } = opts;
+  const {
+    origin, url, title, description,
+    faqs = [], steps = [], services = [], cities = [],
+    breadcrumbs = [], service, includeFaq = true, includeHowTo = true,
+  } = opts;
   const bizId = `${origin}/#business`;
   const siteId = `${origin}/#website`;
   const pageId = `${url}#webpage`;
   const heroUrl = origin + HERO_IMAGE;
 
-  const counties = [...new Set(cities.map((c) => c.County))];
+  const counties = [...new Set(cities.map((c) => normalizeCounty(c.County)))];
 
   const business: Record<string, unknown> = {
     '@type': ['HomeAndConstructionBusiness', 'LocalBusiness'],
@@ -45,15 +76,17 @@ export function buildGraph(opts: {
       'Vinyl siding repair', 'Partial siding replacement', 'Vinyl siding panel matching',
       'Wood rot and sheathing repair', 'Soffit, fascia and J-channel repair',
     ],
-    hasOfferCatalog: {
+  };
+  if (services.length) {
+    business.hasOfferCatalog = {
       '@type': 'OfferCatalog',
       name: 'Vinyl siding repair services in Michigan',
       itemListElement: services.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: strip(s.name), description: strip(s.desc), areaServed: 'Southeast Michigan' },
       })),
-    },
-  };
+    };
+  }
   // Never publish unconfirmed contact data in structured data.
   if (CONTACT_CONFIRMED) {
     business.telephone = CONTACT.phoneTel;
@@ -64,36 +97,58 @@ export function buildGraph(opts: {
     };
   }
 
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': 'WebSite', '@id': siteId, url: origin + '/', name: SITE.name, inLanguage: 'en-US', publisher: { '@id': bizId } },
-      business,
-      {
-        '@type': 'WebPage', '@id': pageId, url, name: title, description, inLanguage: 'en-US',
-        isPartOf: { '@id': siteId }, about: { '@id': bizId },
-        primaryImageOfPage: { '@type': 'ImageObject', url: heroUrl },
-        breadcrumb: { '@id': `${url}#breadcrumb` },
-      },
-      {
-        '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
-        itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' }],
-      },
-      {
-        '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': pageId },
-        mainEntity: faqs.map((f) => ({
-          '@type': 'Question', name: strip(f.q),
-          acceptedAnswer: { '@type': 'Answer', text: strip(f.a) },
-        })),
-      },
-      {
-        '@type': 'HowTo', '@id': `${url}#howto`,
-        name: 'How a vinyl siding repair job runs — 6 steps',
-        step: steps.map((s, i) => ({
-          '@type': 'HowToStep', position: i + 1, name: strip(s.name), text: strip(s.body),
-          url: `${url}#process`,
-        })),
-      },
-    ],
+  const crumbItems: BreadcrumbItem[] = [{ name: 'Home', url: origin + '/' }, ...breadcrumbs];
+  const breadcrumbList = {
+    '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
+    itemListElement: crumbItems.map((b, i) => ({
+      '@type': 'ListItem', position: i + 1, name: b.name, ...(b.url ? { item: b.url } : {}),
+    })),
   };
+
+  const graph: Record<string, unknown>[] = [
+    { '@type': 'WebSite', '@id': siteId, url: origin + '/', name: SITE.name, inLanguage: 'en-US', publisher: { '@id': bizId } },
+    business,
+    {
+      '@type': 'WebPage', '@id': pageId, url, name: title, description, inLanguage: 'en-US',
+      isPartOf: { '@id': siteId }, about: { '@id': bizId },
+      primaryImageOfPage: { '@type': 'ImageObject', url: heroUrl },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+    },
+    breadcrumbList,
+  ];
+
+  if (service) {
+    graph.push({
+      '@type': 'Service', '@id': `${url}#service`,
+      name: strip(service.name), description: strip(service.description),
+      url: service.url ?? url,
+      provider: { '@id': bizId },
+      areaServed: 'Southeast Michigan',
+    });
+  }
+
+  // FAQPage ONLY where the page visibly shows those FAQs. No Review /
+  // AggregateRating anywhere: the reviews on the homepage are placeholders.
+  if (includeFaq && faqs.length) {
+    graph.push({
+      '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': pageId },
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question', name: strip(f.q),
+        acceptedAnswer: { '@type': 'Answer', text: strip(f.a) },
+      })),
+    });
+  }
+
+  if (includeHowTo && steps.length) {
+    graph.push({
+      '@type': 'HowTo', '@id': `${url}#howto`,
+      name: 'How a vinyl siding repair job runs — 6 steps',
+      step: steps.map((s, i) => ({
+        '@type': 'HowToStep', position: i + 1, name: strip(s.name), text: strip(s.body),
+        url: `${url}#process`,
+      })),
+    });
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
 }

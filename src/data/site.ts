@@ -27,6 +27,25 @@ export const CONTACT_CONFIRMED = false;
 /** true = small "placeholder" labels above sample testimonials / case studies. Set false once replaced with verified ones. */
 export const SHOW_PLACEHOLDER_LABELS = true;
 
+/**
+ * Form integration — see README "Forms".
+ * FORM_ENDPOINT = '' means NOT CONNECTED: the estimate form shows a
+ * "form not yet connected — call (888) 555-0147" fallback and never fakes a
+ * success. Set it to a real endpoint (e.g. a Netlify Forms action URL or a
+ * Formspree endpoint) to enable real submissions. FORM_PROVIDER is a label
+ * for docs only ('none' | 'netlify' | 'formspree' | 'webhook').
+ */
+export const FORM_ENDPOINT = '';
+export const FORM_PROVIDER = 'none' as const;
+
+/**
+ * Combo pages (/service-areas/<city>/<service>/) are built ONLY for the
+ * first 10 cities x the 6 siding pillar services (60 pages max). The
+ * remaining 100 cities are data-ready in cities.json, not built, to avoid
+ * thin pages. Set false to stop building combo pages entirely.
+ */
+export const COMBO_PAGES_ENABLED = true;
+
 export const HERO_IMAGE = '/images/Vinyl_repair_services__Header.webp';
 export const HERO_ALT =
   'House gable with damaged, peeling siding and a round window — the kind of exterior damage Michigan homeowners call about';

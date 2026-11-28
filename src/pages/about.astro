@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { buildGraph } from '../lib/schema';
+
+const title = 'About — Vinyl Siding Repair & Partial Replacement in Michigan';
+const description = 'About Michigan Vinyl Siding Repair: a repair-first siding company serving 110 Michigan cities. No invented history, no fake credentials — what we do, how we work, and what is still to be confirmed.';
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL('/about/', origin).href;
+const jsonld = buildGraph({
+  origin, url, title, description,
+  breadcrumbs: [{ name: 'About' }],
+  includeFaq: false, includeHowTo: false,
+});
+---
+<BaseLayout title={title} description={description} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'About' }]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">About us</p>
+  <h1>Repair-First Siding Help for Michigan Homes</h1>
+  <div class="answer-box"><strong>Direct answer:</strong> We are a Michigan siding company that does the job most companies will not take: the few-panel repair. Cracked, warped and loose panels, partial replacement, panel matching for faded and discontinued profiles, and wood rot restoration behind the siding — across 110 Michigan cities in 7 counties.</div>
+  <p class="lede">Most Michigan siding companies want the full replacement job. Most national guides only tell you how to do it yourself. We do the job in between — the few-panel repair, done properly, by a Michigan crew.</p>
+
+  <SectionHeading kicker="What we do" heading="What we do" />
+  <ul class="tight">
+    <li><strong>Vinyl siding repair</strong> — cracked, warped and loose panels, panel by panel.</li>
+    <li><strong>Partial replacement</strong> — one wall, one elevation, ending at an outside corner, not mid-wall.</li>
+    <li><strong>Panel and colour matching</strong> — profile, exposure and thickness from a sample; donor-panel harvest for faded walls.</li>
+    <li><strong>Wood rot and sheathing restoration</strong> — open, inspect, replace rotted sheathing per 4×8 sheet, re-flash, close.</li>
+    <li><strong>Soffit, fascia, J-channel and corner posts</strong> — the trim system that keeps water out of the wall.</li>
+    <li><strong>HOA and pre-sale inspection repair</strong> — matched to the approved profile, with photo documentation.</li>
+    <li><strong>Roofing and exterior work</strong> — installation, replacement, repair, inspection, gutters and exterior trim, by the same inspection-first method.</li>
+  </ul>
+
+  <SectionHeading kicker="How we work" heading="How we work" />
+  <p>Every job runs the same six steps — inspect, match, open, repair the rot, replace, lock and check — with the measurements published on this site: nails centred in the slot every 12–16 inches, heads left a dime's width (1/16 inch) above the nailing fin, panel overlap 1 to 1¼ inches, expansion gaps of 1/4 inch (3/8 inch below 40°F). A 12-foot panel moves up to ½ inch between January and July, and a panel nailed tight has nowhere to go but wavy.</p>
+  <p>Your price is fixed after an opened-wall inspection, in writing — never from a photo. Dated before, during and after photos are taken on every job, and they are yours to keep.</p>
+
+  <SectionHeading kicker="Honest limits" heading="What we do not claim" />
+  <p>This page makes no claims about founding years, licence numbers, insurance, review ratings or project counts, because none of those have been confirmed and published yet. When they are confirmed and verifiable, they will be added here — and only then. The phone number and address shown on this site are temporary working details, clearly labelled as such, and they change in one config file when the final details are confirmed.</p>
+  <p>Case studies and reviews on the homepage are clearly labelled placeholders until they are replaced with confirmed jobs and verified customer reviews.</p>
+
+  <SectionHeading kicker="Where we work" heading="Where we work" />
+  <p>110 Michigan cities across Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe and Lenawee counties — <a href="/service-areas/">see all service areas</a>. The first 10 cities have dedicated pages; the rest roll out in waves from the same verified 110-city data.</p>
+</div></section>
+</main>
+<CtaBand heading="Tell us about your wall" text="Cracked, warped or loose panels — or rot behind the siding. Call for a repair-first inspection." />
+<Footer />
+</BaseLayout>
