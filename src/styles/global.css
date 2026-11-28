@@ -99,7 +99,7 @@ ul.tight{margin:.5rem 0;padding-left:1.2rem}ul.tight li{margin:.35rem 0}
 .hero-photo figcaption{position:relative;z-index:2;margin:26px 4px 0 4px;color:#cfdaee;font-size:.9rem;font-style:italic;line-height:1.4}
 .proof{background:var(--navy-x);color:#dbe4f3}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.proof span{padding:16px 14px;text-align:center;font-weight:600;font-size:.95rem;border-left:1px solid rgba(255,255,255,.1)}
+.proof span{padding:16px 14px;text-align:center;font-weight:600;font-size:.95rem;border-left:1px solid rgba(255,255,255,.1);white-space:nowrap}
 .proof span:first-child{border-left:0}
 .proof span::before{content:"✓";color:#d9a05f;font-weight:800;margin-right:8px}
 @media(max-width:900px){
