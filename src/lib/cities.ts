@@ -109,14 +109,15 @@ export function firstTenBySlug(slug: string): FirstTenCity | undefined {
   return FIRST_TEN.find((c) => c.slug === slug);
 }
 
-/** The 6 siding pillar services that combo pages are built for. */
+/** The 7 repair-only pillar services that combo pages are built for. */
 export const SIDING_PILLARS = [
-  'siding-installation',
   'siding-repair',
-  'vinyl-siding-installation',
   'vinyl-siding-repair',
-  'fiber-cement-siding',
   'siding-replacement',
+  'panel-color-matching',
+  'wood-rot-sheathing-repair',
+  'soffit-fascia',
+  'hoa-violation-pre-sale-inspection-repair',
 ] as const;
 
 export const COUNTIES = [...new Set(ALL_CITIES.map((c) => normalizeCounty(c.County)))].sort();
