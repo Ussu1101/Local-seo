@@ -4,7 +4,7 @@
    "labourRateHr": 31.4,
    "medianYearBuilt": 1944,
    "notes": [
-    "91% pre-1980 — highest of the 10 cities",
+    "91% pre-1980 — the highest among the researched Pennsylvania cities",
     "Carpenter labour $31.40/hr — second-highest PA metro"
    ],
    "pre1980Pct": 91
@@ -42,8 +42,8 @@
   "broadview-heights-oh": {
    "medianYearBuilt": 1984,
    "notes": [
-    "Newest of the 10",
-    "83.4% owner-occupied — highest of the 10; median home value $316,700"
+    "Newest housing stock among the researched Ohio cities",
+    "83.4% owner-occupied — the highest among the researched Ohio cities; median home value $316,700"
    ]
   },
   "calhan-co": {
@@ -426,9 +426,9 @@
    "labourRateHr": 29.32,
    "medianYearBuilt": 1971,
    "notes": [
-    "Newest housing stock of the 10 by a wide margin; 74% renter households",
+    "Newest housing stock among the researched Pennsylvania cities by a wide margin; 74% renter households",
     "Freeze-thaw 87 days/yr",
-    "Median home value $437,800 — highest of the 10"
+    "Median home value $437,800 — the highest among the researched Pennsylvania cities"
    ]
   },
   "strongsville-oh": {
@@ -567,8 +567,8 @@
   "PA": {
    "climate": "Pennsylvania freeze-thaw runs 50–131 days/yr across 160 stations (state median ≈102). Annual precipitation is ≈41 in/yr; hail ≈160 reports/yr since 2000, with ≈19 severe-hail days/yr.",
    "hoa": "About 7,200 community associations cover ≈562,000 homes; 13.2% of Pennsylvania owner households pay a fee, median $161/mo.",
-   "prices": "No per-panel repair price is published for the 10 built cities. Pennsylvania prices published elsewhere are Pittsburgh/Philadelphia/Plum only: Pittsburgh $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Pittsburgh typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+; Philadelphia average $891 (typical range $406–$1,408).",
-   "pricesShort": "Pittsburgh $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Pittsburgh typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+. No per-panel price is published for the 10 cities themselves.",
+   "prices": "No per-panel repair price is published for these cities. Pennsylvania prices published elsewhere are Pittsburgh/Philadelphia/Plum only: Pittsburgh $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Pittsburgh typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+; Philadelphia average $891 (typical range $406–$1,408).",
+   "pricesShort": "Pittsburgh $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Pittsburgh typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+. No per-panel price is published for these cities themselves.",
    "problems": [
     "Moisture intrusion rotting sheathing behind panels",
     "Freeze-thaw and cold-impact cracking",
