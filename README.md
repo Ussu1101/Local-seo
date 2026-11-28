@@ -24,18 +24,18 @@ npm run verify     # build + placeholder scan + SEO audit (see below)
 npm run generate-llms   # rebuild public/llms.txt from the data files
 ```
 
-## Pages (92 built HTML files)
+## Pages (93 built HTML files)
 
 | Route | Count | Notes |
 |---|---|---|
 | `/` | 1 | Homepage — title, description, H1, all 64 headings and all copy preserved verbatim from the original build |
-| `/services/` | 1 | All 15 services grouped by Siding / Roofing / Exterior |
-| `/services/<slug>/` | 15 | Per-service pages from `src/data/services-full.json` |
+| `/services/` | 1 | All 17 services grouped by Siding / Roofing / Exterior |
+| `/services/<slug>/` | 17 | Per-service pages from `src/data/services-full.json` — incl. `panel-color-matching` and `wood-rot-sheathing-repair`, added 28 Nov 2026 |
 | `/service-areas/` | 1 | All 110 cities grouped by county |
 | `/service-areas/<city>/` | 10 | First-10 cities only (see below) |
 | `/service-areas/<city>/<service>/` | 60 | First-10 cities × 6 siding pillar services, gated by `COMBO_PAGES_ENABLED` |
-| `/about/`, `/quote/` | 2 | About (honest, placeholder-labelled) and the estimate form page |
-| `/thank-you/`, `/404/` | 2 | Noindex, excluded from the sitemap |
+| `/about/`, `/quote/` | 2 | About (honest, no invented history/years) and the call-to-book estimate page (no form — phone only) |
+| `/404/` | 1 | Noindex, excluded from the sitemap |
 
 **The remaining 100 cities are data-ready, not built.** All 110 cities live in
 `src/data/cities.json` with ZIPs, county, payout, population, top issues and
@@ -61,40 +61,35 @@ the data; code normalises it to "Washtenaw" so schema never says
 | `CONTACT.phoneDisplay` / `phoneTel` | `(888) 555-0147` | **Temporary, owner-instructed fill.** Replace with the real number, then set `CONTACT_CONFIRMED = true`. |
 | `CONTACT.address` | `12480 Hall Road, Suite 210, Sterling Heights, MI 48313` | **Temporary random address, owner-instructed.** Replace with the real address before launch — a random address could belong to a real person/business. |
 | `CONTACT_CONFIRMED` | `false` | While false, phone/address never appear in JSON-LD. Set true only when the real number/address are final and verifiable. |
-| `SHOW_PLACEHOLDER_LABELS` | `true` | Small "placeholder" labels above the sample testimonials / case studies. Set false once they are replaced with verified ones. |
-| `FORM_ENDPOINT` / `FORM_PROVIDER` | `''` / `'none'` | **Form NOT connected.** See "Forms" below. |
 | `COMBO_PAGES_ENABLED` | `true` | Builds the 60 combo pages (10 cities × 6 siding pillars). Set false to stop building them entirely. Do not generate the full 110 × 15 cross-product — thin-page risk. |
 
-## Forms
+## Forms — removed (28 Nov 2026)
 
-The estimate form (`src/components/EstimateForm.astro`) has service select,
-city/ZIP, preferred contact method, name, phone, message, validation and a
-honeypot field. It posts to `FORM_ENDPOINT` in `src/data/site.ts`.
-
-- **Default (`FORM_ENDPOINT = ''`): NOT CONNECTED.** The form shows a "form not
-  yet connected — call (888) 555-0147" message and never fakes a success. The
-  thank-you page is only reached after a real submission path is configured.
-- **To connect:** set `FORM_ENDPOINT` to a real endpoint — a Netlify Forms
-  action URL (recommended on Netlify hosting) or a Formspree endpoint — and
-  `FORM_PROVIDER` to `'netlify'` / `'formspree'` / `'webhook'`. Then test a real
-  submission end-to-end before announcing the form live.
+The estimate form was removed from the whole site after the 28 Nov 2026 front-end audit: homepage, `/quote/`, every service page and every city page. **Phone is now the only CTA** — the `/quote/` page is a call-to-book page, and `src/components/EstimateForm.astro` and `src/pages/thank-you.astro` were deleted. If an online form is wanted later, it must be built against a real, tested endpoint — never a dead form that fakes a success.
 
 ## Images — only the owner's 11 photos
 
 `public/images/` holds the 11 user-supplied photos plus 2 crops. No stock, no
 AI-generated images, no generated imagery presented as real work.
 
-- Hero `Vinyl_repair_services__Header.webp` shows peeling painted **wood**
-  siding — it is captioned as damaged siding, never as vinyl.
+- Homepage hero is now the owner's clean beige vinyl house photo
+  (`vinyl_siding_repair.webp`) — real vinyl siding. `Vinyl_repair_services__Header.webp`
+  shows peeling painted **wood** siding and is used only as the honest fallback
+  on service pages that have no real photo of their own, captioned as damaged
+  siding, never as vinyl.
 - `vinyl_cleaning.webp` shows drill-fastening trim, NOT cleaning.
 - **Never use** `vinyl_repair.webp` (Vision Pro brand on the store rack) or
   `vinyl_services.webp` (YouTube banner) — use only their crops
   `matching.webp` / `wash.webp`.
-- Where a service has no real photo, the page shows a clearly labelled
-  placeholder slot, not a fake project photo.
-- The before/after slider is honestly labelled: the two photos are **not the
-  same house**. It is replaced job-by-job with dated photos of one real wall
-  when real jobs exist.
+- Where a service has no real photo, no photo block is shown at all — no
+  placeholder slot, no fake project photo.
+- The before/after slider was removed (28 Nov 2026): the two photos were **not
+  the same house**. The homepage now has an "Example photos" section with the
+  same two user photos clearly labelled as example photos, not one job.
+  Dated before/after photos of one real wall publish only when a confirmed job
+  provides them.
+- Every first-wave city page now carries one owner photo (`CITY_PHOTOS` in
+  `src/data/site.ts`, rotated across the 10 cities).
 
 **Image restore note (fixed at the root, 28 Nov 2026):** `.webp` binaries
 cannot be pushed through a text-only GitHub push route, so they are never in
@@ -111,6 +106,20 @@ still possible with `python3 tools/extract-images.py` or by uploading the 11
 originals plus the 2 crops from the owner's media library; verify with
 `md5sum` against the list in `CLAUDE.md` / `public/images/README.md`.
 
+## Real jobs & reviews — pending from the owner (28 Nov 2026)
+
+All placeholder case studies ($240 Clinton Township, $690 Rochester Hills,
+$1,450 Eastpointe) and placeholder reviews (Mark D., Sarah L., James R.) were
+**removed entirely** from the homepage, service pages, city pages and `/about/`
+after the 28 Nov 2026 front-end audit — no "Placeholder" label is left
+anywhere on the public site. A web search that day found real Michigan
+vinyl-siding-repair reviews only for **other** companies (Porch listings,
+Home Exteriors of Michigan, Shelby Construction Services); those belong to
+other companies and are never presented here as this company's work. Case
+studies and reviews publish only when the owner supplies confirmed jobs with
+dated photos and verified reviews. Nothing is invented, and nothing is copied
+from a competitor.
+
 ## SEO
 
 - Per-page title/description/canonical/OG/Twitter via `BaseLayout` (with
@@ -119,11 +128,11 @@ originals plus the 2 crops from the owner's media library; verify with
   (NAP gated by `CONTACT_CONFIRMED`), WebPage, BreadcrumbList, Service,
   FAQPage **only where the page visibly shows those FAQs**, HowTo (homepage
   6-step process). `<` escaped as `\u003c`. **No Review/AggregateRating
-  anywhere** — the homepage reviews are placeholders.
+  anywhere** — no reviews exist on the site.
 - `areaServed` is built from `cities.json` (all 110 cities + 7 counties, with
   the Ann Arbor county fix).
-- Hand-written `sitemap.xml.ts` (90 URLs) and `robots.txt.ts` (disallows
-  `/thank-you/` and `/404/`). `public/llms.txt` is generated from the data
+- Hand-written `sitemap.xml.ts` (92 URLs) and `robots.txt.ts` (disallows
+  `/404/`). `public/llms.txt` is generated from the data
   (`npm run generate-llms`).
 
 ## Verification (reimplemented patterns from the reference-repo audits)

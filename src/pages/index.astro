@@ -4,22 +4,20 @@ import faqs from '../data/faqs.json';
 import steps from '../data/steps.json';
 import services from '../data/services.json';
 import cities from '../data/cities.json';
-import { CONTACT, SHOW_PLACEHOLDER_LABELS, HERO_IMAGE, HERO_ALT } from '../data/site';
+import { CONTACT, HERO_IMAGE, HERO_ALT } from '../data/site';
 import { buildGraph } from '../lib/schema';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
-import BeforeAfter from '../components/BeforeAfter.astro';
-import EstimateForm from '../components/EstimateForm.astro';
 
 // Closest full service page for each of the 6 homepage services (services.json order).
 const SERVICE_LINKS = [
   '/services/vinyl-siding-repair/',
   '/services/siding-replacement/',
-  '/services/siding-repair/',
-  '/services/siding-repair/',
+  '/services/panel-color-matching/',
+  '/services/wood-rot-sheathing-repair/',
   '/services/soffit-fascia/',
   '/services/siding-repair/',
 ];
@@ -41,11 +39,11 @@ const jsonld = buildGraph({
   sub="Cracked, warped & loose panels — repaired or partially replaced, matched to your faded or discontinued profile, with the wood behind the wall checked on every job."
   image={HERO_IMAGE}
   imageAlt={HERO_ALT}
-  caption="Damaged, peeling siding — the kind of exterior damage Michigan homeowners call about"
-  primaryCtaLabel="Request a Free Estimate"
-  primaryCtaHref="/quote/"
-  secondaryCtaLabel={`Call ${CONTACT.phoneDisplay}`}
-  secondaryCtaHref={`tel:${CONTACT.phoneTel}`}
+  caption="Clean beige vinyl siding on a Michigan home — the finish a repair should match"
+  primaryCtaLabel={`Call ${CONTACT.phoneDisplay}`}
+  primaryCtaHref={`tel:${CONTACT.phoneTel}`}
+  secondaryCtaLabel="See how a repair runs"
+  secondaryCtaHref="#process"
 />
 <div class="proof"><div class="wrap">
 <span>Repair only — not full re-siding</span><span>Small jobs welcome — even a few panels</span><span>110 Michigan cities · 7 counties</span><span>Mon–Sat · Southeast Michigan</span>
@@ -110,7 +108,7 @@ const jsonld = buildGraph({
 <h2>Which Scope Does Your Wall Actually Need?</h2>
 <div class="twrap"><table>
 <tr><th>What we find</th><th>Right scope</th><th>Why</th></tr>
-<tr><td>Hole ≤ 1 inch, panel otherwise sound</td><td><strong>Patch repair</strong></td><td>Filler/patch, sanded with 220-grit, feathered, colour-blended. Replacing the panel would cost more and risk a worse fade mismatch.</td></tr>
+<tr><td>Hole ≤ 1 inch, panel otherwise sound</td><td><strong>Patch repair</strong></td><td>Filler/patch, sanded with 220-grit, feathered, color-blended. Replacing the panel would cost more and risk a worse fade mismatch.</td></tr>
 <tr><td>Crack through the lock, brittle panel, or hole &gt; 1 inch</td><td><strong>Panel replacement</strong></td><td>The lock is what holds the wall together; a cracked lock cannot be patched back to strength.</td></tr>
 <tr><td>Same panel loose every year</td><td><strong>Panel replacement + cause fix</strong></td><td>Torn nailing fin, missed studs, or soft sheathing. Re-hanging the same panel guarantees a fourth call.</td></tr>
 <tr><td>Damage across one wall / elevation, rest of house sound</td><td><strong>Partial replacement</strong></td><td>Replace the elevation, end at the corner, harvest or match for fade. The working rule: if more than half the total siding area is damaged, full replacement enters the conversation — below that, partial wins.</td></tr>
@@ -146,10 +144,10 @@ const jsonld = buildGraph({
   <div class="step"><div class="n"></div><div><h3 set:html={s.name} /><Fragment set:html={s.body} /></div></div>
 ))}
 </div>
-<img width="1919" height="1025" loading="lazy" decoding="async" src="/images/vinyl_siding_repair.webp" alt="Two-storey Michigan home with clean, straight beige vinyl siding after repair" style="width:100%;height:300px;object-fit:cover;border-radius:10px"/>
+<img width="1919" height="1025" loading="lazy" decoding="async" src="/images/vinyl_siding_repair.webp" alt="Two-story Michigan home with clean, straight beige vinyl siding after repair" style="width:100%;height:300px;object-fit:cover;border-radius:10px"/>
 <p class="src">A finished wall should read as one wall — straight courses, no waviness, no visible seam mid-elevation.</p>
 <div class="grid g2">
-<article class="card"><img width="1919" height="650" loading="lazy" decoding="async" src="/images/matching.webp" alt="Vinyl siding panels and profiles standing on a store rack, ready for profile and colour matching"/><h3>Matching starts at the rack</h3><p>This is Step 2 — Match — in real life: replacement panels are picked by profile, exposure, and thickness measured from a sample of your own siding, not by colour name alone. When your profile is discontinued, this is the stock we source from — and when new stock would glare against a faded wall, we harvest a weathered donor panel from a hidden wall of your house instead.</p></article>
+<article class="card"><img width="1919" height="650" loading="lazy" decoding="async" src="/images/matching.webp" alt="Vinyl siding panels and profiles standing on a store rack, ready for profile and color matching"/><h3>Matching starts at the rack</h3><p>This is Step 2 — Match — in real life: replacement panels are picked by profile, exposure, and thickness measured from a sample of your own siding, not by color name alone. When your profile is discontinued, this is the stock we source from — and when new stock would glare against a faded wall, we harvest a weathered donor panel from a hidden wall of your house instead.</p></article>
 <article class="card"><img width="1919" height="801" loading="lazy" decoding="async" src="/images/wash.webp" alt="Vinyl siding being pressure washed, water spraying across the panels to wash off grime"/><h3>The finished wall, washed clean</h3><p>A repaired wall is handed back clean. Grime, algae film, and job dust wash off the locked-in panels so the match can be judged honestly in daylight — a repair that only looks right while the wall is dirty is not a match. The same wash is the yearly care vinyl asks for: rinse the grime off before it films over, and hairline cracks are far easier to spot — and seal — before winter.</p></article>
 </div>
 </div>
@@ -160,7 +158,7 @@ const jsonld = buildGraph({
 <div class="band-card">
 <p class="kicker">Hyper-local — Southeast Michigan</p>
 <h2>Protecting Your Home From Harsh Michigan Weather</h2>
-<img width="1919" height="1025" loading="lazy" decoding="async" class="local-photo" src="/images/vinyl_siding_repair.webp" alt="Two-storey Michigan home with clean, straight beige vinyl siding after repair"/>
+<img width="1919" height="1025" loading="lazy" decoding="async" class="local-photo" src="/images/vinyl_siding_repair.webp" alt="Two-story Michigan home with clean, straight beige vinyl siding after repair"/>
 <p>Michigan has 10,140,459 residents, a median household income of $72,875, and a median home value of $231,600 (U.S. Census) — and a housing stock that explains our call log. Eastpointe's median home was built in 1954, with 94.1% of homes pre-1980. Ypsilanti's median is 1956, Lenawee County's 1968, Sterling Heights' 1977. Those are the decades of aluminum and early vinyl now hitting brittle age — and of 1990s subdivisions in Macomb, Clinton, and Washington townships whose siding is 25–35 years old, faded, and increasingly discontinued.</p>
 <div class="grid g3">
 <article class="card"><h3>Freeze-thaw country</h3><p>Water enters a hairline crack, freezes overnight, expands, and opens it further — NEXT Exteriors (SE Michigan) warns a hairline crack becomes a major failure in one Michigan season. We do not quote a single freeze-thaw cycle count; published Michigan contractor counts disagree, and your wall does not care about the number — it cares that the crack is sealed before winter, not after.</p></article>
@@ -202,86 +200,15 @@ const jsonld = buildGraph({
 </div>
 </section>
 
-<section id="cases" class="sec">
+<section id="example-photos" class="sec">
 <div class="wrap">
-<p class="kicker">Case studies</p>
-<h2>3 Recent Michigan Repair Jobs</h2>
-{SHOW_PLACEHOLDER_LABELS && <p class="label">Placeholder case studies — replace with confirmed jobs before launch</p>}
-<div class="grid g3">
-<article class="case"><div class="meta"><span>Clinton Township, MI</span><span>1996 two-storey</span><span>Completed in 1 day</span></div><h3>The January crack — freeze-thaw panel failure</h3><p><strong>Problem:</strong> A hairline crack beside the front door, noticed in October, split the full height of the panel by February and broke through the lock. Water was getting in at every thaw.</p><p><strong>What we found:</strong> Sheathing sound, house wrap intact — the wall was caught in time. The original panel had been nailed tight with no head gap, so winter contraction had nowhere to go.</p><p><strong>Work done:</strong> Damaged panel removed with a zip tool; replacement harvested from the home's own garage wall for an exact fade match, with a new panel back-filling the garage side; nailed centred in the slot every 12–16″ with the 1/16″ dime gap; lock and J-channel checked and re-sealed.</p><p><strong>Result:</strong> Repair invisible from the street — the homeowner could not pick the replaced panel out in the handover photos. <strong>Final cost: $240</strong> (single-panel band, $150–$300).</p></article>
-<article class="case"><div class="meta"><span>Rochester Hills, MI</span><span>Brick-front colonial</span><span>Completed in 1 day</span></div><h3>The melted second story — Low-E reflection warp</h3><p><strong>Problem:</strong> Four second-story panels above the brick first floor had gone wavy and soft in one sun-tracked band. Two previous quotes both said "re-side the whole elevation."</p><p><strong>What we found:</strong> A temperature check confirmed reflected heat from the neighbour's Low-E window concentrating on that band — the documented melted-siding mechanism. The panels underneath the warp were sound; the sheathing was dry.</p><p><strong>Work done:</strong> Four warped panels replaced as a small section ending at the corner post; expansion gaps set at 3/8″ for the cold install day; the reflection path addressed with the homeowner (exterior screen option) so the new panels do not cook in the same spot.</p><p><strong>Result:</strong> One elevation saved instead of re-sided. <strong>Final cost: $690</strong> (small-section band, $400–$800).</p></article>
-<article class="case"><div class="meta"><span>Eastpointe, MI</span><span>1958 ranch</span><span>Completed in 2 days</span></div><h3>The small hole that wasn't — hidden rot behind the panel</h3><p><strong>Problem:</strong> One impact hole at hose-bib height on a pre-sale home. The seller had been quoted a simple patch by two companies — from photos, without opening the wall.</p><p><strong>What we found:</strong> Years of gutter overflow had rotted the OSB sheathing behind two courses. The panel around the hole was soft to the touch and two nails pulled out by hand. A patch would have sealed rot inside the wall and failed the buyer's inspection anyway.</p><p><strong>Work done:</strong> Panels lifted across the damaged run; two rotted 4×8 sheathing sheets replaced; house wrap patched with wrap tape; flashing renewed at the hose bib; matched panels closed over sound wood; gutter overflow point corrected.</p><p><strong>Result:</strong> Passed the buyer's re-inspection with dated opened-wall photos in the file. <strong>Final cost: $1,450</strong> (rot-restoration band, $800–$2,500).</p></article>
+<p class="kicker">Example photos</p>
+<h2>What a Repair Looks Like — Example Photos, Not One Job</h2>
+<p class="lede">These are example photos from the owner's supplied set, not a before-and-after pair from one job: the two photos are not the same house. They show the problem type and the finish standard. Dated before-and-after photos of one real wall will be published here only when a confirmed job provides them.</p>
+<div class="grid g2">
+<article class="card"><img width="1919" height="1017" loading="lazy" decoding="async" src="/images/siding_repair.webp" alt="Example: small holes in a beige vinyl siding panel beside a corner post"/><h3>Example — the problem type</h3><p>Small holes in a beige vinyl panel beside a corner post — the kind of damage a spot repair or single-panel replacement fixes.</p></article>
+<article class="card"><img width="1919" height="1025" loading="lazy" decoding="async" src="/images/vinyl_siding_repair.webp" alt="Example: clean finished vinyl siding on a two-story home"/><h3>Example — the finish standard</h3><p>Clean, straight beige vinyl siding on a two-story home — straight courses, no waviness, no visible seam mid-elevation.</p></article>
 </div>
-<p class="sample-note">Case-study format: city, housing stock, problem, opened-wall finding, work done, result, final cost against the published band. Job photos for each study publish with the dated job file.</p>
-</div>
-</section>
-
-<section id="before-after" class="sec">
-<div class="wrap">
-<p class="kicker">Before &amp; after</p>
-<h2>Drag to Compare</h2>
-<BeforeAfter />
-
-</div>
-</section>
-
-<section id="testimonials" class="sec">
-<div class="wrap">
-<p class="kicker">Happy customers</p>
-<h2>What Michigan Homeowners Say About Our Repairs</h2>
-{SHOW_PLACEHOLDER_LABELS && <p class="label">Placeholder reviews — replace with verified customer reviews before launch</p>}
-<div class="grid g3">
-<article class="tst"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Three companies told me I needed the whole front of the house done. These guys replaced one cracked panel, matched it off my own garage wall, and I genuinely cannot find the repair now. $240, done in a morning."<footer>Mark D. · Clinton Township · Cracked panel replacement</footer></blockquote></article>
-<article class="tst"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Everyone wanted to re-side the entire second story because of the warped panels. They figured out it was heat reflecting off the neighbour's window, replaced four panels, and fixed the cause. Half the price of the cheapest full quote I got."<footer>Sarah L. · Rochester Hills · Warped panel section</footer></blockquote></article>
-<article class="tst"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Selling my dad's house, inspector flagged the siding, and the first two quotes were just for a patch over the hole. They opened the wall, showed me the rotted wood behind it with photos, fixed it properly, and the sale closed on time."<footer>James R. · Eastpointe · Pre-sale rot repair</footer></blockquote></article>
-</div>
-<div class="grid g2" style="margin-top:16px">
-<div>
-<h3>Why homeowners call us first</h3>
-<ul class="tight">
-<li>We take the small job — a few panels is a full booking here, not a favour</li>
-<li>Fixed written price after an opened-wall inspection, never from a photo</li>
-<li>Dated before, during, and after photos on every job — yours to keep</li>
-<li>HOA and inspector documentation included when that is why we are there</li>
-</ul>
-<h3 style="margin-top:18px">The problem we hear on almost every first call</h3>
-<blockquote>"Did you ever find anyone?"<footer>— r/grandrapids homeowner asking for fair-priced siding repair, still unanswered in the thread (Reddit analysis, 25 Nov 2026). Across Reddit's siding threads the same story repeats in homeowners' own words: every company they contact does not do small siding repairs, only large jobs and full replacements. That gap is the reason this company exists.</footer></blockquote>
-</div>
-<div>
-<img width="1919" height="859" loading="lazy" decoding="async" src="/images/vinyl_siding.webp" alt="Vinyl siding being washed with a brush and soap during a repair job" style="width:100%;height:220px;object-fit:cover;border-radius:10px"/>
-<p class="src">Finished walls are photographed at handover (Step 6 — Lock &amp; check) — the photo set that becomes the case study above and your HOA or inspector documentation.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="eeat" class="sec fold-sec">
-<div class="wrap">
-<details class="fold">
-<summary><p class="kicker">E-E-A-T — why trust this page</p><h2>How This Content Is Sourced</h2></summary>
-<div class="card">
-<ul class="tight">
-<li><strong>Method</strong> follows the published repair standards of Lowe's and This Old House (zip-tool panel replacement, ≤1″ patch threshold, 12–16″ nail spacing, 1/16″–1/32″ head gap, ½″ movement per 12 ft, donor-panel fade matching, Low-E melt diagnosis) — cited, not copied.</li>
-<li><strong>Michigan costs</strong> are NEXT Exteriors' published Southeast Michigan figures, verified live 25 Nov 2026 — not the unsourced blueprint ranges, which are held back until a Michigan contractor source confirms them.</li>
-<li><strong>Local facts</strong> (housing eras, HOA presence, inspector flags) come from the 110-city Michigan structure research with Census figures — and its NOT AVAILABLE items stay unpublished, not filled in.</li>
-<li><strong>Freeze-thaw cycle counts are deliberately not quoted as one number</strong> — Michigan contractor sources disagree (40–60 per winter vs. 25–35 per month), so we state the mechanism, not a fake-precise figure.</li>
-<li><strong>Licence, insurance, named technician, and review profiles</strong> are added to this page as they are confirmed and verifiable.</li>
-</ul>
-</div>
-</details>
-</div>
-</section>
-
-<section id="build-note" class="sec fold-sec">
-<div class="wrap">
-<details class="fold">
-<summary><p class="kicker">Owner note</p><h2>Where This Website Gets Built: GitHub First, Netlify to Publish, Astro as the Module</h2></summary>
-<div class="card">
-<p><strong>Start in a GitHub repository — not directly in Netlify.</strong> The site lives as code in GitHub (version history, safe edits, batch publishing). Netlify connects to that repository and auto-publishes every approved push; it is the host, not the workshop. You add your custom domain later inside Netlify (Domain settings → add domain → point DNS), with no rebuild and no move.</p>
-<p><strong>Module / framework: Astro (static site).</strong> The same stack as a fast static content site: one page per URL (<code>/</code>, <code>/vinyl-siding-repair/</code>, <code>/faq/</code>, <code>/our-process/</code>, <code>/michigan/oakland-county/troy-vinyl-siding-repair/</code>…), built to plain HTML — fastest for Core Web Vitals, cleanest for FAQ / HowTo / LocalBusiness JSON-LD schema, and the right shape for 110 city pages generated from one data file. No WordPress, no database, nothing to hack or update monthly.</p>
-<p><strong>This page is the homepage content itself</strong> — the exact copy, headings, question-H2s, tables, and image placements that drop into the Astro homepage template. The Sterling Heights address and (888) toll-free number shown are the current working contact details; when the final number and address are confirmed, they change in one config file at launch — no page edits.</p>
-</div>
-</details>
 </div>
 </section>
 
@@ -305,7 +232,6 @@ const jsonld = buildGraph({
 <p><span class="lbl">Service area:</span> 110 Michigan cities in Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe &amp; Lenawee counties.</p>
 </div>
 </div>
-<EstimateForm />
 </div>
 </section>
 

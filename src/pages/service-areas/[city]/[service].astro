@@ -5,11 +5,10 @@ import Footer from '../../../components/Footer.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import FaqAccordion from '../../../components/FaqAccordion.astro';
-import EstimateForm from '../../../components/EstimateForm.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import servicesFull from '../../../data/services-full.json';
 import { FIRST_TEN, SIDING_PILLARS, normalizeCounty, countyLabel, cityZips, cityIssues, populationLabel } from '../../../lib/cities';
-import { COMBO_PAGES_ENABLED } from '../../../data/site';
+import { COMBO_PAGES_ENABLED, CONTACT } from '../../../data/site';
 import { buildGraph, shortDesc } from '../../../lib/schema';
 import { cityUrl, comboUrl, serviceUrl } from '../../../lib/urls';
 
@@ -68,11 +67,8 @@ const jsonld = buildGraph({
     <span>{countyLabel(county)}</span>
     <span>Population (2020): {pop}</span>
   </div>
-  {service.image ? (
+  {service.image && (
     <figure class="page-hero-img"><img src={service.image} alt={service.imageAlt} width={service.imageWidth} height={service.imageHeight} loading="lazy" decoding="async" /></figure>
-  ) : (
-    <div class="placeholder-slot"><strong>Photo placeholder — no real project photo for this service yet</strong>
-    No real photo of this service exists in the owner's 11 supplied photos, so no photo is shown here. A real job photo will replace this slot when one is available — never a stock or generated image presented as real work.</div>
   )}
   <div class="price-note"><strong>Cost:</strong> {service.priceNote}</div>
 
@@ -107,8 +103,9 @@ const jsonld = buildGraph({
   </div>
   <p><a href={cityUrl(entry.slug)}>All siding services in {city} →</a> · <a href={serviceUrl(service.slug)}>{service.name} across Michigan →</a></p>
 
-  <SectionHeading kicker="Get started" heading={`Request a free estimate in ${city}`} />
-  <EstimateForm service={service.slug} city={city} />
+  <SectionHeading kicker="Get started" heading={`Call to book your free estimate in ${city}`} />
+  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the problem, and whether there is an HOA or inspection deadline. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
+  <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div></section>
 </main>
 <CtaBand heading={`One cracked panel in ${city} is a small job — this winter, it becomes a wall`} text="Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you." />

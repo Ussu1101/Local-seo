@@ -23,6 +23,9 @@ const UNEXPECTED = [
   'hello@yourbusiness.com', '4.9/5', '200+ customers', '500 jobs',
   '15 years in business', '98% satisfaction', 'fully licensed, bonded, and insured',
   'Sarah M.', 'David R.', 'Jennifer L.',
+  // Removed 28 Nov 2026 with the audit fixes — these must never appear in dist/ again:
+  'Placeholder', 'placeholder-slot', 'temporary working details', 'src/data/site.ts',
+  'form not yet connected', 'Mark D.', 'Sarah L.', 'James R.',
 ];
 
 function walk(dir, out = []) {

@@ -5,7 +5,7 @@ const { faqs } = Astro.props;
 <div class="faq">
   {faqs.map((f, i) => (
     <details class="qa" open={i === 0}>
-      <summary><h2 set:html={f.q} /></summary>
+      <summary><h3 set:html={f.q} /></summary>
       <p set:html={f.a} />
     </details>
   ))}

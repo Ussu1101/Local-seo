@@ -5,10 +5,10 @@ import Footer from '../../components/Footer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
-import EstimateForm from '../../components/EstimateForm.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import servicesFull from '../../data/services-full.json';
-import { FIRST_TEN, SIDING_PILLARS, normalizeCounty, countyLabel, cityZips, cityNeighbourhoods, cityIssues, populationLabel } from '../../lib/cities';
+import { FIRST_TEN, SIDING_PILLARS, normalizeCounty, countyLabel, cityZips, cityNeighborhoods, cityIssues, populationLabel } from '../../lib/cities';
+import { CITY_PHOTOS, CONTACT } from '../../data/site';
 import { buildGraph, shortDesc } from '../../lib/schema';
 import { cityUrl, comboUrl } from '../../lib/urls';
 
@@ -26,7 +26,8 @@ const description = shortDesc(`Vinyl siding repair and partial replacement in ${
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL(cityUrl(entry.slug), origin).href;
 const issues = cityIssues(c);
-const neighbourhoods = cityNeighbourhoods(c);
+const neighborhoods = cityNeighborhoods(c);
+const photo = CITY_PHOTOS[entry.slug];
 const pop = entry.populationOverride ?? populationLabel(c);
 const pillars = (servicesFull as any[]).filter((s) => (SIDING_PILLARS as readonly string[]).includes(s.slug));
 const faqs = [
@@ -65,6 +66,9 @@ const jsonld = buildGraph({
   <p class="kicker">{countyLabel(county)} · Michigan</p>
   <h1>{h1}</h1>
   <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {city} can usually be repaired or partially replaced without re-siding the whole house. We fix the damaged panels, match your profile, exposure and fade, check the sheathing and house wrap behind them for wood rot, and stop at a natural break — a corner, not the middle of your wall.</div>
+  {photo && (
+    <figure class="page-hero-img"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" /><figcaption>Example photo from the owner's supplied set — not a job in {city}. The repair process is the same in every city.</figcaption></figure>
+  )}
   <div class="city-facts">
     <span>ZIPs: {cityZips(c).join(', ')}</span>
     <span>{countyLabel(county)}</span>
@@ -81,11 +85,11 @@ const jsonld = buildGraph({
     {issues.map((i: string) => <li>{i}</li>)}
   </ol>
 
-  <SectionHeading kicker="Neighbourhoods" heading={neighbourhoods.length ? `Neighbourhoods we serve in ${city}` : `Coverage in ${city}`} />
-  {neighbourhoods.length ? (
-    <div class="citylist">{neighbourhoods.map((n: string) => <span>{n}</span>)}</div>
+  <SectionHeading kicker="Neighborhoods" heading={neighborhoods.length ? `Neighborhoods we serve in ${city}` : `Coverage in ${city}`} />
+  {neighborhoods.length ? (
+    <div class="citylist">{neighborhoods.map((n: string) => <span>{n}</span>)}</div>
   ) : (
-    <p>City-wide coverage in {city} — no verified named neighbourhood list was published in our research for this city, so none is invented here.</p>
+    <p>City-wide coverage in {city} — no verified named neighborhood list was published in our research for this city, so none is invented here.</p>
   )}
 
   <SectionHeading kicker="Services in this city" heading={`Siding services in ${city}`} />
@@ -98,8 +102,9 @@ const jsonld = buildGraph({
   <SectionHeading kicker="Frequently asked questions" heading={`${city} — straight answers`} />
   <FaqAccordion faqs={faqs} />
 
-  <SectionHeading kicker="Get started" heading={`Request a free estimate in ${city}`} />
-  <EstimateForm city={city} />
+  <SectionHeading kicker="Get started" heading={`Call to book your free estimate in ${city}`} />
+  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the problem, and whether there is an HOA or inspection deadline. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
+  <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div></section>
 </main>
 <CtaBand heading={`One cracked panel in ${city} is a small job — this winter, it becomes a wall`} text="Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you." />

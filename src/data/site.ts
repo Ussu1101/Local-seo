@@ -24,20 +24,6 @@ export const CONTACT = {
 /** false = phone/address never appear in JSON-LD. Set true when confirmed & verifiable. */
 export const CONTACT_CONFIRMED = false;
 
-/** true = small "placeholder" labels above sample testimonials / case studies. Set false once replaced with verified ones. */
-export const SHOW_PLACEHOLDER_LABELS = true;
-
-/**
- * Form integration — see README "Forms".
- * FORM_ENDPOINT = '' means NOT CONNECTED: the estimate form shows a
- * "form not yet connected — call (888) 555-0147" fallback and never fakes a
- * success. Set it to a real endpoint (e.g. a Netlify Forms action URL or a
- * Formspree endpoint) to enable real submissions. FORM_PROVIDER is a label
- * for docs only ('none' | 'netlify' | 'formspree' | 'webhook').
- */
-export const FORM_ENDPOINT = '';
-export const FORM_PROVIDER = 'none' as const;
-
 /**
  * Combo pages (/service-areas/<city>/<service>/) are built ONLY for the
  * first 10 cities x the 6 siding pillar services (60 pages max). The
@@ -46,9 +32,9 @@ export const FORM_PROVIDER = 'none' as const;
  */
 export const COMBO_PAGES_ENABLED = true;
 
-export const HERO_IMAGE = '/images/Vinyl_repair_services__Header.webp';
+export const HERO_IMAGE = '/images/vinyl_siding_repair.webp';
 export const HERO_ALT =
-  'House gable with damaged, peeling siding and a round window — the kind of exterior damage Michigan homeowners call about';
+  'Two-story Michigan home with clean, straight beige vinyl siding — the finish a repair should match';
 
 /** Phrases already used on the page (headings, FAQ, services) — no invented terms. */
 export const KEYWORDS = [
@@ -76,3 +62,20 @@ export const KEYWORDS = [
   'Monroe County vinyl siding repair',
   'Lenawee County vinyl siding repair',
 ].join(', ');
+
+/** One owner-supplied photo per first-wave city page. Rotation uses only the
+ * 11 user photos + 2 crops — never stock or generated images. The peeling
+ * painted-wood header photo is NOT used on city pages; it stays only as the
+ * honest fallback on service pages that have no real photo of their own. */
+export const CITY_PHOTOS: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  'sterling-heights': { src: '/images/vinyl_siding_repair.webp', alt: 'Two-story Michigan home with clean, straight beige vinyl siding after repair', width: 1919, height: 1025 },
+  'warren': { src: '/images/siding_repair.webp', alt: 'Small holes in a beige vinyl siding panel beside a corner post', width: 1919, height: 1017 },
+  'troy': { src: '/images/vinyl_fixes.webp', alt: 'Hands locking a new vinyl siding panel into place, sheathing exposed behind it', width: 1919, height: 1041 },
+  'livonia': { src: '/images/vinyl_replace.webp', alt: 'Worker installing a vinyl panel over an exposed wall with foam board and sheathing visible', width: 1916, height: 1038 },
+  'novi': { src: '/images/sidings_replace.webp', alt: 'Worker on a scaffold holding a long white vinyl siding panel, house wrap visible behind', width: 1919, height: 1041 },
+  'ann-arbor': { src: '/images/vinyl_cleaning.webp', alt: 'Worker fastening vinyl trim beside a window with a drill driver', width: 1919, height: 1041 },
+  'clinton-township': { src: '/images/siding_services.webp', alt: 'Putty knife smoothing filler over a small repair on a vinyl siding panel', width: 1919, height: 1022 },
+  'royal-oak': { src: '/images/vinyl_siding.webp', alt: 'Vinyl siding being washed with a brush and soap during a repair job', width: 1919, height: 859 },
+  'rochester-hills': { src: '/images/matching.webp', alt: 'Vinyl siding panels and profiles standing on a store rack, ready for profile and color matching', width: 1919, height: 650 },
+  'st-clair-shores': { src: '/images/wash.webp', alt: 'Vinyl siding being pressure washed, water spraying across the panels to wash off grime', width: 1919, height: 801 },
+};

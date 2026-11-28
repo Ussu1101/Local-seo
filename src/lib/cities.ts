@@ -14,7 +14,7 @@ export interface CityRecord {
   Top_Issue_1: string;
   Top_Issue_2: string;
   Top_Issue_3: string;
-  Neighbourhoods: string;
+  Neighborhoods: string;
   Sources: string;
 }
 
@@ -46,9 +46,9 @@ export function cityZips(c: CityRecord): string[] {
   return c.Zips.split(';').map((z) => z.trim()).filter(Boolean);
 }
 
-export function cityNeighbourhoods(c: CityRecord): string[] {
-  if (!c.Neighbourhoods || /^NOT AVAILABLE/i.test(c.Neighbourhoods.trim())) return [];
-  return c.Neighbourhoods.split(';').map((n) => n.trim()).filter(Boolean);
+export function cityNeighborhoods(c: CityRecord): string[] {
+  if (!c.Neighborhoods || /^NOT AVAILABLE/i.test(c.Neighborhoods.trim())) return [];
+  return c.Neighborhoods.split(';').map((n) => n.trim()).filter(Boolean);
 }
 
 export function cityIssues(c: CityRecord): string[] {
@@ -75,7 +75,7 @@ export interface FirstTenCity {
   slug: string;
   display: string;
   record: CityRecord;
-  /** True when the page covers a neighbouring record's data (Rochester Hills <- Rochester). */
+  /** True when the page covers a neighboring record's data (Rochester Hills <- Rochester). */
   foldedFrom?: string;
   populationOverride?: string;
 }

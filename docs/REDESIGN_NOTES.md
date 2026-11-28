@@ -19,3 +19,35 @@
 - **Phase 8 — conversion:** `EstimateForm` (service select, city/ZIP, contact method, name, phone, message, validation, honeypot) posts to `FORM_ENDPOINT` in `site.ts` — default `''` (NOT CONNECTED), showing a "form not yet connected — call (888) 555-0147" fallback and never a fake success. Sticky mobile call bar on every page; click-to-call everywhere; NAP central in `site.ts`.
 - **Repo 5 patterns (reimplemented, not copied — GPL-3.0):** `tools/check-placeholders.mjs` (post-build placeholder scan; reports known temporary placeholders, fails only on unexpected ones) and `tools/seo-audit.mjs` (1 H1, title/desc lengths, canonical, noindex-vs-sitemap, alt/dimensions, JSON-LD parse + FAQ-visible check, broken links, orphans). `npm run verify` = build + both checks. The before/after section stays honestly labelled ("not the same house") and is not hidden.
 - **Phase 11 — test results (28 Nov 2026):** `npm run build` passes — **92 pages**. `npm run seo-audit`: **0 errors, 1 warning** (homepage description 284 chars — preserved verbatim by instruction). `npm run check-placeholders`: no unexpected placeholders. Headings: homepage 64 (1/27/36) — unchanged. Titles: 92 unique, descriptions: 92 unique. Sitemap: 90 URLs. JSON-LD: 90 blocks, all parse. Broken internal links: none. Banned images (`vinyl_repair.webp`, `vinyl_services.webp`): 0 references. "Washtenaw County County": 0 occurrences.
+
+## Audit fixes — 28 Nov 2026 (front-end audit of the live Netlify site)
+
+- **Estimate form removed everywhere** (homepage, `/quote/`, service, city and
+  combo pages). Phone is the only CTA. `/quote/` is now a call-to-book page.
+  `EstimateForm.astro` and `thank-you.astro` deleted; `FORM_ENDPOINT` /
+  `FORM_PROVIDER` removed from `src/data/site.ts`.
+- **Temporary-details sentence removed** from the footer on every page. The
+  (888) 555-0147 number and Sterling Heights address themselves stay as
+  owner-instructed temporary fill until the owner supplies real ones.
+- **Placeholder case studies and reviews removed entirely** (homepage, service,
+  city, combo and `/about/` pages). Web search found real Michigan reviews
+  only for other companies — never presented as this company's work. Real
+  jobs/reviews publish only when the owner supplies confirmed jobs with dated
+  photos and verified reviews. Before/after slider replaced by an honest
+  "Example photos" section (same two user photos, labelled as examples, not
+  one job). `SHOW_PLACEHOLDER_LABELS` removed.
+- **New dedicated pages:** `/services/panel-color-matching/` and
+  `/services/wood-rot-sheathing-repair/` (unique content from the project's
+  researched material). Homepage cards and footer now point to them.
+  Site is 17 services / 94 built pages; sitemap 92 URLs.
+- **Owner Note and E-E-A-T sourcing sections removed** from the homepage and
+  the README/launch-checklist section from `/about/`. Nothing in the repo adds
+  a "Powered by Netlify" badge — if it shows on the live site it is injected
+  by Netlify's hosting layer, not by any file we control.
+- **US spelling throughout** (Color, favor, neighbor, two-story, license) incl.
+  `cities.json` data and the `Neighborhoods` key. **FAQ questions are now H3**
+  (were H2) — accordion still works, FAQPage JSON-LD unchanged.
+- **Homepage hero** is now the owner's clean beige vinyl house photo
+  (`vinyl_siding_repair.webp`); the peeling painted-wood header photo stays
+  only as the honest fallback on service pages with no real photo. Each of the
+  10 city pages now carries one owner photo (`CITY_PHOTOS`).

@@ -5,7 +5,7 @@
  * to this site's rules: exactly 1 H1, title/description lengths, canonical
  * present, noindex pages excluded from the sitemap, images need alt + width/
  * height, JSON-LD must parse, FAQ schema questions must be visible on the
- * page, no Review/AggregateRating in schema (reviews are placeholders),
+ * page, no Review/AggregateRating in schema (no reviews exist on the site),
  * broken internal links, orphan pages, required files present.
  * Exits 1 when any check fails.
  */
@@ -63,7 +63,7 @@ for (const f of pages) {
     try {
       const data = JSON.parse(m[1]);
       const flat = JSON.stringify(data);
-      if (/AggregateRating|Review/.test(flat)) fail(`${rel}: schema contains Review/AggregateRating — reviews are placeholders, must stay out of schema`);
+      if (/AggregateRating|Review/.test(flat)) fail(`${rel}: schema contains Review/AggregateRating — no reviews exist on the site, must stay out of schema`);
       const faq = (data['@graph'] || []).find((n) => n['@type'] === 'FAQPage');
       if (faq) {
         for (const q of faq.mainEntity || []) {
