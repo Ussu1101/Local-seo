@@ -97,7 +97,7 @@ cannot be pushed through a text-only GitHub push route, so they are never in
 the repo — but every build restores them automatically. `package.json` has a
 `prebuild` script (`node tools/extract-images.mjs`) that decodes the 11
 referenced images from `docs/homepage-export.html` (base64, in the repo) into
-`public/images/` before Astro builds, verifies each MD5 against CLAUDE.md
+`public/images/` before Astro builds, verifies each MD5 against the table in `public/images/README.md`
 §13, and **fails the build loudly if any image is missing or mismatched**.
 `netlify.toml` runs `npm run build` (which runs `prebuild` automatically) and
 publishes `dist`, so a GitHub → Netlify deploy now shows images. The 2 banned
@@ -105,7 +105,7 @@ files (`vinyl_repair.webp`, `vinyl_services.webp`) are intentionally not
 restored by prebuild — they are unreferenced by every page. Manual restore is
 still possible with `python3 tools/extract-images.py` or by uploading the 11
 originals plus the 2 crops from the owner's media library; verify with
-`md5sum` against the list in `CLAUDE.md` / `public/images/README.md`.
+`md5sum` against the table in `public/images/README.md`.
 
 ## Real jobs & reviews — pending from the owner (28 Nov 2026)
 
@@ -169,7 +169,7 @@ and `~/workspace/Local-seo_Reference_Repo5_Audit.md`.
   for this service") and never invent a price, rating, warranty or year.
 - Services/FAQs/steps copy lives in `src/data/*.json` (verbatim from the
   original page). City data lives in `src/data/cities.json` (110 cities).
-  Full handover: `CLAUDE.md`. Redesign notes: `docs/REDESIGN_NOTES.md`.
+  Redesign notes: `docs/REDESIGN_NOTES.md`. (The old 1.3 MB `CLAUDE.md` handover was removed from this repo on 28 Nov 2026 on the owner's instruction — it confused the workflow. The local copy stays in the workspace only.)
 
 ## Remaining config (before launch)
 
