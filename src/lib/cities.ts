@@ -165,7 +165,8 @@ function popNum(c: AllCityRecord): number {
   return Number.isNaN(n) ? -1 : n;
 }
 /** Top 10 built city pages per state: MI = the existing FIRST_TEN (rich data);
- *  other states = highest payout, then largest 2020 population.
+ *  other states = highest payout, then largest 2020 population. Kept for the
+ *  "top cities" featured sections and the service pages' "where we work" lists.
  *  USAF Academy (CO) is EXCLUDED by user decision (28 Nov 2026): a federal
  *  military base with no private homeowner market. The filter runs AFTER the
  *  slice, so CO returns 9 built pages and the #11 city is NOT promoted. */
@@ -177,11 +178,21 @@ export function topTenByState(code: string): AllCityRecord[] {
     .slice(0, 10)
     .filter((c) => !(EXCLUDED_BUILT_SLUGS as readonly string[]).includes(c.Slug));
 }
-/** Slugs of the 78 built city pages (MI first 10 + top 10 per other state, minus USAF Academy). */
+/** Every city in cities-all.json with a dedicated page: all 1,155 cities
+ *  except EXCLUDED_BUILT_SLUGS (USAF Academy only). Since 28 Nov 2026 every
+ *  city gets its own page — the top-10 limit is gone. */
+export function builtCitiesByState(code: string): AllCityRecord[] {
+  return citiesByState(code).filter((c) => !(EXCLUDED_BUILT_SLUGS as readonly string[]).includes(c.Slug));
+}
+const FIRST_TEN_SLUGS = new Set(FIRST_TEN.map((e) => e.slug));
+/** Slugs of all 1,155 city-page URLs: the 10 Michigan first-ten pages
+ *  (Rochester Hills is a folded area page whose slug is NOT in cities-all.json)
+ *  plus every cities-all.json slug except the first-ten overlap and USAF Academy.
+ *  Total = 10 + (1,155 − 9 overlap − 1 excluded) = 1,155 page URLs covering
+ *  1,154 listed cities. */
 export const BUILT_CITY_SLUGS: string[] = [
   ...FIRST_TEN.map((e) => e.slug),
-  ...(['PA', 'MD', 'VA', 'OH', 'FL', 'CO', 'TX'] as const).flatMap((code) =>
-    topTenByState(code).map((c) => c.Slug)),
+  ...ALL_CITIES_ALL.filter((c) => !FIRST_TEN_SLUGS.has(c.Slug) && !(EXCLUDED_BUILT_SLUGS as readonly string[]).includes(c.Slug)).map((c) => c.Slug),
 ];
 export function isBuiltCity(slug: string): boolean { return BUILT_CITY_SLUGS.includes(slug); }
 export function displayAllCity(c: AllCityRecord): string { return displayCity(c.City); }
