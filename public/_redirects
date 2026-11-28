@@ -1,0 +1,29 @@
+# Repair-only cleanup (28 Nov 2026): the 11 removed service pages 301 to the
+# closest kept repair page, or to the services index where no repair
+# equivalent exists. Installation pages -> Siding Replacement (the new-siding
+# scope we still offer is partial replacement); exterior trim -> Soffit &
+# Fascia (trim is part of that repair service). Roofing, exterior remodeling
+# and gutter installation have no repair equivalent, so they go to /services/,
+# which honestly lists only the 7 repair services we offer.
+/services/siding-installation/ /services/siding-replacement/ 301
+/services/siding-installation /services/siding-replacement/ 301
+/services/vinyl-siding-installation/ /services/siding-replacement/ 301
+/services/vinyl-siding-installation /services/siding-replacement/ 301
+/services/fiber-cement-siding/ /services/siding-replacement/ 301
+/services/fiber-cement-siding /services/siding-replacement/ 301
+/services/exterior-trim/ /services/soffit-fascia/ 301
+/services/exterior-trim /services/soffit-fascia/ 301
+/services/roofing-installation/ /services/ 301
+/services/roofing-installation /services/ 301
+/services/roofing-replacement/ /services/ 301
+/services/roofing-replacement /services/ 301
+/services/roof-repair/ /services/ 301
+/services/roof-repair /services/ 301
+/services/asphalt-shingle-roofing/ /services/ 301
+/services/asphalt-shingle-roofing /services/ 301
+/services/roof-inspection/ /services/ 301
+/services/roof-inspection /services/ 301
+/services/exterior-remodeling/ /services/ 301
+/services/exterior-remodeling /services/ 301
+/services/gutter-installation/ /services/ 301
+/services/gutter-installation /services/ 301

@@ -11,21 +11,11 @@ Coverage: 1,155 cities, 1347 ZIP codes. 79 city pages built (Michigan first 10 +
 - Services: https://michigan-vinyl-siding-repair.example.com/services/
 - Siding Repair: https://michigan-vinyl-siding-repair.example.com/services/siding-repair/
 - Vinyl Siding Repair: https://michigan-vinyl-siding-repair.example.com/services/vinyl-siding-repair/
-- Siding Installation: https://michigan-vinyl-siding-repair.example.com/services/siding-installation/
-- Vinyl Siding Installation: https://michigan-vinyl-siding-repair.example.com/services/vinyl-siding-installation/
-- Fiber Cement Siding: https://michigan-vinyl-siding-repair.example.com/services/fiber-cement-siding/
 - Siding Replacement: https://michigan-vinyl-siding-repair.example.com/services/siding-replacement/
-- Roofing Installation: https://michigan-vinyl-siding-repair.example.com/services/roofing-installation/
-- Roofing Replacement: https://michigan-vinyl-siding-repair.example.com/services/roofing-replacement/
-- Roof Repair: https://michigan-vinyl-siding-repair.example.com/services/roof-repair/
-- Asphalt Shingle Roofing: https://michigan-vinyl-siding-repair.example.com/services/asphalt-shingle-roofing/
-- Roof Inspection: https://michigan-vinyl-siding-repair.example.com/services/roof-inspection/
-- Exterior Remodeling: https://michigan-vinyl-siding-repair.example.com/services/exterior-remodeling/
 - Soffit & Fascia Repair: https://michigan-vinyl-siding-repair.example.com/services/soffit-fascia/
-- Gutter Installation: https://michigan-vinyl-siding-repair.example.com/services/gutter-installation/
-- Exterior Trim: https://michigan-vinyl-siding-repair.example.com/services/exterior-trim/
 - Panel Color Matching: https://michigan-vinyl-siding-repair.example.com/services/panel-color-matching/
 - Wood Rot & Sheathing Restoration: https://michigan-vinyl-siding-repair.example.com/services/wood-rot-sheathing-repair/
+- HOA Violation & Pre-Sale Inspection Repair: https://michigan-vinyl-siding-repair.example.com/services/hoa-violation-pre-sale-inspection-repair/
 - Service areas: https://michigan-vinyl-siding-repair.example.com/service-areas/
 - Pennsylvania (373 cities, 397 ZIPs, payout $120.00-$137.50): https://michigan-vinyl-siding-repair.example.com/service-areas/pennsylvania/
 - Maryland (269 cities, 303 ZIPs, payout $120.00-$124.00): https://michigan-vinyl-siding-repair.example.com/service-areas/maryland/
@@ -40,23 +30,13 @@ Coverage: 1,155 cities, 1347 ZIP codes. 79 city pages built (Michigan first 10 +
 - Privacy policy: https://michigan-vinyl-siding-repair.example.com/privacy-policy/
 
 ## Services
-- Siding Repair — Repair-first siding repair: cracked, warped and loose panels fixed or partially replaced, with the wood behind the wall checked on every opened wall. Serving 110 cities across 7 counties.
+- Siding Repair — Repair-first siding repair: cracked, warped and loose panels fixed or partially replaced, with the wood behind the wall checked on every opened wall. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
 - Vinyl Siding Repair — Vinyl siding repair: cracked, warped and loose panels, panel matching for faded and discontinued profiles, and wood rot behind siding. Repair-first — no full re-side required.
-- Siding Installation — New siding installation, installed to the local freeze-thaw reality: panels hung to move, expansion gaps set for the install temperature, flashing and house wrap renewed behind the wall.
-- Vinyl Siding Installation — Vinyl siding installation: new vinyl hung to move with the seasons, expansion gaps set for the install temperature, and house wrap and flashing renewed behind the wall.
-- Fiber Cement Siding — Fiber cement siding: installation and repair for homeowners who want a heavier, paintable siding. Priced after inspection — no published figure for this service.
 - Siding Replacement — Siding replacement: full-house replacement when the wall genuinely needs it, and partial replacement — one wall, one elevation — when it does not. The scope decision comes from inspection.
-- Roofing Installation — New roof installation: tear-off, deck inspection, underlayment, flashing and shingles installed for freeze-thaw, ice dams and lake-effect snow. Priced after inspection — no published figure for this service.
-- Roofing Replacement — Full roof replacement: tear-off, deck inspection and repair, new underlayment, flashing and shingles. Priced after inspection — no published figure for this service.
-- Roof Repair — Roof repair: leak diagnosis, missing and damaged shingles, failed flashing, and ice-dam damage — fixed at the source, not just patched over. Priced after inspection — no published figure for this service.
-- Asphalt Shingle Roofing — Asphalt shingle roofing: architectural and three-tab shingles installed for freeze-thaw, ice dams and lake-effect snow. Priced after inspection — no published figure for this service.
-- Roof Inspection — Roof inspection: an on-roof inspection of shingles, flashing, valleys, deck and ventilation, with dated photos and a written scope — repair, replace, or nothing yet. Priced after inspection — no published figure for this service.
-- Exterior Remodeling — Exterior remodeling: siding, trim, soffit, fascia and gutters renewed as one job, so the finished house reads as one house. Priced after inspection — no published figure for this service.
 - Soffit & Fascia Repair — Soffit and fascia repair: rotted soffit and fascia replaced, venting checked, and the trim system re-sealed so water stays out of the wall. Uses the project's researched rot and trim facts.
-- Gutter Installation — Gutter installation: gutters and downspouts sized, hung and sloped so water leaves the wall instead of rotting it. Priced after inspection — no published figure for this service.
-- Exterior Trim — Exterior trim: J-channel, corner posts, window and door trim repaired and re-sealed — the trim system that keeps water out of the wall. Uses the project's researched trim facts.
-- Panel Color Matching — Panel and color matching: profile, exposure and thickness identified from a sample of your own siding, discontinued stock sourced where it exists, and donor-panel harvest from a hidden wall when new stock would glare against a faded wall. Serving 110 cities across 7 counties.
-- Wood Rot & Sheathing Restoration — Wood rot and sheathing restoration behind vinyl siding: open, inspect, replace rotted OSB sheathing per 4×8 sheet, patch house wrap, renew flashing, then close with matched panels. Worst in pre-1980 housing stock. Serving 110 cities across 7 counties.
+- Panel Color Matching — Panel and color matching: profile, exposure and thickness identified from a sample of your own siding, discontinued stock sourced where it exists, and donor-panel harvest from a hidden wall when new stock would glare against a faded wall. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
+- Wood Rot & Sheathing Restoration — Wood rot and sheathing restoration behind vinyl siding: open, inspect, replace rotted OSB sheathing per 4×8 sheet, patch house wrap, renew flashing, then close with matched panels. Worst in pre-1980 housing stock. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
+- HOA Violation & Pre-Sale Inspection Repair — HOA cure-letter repairs matched to your approved profile and color, with dated photo documentation for the association — and fast inspector-listed repairs (cracked, warped, loose or missing panels, rotted trim, failed caulk and flashing) that keep a sale closing on time.
 
 ## Verified repair pricing (NEXT Exteriors, SE Michigan 2026)
 - Single vinyl panel: $150-$300
@@ -66,7 +46,7 @@ Coverage: 1,155 cities, 1347 ZIP codes. 79 city pages built (Michigan first 10 +
 - Full vinyl replacement: $8,000-$14,000 mid-grade / $12,000-$18,000 premium insulated
 - Repair if <30% damaged; replace if 40-50%+ damaged, 25+ years old, or rot/moisture behind siding.
 - These are published Southeast Michigan contractor figures, not prices for the other 7 states; local prices outside Michigan are NOT AVAILABLE.
-- Roofing and other exterior services: priced after inspection — no published figure for those services.
+- All 7 services are repair services: priced after inspection — no published figure beyond the repair ranges above.
 
 ## Cities by state (1,155)
 
