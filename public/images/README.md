@@ -9,8 +9,8 @@ The 11 originals (byte-identical to the owner's files, geotags untouched — do 
 - sidings_replace.webp — worker on scaffold holding a long white panel, house wrap visible
 - vinyl_cleaning.webp — worker with drill/driver fastening trim beside a window (fastening, NOT cleaning)
 - vinyl_fixes.webp — hands locking a new vinyl panel into place, sheathing exposed
-- vinyl_repair.webp — worker on scaffold installing a panel over an exposed wall, blue foam board visible
-- vinyl_replace.webp — store rack, Vision Pro Vinyl Siding boxes (brand visible — use ONLY cropped, see below)
+- vinyl_repair.webp — CORRECTION (verified visually 28 Nov 2026): this file is the STORE RACK with the Vision Pro brand visible — do NOT use on the site (matching.webp is the cropped, brand-free version of it)
+- vinyl_replace.webp — CORRECTION: this file is the worker on a scaffold installing a panel over an exposed wall, blue foam board visible (clean, used in the 'Warped, Buckled & Melted Panels' card)
 - vinyl_services.webp — pressure washing vinyl siding (YouTube banner burned into the top — use ONLY cropped, see below)
 - vinyl_siding_repair.webp — two-storey house, clean beige vinyl siding, front view (AFTER)
 - vinyl_siding.webp — scrubbing/washing vinyl siding with a brush, soap foam
