@@ -6,7 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import {
-  STATES, FIRST_TEN, ALL_CITIES_ALL, citiesByState, topTenByState,
+  STATES, FIRST_TEN, ALL_CITIES_ALL, citiesByState, topTenByState, builtCitiesByState,
   displayAllCity, normalizeCounty, countyLabel, populationLabel,
 } from '../../lib/cities';
 import { buildGraph, shortDesc } from '../../lib/schema';
@@ -29,7 +29,7 @@ const topTen = state.code === 'MI'
   : topTenByState(state.code).map((c) => ({
       slug: c.Slug, display: displayAllCity(c), record: c, pop: popLabel(c),
     }));
-const topSlugs = new Set(topTen.map((t) => t.slug));
+const builtSlugs = new Set([...FIRST_TEN.map((e) => e.slug), ...builtCitiesByState(state.code).map((c) => c.Slug)]);
 const title = `Vinyl Siding Repair in ${state.name} | ${state.cities} Cities`;
 const description = shortDesc(`Vinyl siding repair and partial replacement in ${state.name}: cracked, warped and loose panels, panel matching for faded and discontinued profiles, wood rot behind siding. ${state.cities} cities, ${state.zips} ZIP codes.`);
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
@@ -56,7 +56,7 @@ const jsonld = buildGraph({
     <span>Michigan cities: {state.cities}</span>
     <span>ZIP codes: {state.zips}</span>
     <span>Siding payout: {fmt(state.payoutMin)}–{fmt(state.payoutMax)}</span>
-    <span>City pages built: {topTen.length} of {state.cities}</span>
+    <span>City pages built: {builtCitiesByState(state.code).length} of {state.cities}</span>
   </div>
   <p class="lede">Vinyl Siding Repair &amp; Partial Replacement — repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. No Google Business Profile; phone-only booking.</p>
 
@@ -79,15 +79,14 @@ const jsonld = buildGraph({
   <SectionHeading kicker="All cities" heading={`All ${state.cities} cities in ${state.name}`} />
   <div class="area-grid">
     {stateCities.map((c) => {
-      const isBuilt = topSlugs.has(c.Slug) || (state.code === 'MI' && c.Slug === 'rochester');
-      const link = c.Slug === 'rochester' ? 'rochester-hills' : c.Slug;
+      const isBuilt = builtSlugs.has(c.Slug);
       return (
         <article class="card">
-          <h3>{isBuilt ? <a href={cityUrl(link)}>{displayAllCity(c)}</a> : displayAllCity(c)}</h3>
+          <h3>{isBuilt ? <a href={cityUrl(c.Slug)}>{displayAllCity(c)}</a> : displayAllCity(c)}</h3>
           <p>ZIPs: {c.ZipsList.join(', ')} · Payout: {fmt(c.PayoutMax)}{state.code === 'MI' ? ` · ${countyLabel(normalizeCounty(c.County))}` : ''}</p>
           <p>{isBuilt
-            ? <a class="go" href={cityUrl(link)}>Vinyl siding repair in {displayAllCity(c)} →</a>
-            : 'City page coming in a later wave — coverage from the same 1,155-city data.'}</p>
+            ? <a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a>
+            : 'No dedicated page.'}</p>
         </article>
       );
     })}

@@ -45,7 +45,7 @@ const miCounties = miByCounty();
   <p class="kicker">Where we work</p>
   <h1>Service Areas — Vinyl Siding Repair in 1,155 Cities Across 8 States</h1>
   <p class="lede">Vinyl siding repair and partial replacement across 8 states: 1,155 cities, 1,347 ZIP codes. Siding payout range $108.50–$141.50.</p>
-  <div class="answer-box"><strong>Direct answer:</strong> Yes — we serve all 1,155 cities listed below, in Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9). 79 cities have their own dedicated pages (Michigan's first 10, plus the top 10 in each other state — Texas has only 9 cities, so all 9 are built). The remaining 1,076 cities are covered from the same data and get their own pages as the site rolls out in waves — they are data-ready, not built, so no thin city page is published before its local content is ready.</div>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — we serve all 1,155 cities listed below, in Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9). 1,154 of them have their own dedicated pages — every city except USAF Academy, Colorado, a federal military base with no private homeowner market (its address redirects to the Colorado hub). The Rochester Hills area page is an additional page built from Rochester data.</div>
 
   <SectionHeading kicker="8 states" heading="Browse by state" />
   <div class="citylist">
@@ -63,7 +63,7 @@ const miCounties = miByCounty();
       <>
         <SectionHeading kicker={state.name} heading={`${state.name} — ${state.cities} cities`} />
         <p class="lede">{state.cities} cities · {state.zips} ZIP codes · Siding payout {fmt(state.payoutMin)}–{fmt(state.payoutMax)} · <a href={stateUrl(state.slug)}>Vinyl siding repair in {state.name} →</a></p>
-        <p><strong>Cities with dedicated pages:</strong></p>
+        <p><strong>Top cities with dedicated pages:</strong></p>
         <div class="citylist">
           {topTen.map((t) => <a href={cityUrl(t.slug)}>{t.display}</a>)}
         </div>
@@ -73,19 +73,11 @@ const miCounties = miByCounty();
               <h3>{countyLabel(county)} — {cities.length} cities</h3>
               <div class="area-grid">
                 {cities.filter((c) => !topSlugs.has(c.Slug)).map((c) => (
-                  c.Slug === 'rochester' ? (
                   <article class="card">
-                    <h3><a href={cityUrl('rochester-hills')}>Rochester</a></h3>
+                    <h3><a href={cityUrl(c.Slug)}>{displayAllCity(c)}</a></h3>
                     <p>ZIPs: {c.ZipsList.join(', ')} · {countyLabel(county)} · Payout: {fmt(c.PayoutMax)}</p>
-                    <p>Covered by the <a href={cityUrl('rochester-hills')}>Rochester Hills area page</a> — built from Rochester data; population for Rochester Hills itself is NOT AVAILABLE.</p>
+                    <p><a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a></p>
                   </article>
-                  ) : (
-                  <article class="card">
-                    <h3>{displayAllCity(c)}</h3>
-                    <p>ZIPs: {c.ZipsList.join(', ')} · {countyLabel(county)} · Payout: {fmt(c.PayoutMax)}</p>
-                    <p>City page coming in a later wave — coverage from the same 1,155-city data.</p>
-                  </article>
-                  )
                 ))}
               </div>
             </>
@@ -94,9 +86,11 @@ const miCounties = miByCounty();
           <div class="area-grid">
             {remaining.map((c) => (
               <article class="card">
-                <h3>{displayAllCity(c)}</h3>
+                <h3>{c.Slug === 'usaf-academy-co' ? displayAllCity(c) : <a href={cityUrl(c.Slug)}>{displayAllCity(c)}</a>}</h3>
                 <p>ZIPs: {c.ZipsList.join(', ')} · Payout: {fmt(c.PayoutMax)}</p>
-                <p>City page coming in a later wave — coverage from the same 1,155-city data.</p>
+                <p>{c.Slug === 'usaf-academy-co'
+                  ? 'No dedicated page — the U.S. Air Force Academy is a federal military base with no private homeowner market.'
+                  : <a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a>}</p>
               </article>
             ))}
           </div>

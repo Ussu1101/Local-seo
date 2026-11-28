@@ -9,9 +9,9 @@ import CtaBand from '../../components/CtaBand.astro';
 import servicesFull from '../../data/services-full.json';
 import cityResearch from '../../data/city-research.json';
 import {
-  FIRST_TEN, BUILT_CITY_SLUGS, SIDING_PILLARS, normalizeCounty, countyLabel,
-  cityZips, cityNeighborhoods, cityIssues, populationLabel,
-  topTenByState, displayAllCity, stateName,
+  FIRST_TEN, ALL_CITIES_ALL, BUILT_CITY_SLUGS, SIDING_PILLARS, normalizeCounty, countyLabel,
+  cityZips, cityNeighborhoods, cityIssues, populationLabel, findCityByName,
+  displayAllCity, stateName,
 } from '../../lib/cities';
 import { CITY_PHOTOS, CONTACT } from '../../data/site';
 import { buildGraph, shortDesc } from '../../lib/schema';
@@ -19,12 +19,13 @@ import { cityUrl, comboUrl, serviceUrl, stateUrl } from '../../lib/urls';
 
 export async function getStaticPaths() {
   const mi = FIRST_TEN.map((c) => ({ params: { city: c.slug }, props: { kind: 'mi', entry: c } }));
-  // Texas has only 9 cities, so topTenByState('TX') returns 9; USAF Academy
-  // (CO) is excluded by user decision, so the built set is 78 pages, not 80.
-  // BUILT_CITY_SLUGS is the source of truth.
-  const rest = (['PA', 'MD', 'VA', 'OH', 'FL', 'CO', 'TX'] as const).flatMap((code) =>
-    topTenByState(code).map((c) => ({ params: { city: c.Slug }, props: { kind: 'all', allCity: c } })),
-  );
+  // Every city in cities-all.json gets its own page (28 Nov 2026) — the top-10
+  // limit is gone. Rochester Hills' slug is NOT in cities-all.json (folded area
+  // page), so it never collides; USAF Academy (CO) stays excluded by user
+  // decision and redirects to the Colorado hub. Total city-page URLs: 1,155
+  // (1,154 listed cities + the Rochester Hills folded page).
+  const firstTenSlugs = new Set(FIRST_TEN.map((c) => c.slug));
+  const rest = ALL_CITIES_ALL.filter((c) => !firstTenSlugs.has(c.Slug) && c.Slug !== 'usaf-academy-co').map((c) => ({ params: { city: c.Slug }, props: { kind: 'all', allCity: c } }));
   return [...mi, ...rest];
 }
 
@@ -93,6 +94,13 @@ const allPhoto = PHOTO_ROTATION[((allPhotoIndex % PHOTO_ROTATION.length) + PHOTO
 const research = allCity ? (cityResearch as any).cities?.[allCity.Slug] : undefined;
 const stateResearch = allStateCode ? (cityResearch as any).states?.[allStateCode] : undefined;
 const stateProblems: string[] = stateResearch?.problems ?? [];
+/* Michigan cities outside the first ten have their own top-3 issues in the
+ * Michigan city data — use those instead of the generic copy. Neighborhoods
+ * are NOT used here: the blueprint neighborhood names are user-supplied
+ * unverified, so none are published on live pages. */
+const miRecord = allStateCode === 'MI' && allCity ? findCityByName(allCity.City) : undefined;
+const miAllIssues = miRecord ? cityIssues(miRecord) : [];
+const displayProblems: string[] = stateProblems.length ? stateProblems : miAllIssues;
 const housingBits: string[] = [];
 if (research?.medianYearBuilt !== undefined && research?.medianYearBuilt !== null) {
   housingBits.push(`The median home in ${allDisplay} was built in ${research.medianYearBuilt}${research.medianYearBuiltNote ? ` (${research.medianYearBuiltNote})` : ''}.`);
@@ -118,8 +126,10 @@ const allFaqs = [
   {
     q: `What siding problems are most common in ${allDisplay}?`,
     a: stateProblems.length
-      ? `The three problems we see most across ${allState} are: ${stateProblems.join('; ')}. These are state-level findings from our published research, not ${allDisplay}-only claims — the city-specific facts for ${allDisplay} are the housing-age and local notes on this page.`
-      : `The same three repair-first issues we see everywhere (generic service copy, not ${allDisplay} research): cracked, warped and loose panels; faded and discontinued profiles that need matching; and wood rot behind the siding. No city-specific issue research has been published for ${allDisplay} yet, so none is claimed here.`,
+      ? `The three problems we see most across ${allState} are: ${stateProblems.join('; ')}. These are state-level findings, not ${allDisplay}-only claims.${housingBits.length || cityNotes.length ? ` The city-specific facts for ${allDisplay} are the housing-age and local notes on this page.` : ''}`
+      : miAllIssues.length
+        ? `The three problems we see most in ${allDisplay} are: ${miAllIssues.join('; ')}.`
+        : `The same three repair-first issues we see everywhere (generic service copy, not ${allDisplay} research): cracked, warped and loose panels; faded and discontinued profiles that need matching; and wood rot behind the siding. No city-specific issue research has been published for ${allDisplay} yet, so none is claimed here.`,
   },
 ];
 const allJsonld = allCity ? buildGraph({
@@ -211,6 +221,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
   <div class="city-facts">
     <span>ZIPs: {allZips.join(', ')}</span>
     <span>{allState}</span>
+    {allStateCode === 'MI' && allCity.County && !/^NOT AVAILABLE/i.test(allCity.County) ? <span>{countyLabel(normalizeCounty(allCity.County))}</span> : null}
     <span>Population (2020): {allPop}</span>
     <span>Siding payout: ${allCity.PayoutMax.toFixed(2)}</span>
   </div>
@@ -233,11 +244,11 @@ const jsonld = isMI ? miJsonld : allJsonld;
   ) : null}
 
   <SectionHeading kicker={`Top issues in ${allDisplay}`} heading={`The 3 siding problems we see most in ${allDisplay}`} />
-  {stateProblems.length ? (
+  {displayProblems.length ? (
     <>
-      <p>State-level findings from our published {allState} research — the same three problems shape repair work across the state, not {allDisplay} alone:</p>
+      <p>{stateProblems.length ? `State-level findings — the same three problems shape repair work across ${allState}, not ${allDisplay} alone:` : `The three problems we see most in ${allDisplay}, from the city's own research:`}</p>
       <ol class="tight">
-        {stateProblems.map((p: string) => <li>{p}</li>)}
+        {displayProblems.map((p: string) => <li>{p}</li>)}
       </ol>
     </>
   ) : (
