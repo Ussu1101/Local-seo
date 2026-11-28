@@ -69,7 +69,7 @@ export function buildGraph(opts: {
     description,
     image: heroUrl,
     areaServed: [
-      ...counties.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Michigan` })),
+      ...counties.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County` })),
       ...cities.map((c) => ({ '@type': 'City', name: `${c.City}, MI` })),
     ],
     knowsAbout: [
@@ -80,7 +80,7 @@ export function buildGraph(opts: {
   if (services.length) {
     business.hasOfferCatalog = {
       '@type': 'OfferCatalog',
-      name: 'Vinyl siding repair services in Michigan',
+      name: 'Vinyl siding repair services',
       itemListElement: services.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: strip(s.name), description: strip(s.desc), areaServed: 'Southeast Michigan' },
