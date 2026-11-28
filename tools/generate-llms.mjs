@@ -2,8 +2,10 @@
  * generate-llms.mjs — rebuilds public/llms.txt from the site data so it never
  * goes stale (pattern from repo 5's generated llms.txt; our own code).
  * 8-state scope (Nov 2026): 1,155 cities, 1,347 ZIPs, LeadSmart Siding
- * payouts $108.50-$141.50, verified 2026-11-23. Built city pages: 79, not 80
- * — Texas has only 9 cities, so its top 10 is 9.
+ * payouts $108.50-$141.50, verified 2026-11-23. Built city pages: 1,154
+ * (every city except USAF Academy, Colorado — a federal military base with
+ * no dedicated page). The Rochester Hills area page is an additional folded
+ * page built from Rochester data.
  * Usage: node tools/generate-llms.mjs
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -19,30 +21,18 @@ const site = { base: 'https://michigan-vinyl-siding-repair.example.com' }; // pl
 const normCounty = (c) => (c || '').replace(/\s+County$/i, '');
 const fmt = (n) => `$${Number(n).toFixed(2)}`;
 const popOf = (c) => (/NOT AVAILABLE/i.test(c.Population_2020 || '') ? 'NOT AVAILABLE' : c.Population_2020);
-const slugMi = (n) => n.toLowerCase().replace(/saint/g, 'st').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-// Built set: Michigan first 10 + top 10 per other state by payout, then 2020
-// population (same rule as topTenByState in src/lib/cities.ts).
-const firstTen = ['Sterling Heights', 'Warren', 'Troy', 'Livonia', 'Novi', 'Ann Arbor', 'Clinton Township', 'Royal Oak', 'Rochester Hills', 'Saint Clair Shores'];
-const built = new Set(firstTen.map(slugMi));
-const popNum = (c) => {
-  const n = parseInt(c.Population_2020, 10);
-  return Number.isNaN(n) ? -1 : n;
-};
-for (const st of states) {
-  if (st.code === 'MI') continue;
-  const top = [...citiesAll.filter((c) => c.State === st.code)]
-    .sort((a, b) => b.PayoutMax - a.PayoutMax || popNum(b) - popNum(a))
-    .slice(0, 10);
-  for (const c of top) built.add(c.Slug);
-}
-// Rochester (MI record) is covered by the Rochester Hills area page.
+// Built set: every city except USAF Academy (CO) — a federal military base
+// with no private homeowner market, excluded by user decision (28 Nov 2026).
+// The Rochester Hills area page is an additional folded page built from
+// Rochester data; Rochester itself now has its own page too.
+const built = new Set(citiesAll.map((c) => c.Slug));
+built.delete('usaf-academy-co');
 const pageFor = (c) => {
-  if (c.State === 'MI' && c.City === 'Rochester') {
-    return `${site.base}/service-areas/rochester-hills/ (Rochester Hills area page, built from Rochester data; population NOT AVAILABLE)`;
+  if (c.Slug === 'usaf-academy-co') {
+    return 'no dedicated page — federal military base, no private homeowner market; see the Colorado hub';
   }
-  if (built.has(c.Slug)) return `${site.base}/service-areas/${c.Slug}/`;
-  return 'city page in a later wave — data-ready, not built';
+  return `${site.base}/service-areas/${c.Slug}/`;
 };
 
 const totalZips = citiesAll.reduce((n, c) => n + (c.ZipsList?.length ?? 0), 0);
@@ -55,7 +45,7 @@ lines.push('Vinyl Siding Repair & Partial Replacement. Cracked, warped and loose
 lines.push('partial replacement, discontinued / faded panel matching, wood rot behind siding,');
 lines.push('soffit, fascia, trim and J-channel repair. No Google Business Profile. LeadSmart Siding');
 lines.push(`Services payouts $108.50-$141.50 across 8 states (PA, MD, VA, OH, MI, FL, CO, TX), verified 2026-11-23.`);
-lines.push(`Coverage: 1,155 cities, ${totalZips} ZIP codes. ${built.size} city pages built (Michigan first 10 + top 10 per other state; Texas has only 9 cities, so all 9 are built).`);
+lines.push(`Coverage: 1,155 cities, ${totalZips} ZIP codes. ${built.size} city pages built (every city except USAF Academy, Colorado — a federal military base with no dedicated page).`);
 lines.push('');
 lines.push('## Pages');
 lines.push(`- Home: ${site.base}/`);
