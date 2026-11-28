@@ -27,7 +27,8 @@ Services payouts $120.00-$141.50 in Michigan.
 - Wood Rot & Sheathing Restoration: https://michigan-vinyl-siding-repair.example.com/services/wood-rot-sheathing-repair/
 - Service areas: https://michigan-vinyl-siding-repair.example.com/service-areas/
 - About: https://michigan-vinyl-siding-repair.example.com/about/
-- Request a free estimate: https://michigan-vinyl-siding-repair.example.com/quote/
+- Contact (phone only, no form): https://michigan-vinyl-siding-repair.example.com/contact/
+- Privacy policy: https://michigan-vinyl-siding-repair.example.com/privacy-policy/
 
 ## Services
 - Siding Repair — Repair-first siding repair in Michigan: cracked, warped and loose panels fixed or partially replaced, with the wood behind the wall checked on every opened wall. Serving 110 Michigan cities across 7 counties.

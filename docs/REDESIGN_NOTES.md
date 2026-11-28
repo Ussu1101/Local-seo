@@ -51,3 +51,8 @@
   (`vinyl_siding_repair.webp`); the peeling painted-wood header photo stays
   only as the honest fallback on service pages with no real photo. Each of the
   10 city pages now carries one owner photo (`CITY_PHOTOS`).
+
+## Estimate CTA removal + contact/privacy pages — 28 Nov 2026
+
+- The user spotted "Request a Free Estimate" still live (navy button, from the Hero defaults and CtaBand on service pages — the first fix only changed the homepage Hero instance). Removed everywhere: Hero defaults now "Call (888) 555-0147" (`tel:+18885550147`), header nav "Call Now", CtaBand single Call CTA, footer Quick Links now Contact Us + Privacy Policy, 404 now a Call button, AnnouncementBar "Free inspection", "Call to book your free estimate" headings reworded to "Call to book your free inspection". `src/pages/quote.astro` deleted; `/quote/` removed from the sitemap, `quoteUrl` removed from `src/lib/urls.ts`, llms.txt regenerated. Footer "Sources cited on this site" line removed entirely from the public site (sources stay documented in README/CLAUDE.md only).
+- New pages: `/contact/` (phone only — no form, no email) and `/privacy-policy/` (effective 28 Nov 2026; no data collected on the site, no GA/Clarity, Netlify hosting only). Both in the sitemap and footer.

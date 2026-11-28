@@ -9,8 +9,8 @@ const { kicker = 'Get started', heading, text } = Astro.props;
     <h2>{heading}</h2>
     <p class="lede">{text}</p>
     <div class="cta-row">
-      <a class="btn btn-call" href="/quote/">Request a Free Estimate</a>
-      <a class="btn btn-ghost" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a>
+      <a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a>
+      <a class="btn btn-ghost" href="/services/">Browse All Services</a>
     </div>
   </div>
 </section>

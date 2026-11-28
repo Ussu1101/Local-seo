@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { CONTACT } from '../data/site';
 const title = 'Page Not Found — Vinyl Siding Repair Michigan';
-const description = 'This page does not exist. Find vinyl siding repair services, service areas, or request a free estimate.';
+const description = 'This page does not exist. Find vinyl siding repair services, service areas, or call (888) 555-0147.';
 ---
 <BaseLayout title={title} description={description} noindex>
 <Header />
@@ -17,7 +17,7 @@ const description = 'This page does not exist. Find vinyl siding repair services
     <a class="btn btn-call" href="/">Back to the homepage</a>
     <a class="btn btn-ghost" href="/services/">All services</a>
     <a class="btn btn-ghost" href="/service-areas/">Service areas</a>
-    <a class="btn btn-ghost" href="/quote/">Request a free estimate</a>
+    <a class="btn btn-ghost" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a>
   </div>
   <p>Or call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> — Mon–Sat, Southeast Michigan.</p>
 </div></section>

@@ -4,7 +4,7 @@ import { FIRST_TEN, SIDING_PILLARS } from '../lib/cities';
 import { COMBO_PAGES_ENABLED } from '../data/site';
 
 // Every route the build actually produces. thank-you and 404 are NOT listed.
-const paths = ['/', '/services/', '/service-areas/', '/about/', '/quote/'];
+const paths = ['/', '/services/', '/service-areas/', '/about/', '/contact/', '/privacy-policy/'];
 for (const s of servicesFull as any[]) paths.push(`/services/${s.slug}/`);
 for (const c of FIRST_TEN) {
   paths.push(`/service-areas/${c.slug}/`);

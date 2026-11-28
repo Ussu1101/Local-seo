@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { CONTACT } from '../data/site';
+import { buildGraph } from '../lib/schema';
+
+const title = 'Privacy Policy — Vinyl Siding Repair & Partial Replacement in Michigan';
+const description = 'Privacy policy for Michigan Vinyl Siding Repair: this static site has no form, no accounts and collects no personal data on the site itself. Phone is the only way to contact us.';
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL('/privacy-policy/', origin).href;
+const jsonld = buildGraph({
+  origin, url, title, description,
+  breadcrumbs: [{ name: 'Privacy Policy' }],
+  includeFaq: false, includeHowTo: false,
+});
+---
+<BaseLayout title={title} description={description} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Privacy Policy' }]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">Privacy policy</p>
+  <h1>Privacy Policy</h1>
+  <p class="lede">Effective date: 28 November 2026. This is a plain statement of what this website does and does not collect. It is written for this site as it actually works — a static website with no form, no accounts and no tracking of its own.</p>
+
+  <SectionHeading kicker="What we collect" heading="What this site collects" />
+  <p><strong>Nothing, on the site itself.</strong> There is no contact form, no estimate form, no account, no login and no newsletter signup on this website. You cannot submit personal information to us through this site, because there is nowhere to submit it. We run no analytics, advertising or tracking of our own on this site — no Google Analytics, no Microsoft Clarity, no advertising pixels.</p>
+
+  <SectionHeading kicker="Hosting" heading="Hosting — Netlify" />
+  <p>This site is hosted by Netlify. Like any web host, Netlify may keep standard server logs (for example, the pages requested and the time of the request) to operate and secure the service. We do not receive personal information about you from Netlify, and we do not use any Netlify analytics on this site. Netlify's own privacy practices are described in Netlify's privacy policy on netlify.com.</p>
+  <p>This site also loads its fonts from Google Fonts. As with any request to a third-party server, Google may see the standard technical details of that request (such as your IP address) when your browser fetches the fonts. We do not send Google any information about you.</p>
+
+  <SectionHeading kicker="Phone calls" heading="Phone calls" />
+  <p>Phone is the only way to contact us: <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>. Anything you tell us on a phone call — your name, address, or details of the repair — is handled by your phone provider and by us for the purpose of booking and carrying out the inspection and repair. We do not publish, sell or share callers' details. We do not record calls through this website.</p>
+
+  <SectionHeading kicker="External links" heading="Links to other websites" />
+  <p>This site links to other websites (for example, manufacturer and how-to guides cited in our research). Those sites have their own privacy policies, which we do not control. Visiting them is your choice.</p>
+
+  <SectionHeading kicker="Changes" heading="Changes to this policy" />
+  <p>If this site changes — for example, if a contact form or any analytics is ever added — this policy will be updated here first, with a new effective date, before the change goes live. Until then, the statement above is the whole of it: no form, no accounts, no tracking of our own, phone only.</p>
+
+  <SectionHeading kicker="Questions" heading="Privacy questions" />
+  <p>Privacy questions can only be asked by phone, because phone is our only contact method: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>, Mon–Sat, Southeast Michigan.</p>
+</div></section>
+</main>
+<Footer />
+</BaseLayout>

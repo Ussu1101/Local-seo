@@ -34,7 +34,8 @@ npm run generate-llms   # rebuild public/llms.txt from the data files
 | `/service-areas/` | 1 | All 110 cities grouped by county |
 | `/service-areas/<city>/` | 10 | First-10 cities only (see below) |
 | `/service-areas/<city>/<service>/` | 60 | First-10 cities × 6 siding pillar services, gated by `COMBO_PAGES_ENABLED` |
-| `/about/`, `/quote/` | 2 | About (honest, no invented history/years) and the call-to-book estimate page (no form — phone only) |
+| `/about/` | 1 | About (honest, no invented history/years) |
+| `/contact/`, `/privacy-policy/` | 2 | Contact (phone only, no form, no email) and privacy policy (no data collected on the site) — added 28 Nov 2026 |
 | `/404/` | 1 | Noindex, excluded from the sitemap |
 
 **The remaining 100 cities are data-ready, not built.** All 110 cities live in
@@ -65,7 +66,7 @@ the data; code normalises it to "Washtenaw" so schema never says
 
 ## Forms — removed (28 Nov 2026)
 
-The estimate form was removed from the whole site after the 28 Nov 2026 front-end audit: homepage, `/quote/`, every service page and every city page. **Phone is now the only CTA** — the `/quote/` page is a call-to-book page, and `src/components/EstimateForm.astro` and `src/pages/thank-you.astro` were deleted. If an online form is wanted later, it must be built against a real, tested endpoint — never a dead form that fakes a success.
+The estimate form was removed from the whole site after the 28 Nov 2026 front-end audit: homepage, every service page and every city page. **Phone is now the only CTA** — every "Request a Free Estimate" / "Free Estimate" link and the `/quote/` page itself were deleted on 28 Nov 2026 (the user spotted the button still live on a service page — it came from the Hero defaults and CtaBand, which the first fix missed). `src/components/EstimateForm.astro`, `src/pages/thank-you.astro` and `src/pages/quote.astro` are deleted. If an online form is wanted later, it must be built against a real, tested endpoint — never a dead form that fakes a success.
 
 ## Images — only the owner's 11 photos
 

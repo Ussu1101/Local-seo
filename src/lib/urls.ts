@@ -5,5 +5,6 @@ export const areasUrl = '/service-areas/';
 export const cityUrl = (citySlug: string) => `/service-areas/${citySlug}/`;
 export const comboUrl = (citySlug: string, serviceSlug: string) =>
   `/service-areas/${citySlug}/${serviceSlug}/`;
-export const quoteUrl = '/quote/';
 export const aboutUrl = '/about/';
+export const contactUrl = '/contact/';
+export const privacyUrl = '/privacy-policy/';
