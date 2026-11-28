@@ -1,0 +1,175 @@
+---
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+
+:root{--ink:#16191d;--ink2:#454c52;--paper:#ffffff;--card:#ffffff;--line:#d8dde3;--bar:#26467f;--bar-d:#1d3560;--navy-text:#26467f;--red:#d8232a;--red-d:#b2161b;--steel-bg:#e9eef5;--pale:#eef1f4;--warn-bg:#fdf3e3;--warn:#8a5a12;--radius:8px;--max:1120px}
+@media(prefers-color-scheme:dark){:root{--ink:#eceff3;--ink2:#b7bec7;--paper:#13161a;--card:#1d2229;--line:#39404a;--navy-text:#8fb0e2;--steel-bg:#232c38;--pale:#1a1f26;--warn-bg:#3a2f1a;--warn:#e8b34d}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;font-family:"Barlow",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(1.8rem,3.8vw,2.5rem);font-weight:700;margin-bottom:.5rem;color:var(--ink)}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:.6rem 0}a{color:var(--navy-text)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:56px 0 8px}
+.kicker{font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+.kicker::before{content:"";display:block;width:54px;height:4px;background:var(--ink);margin-bottom:12px}
+.lede{font-size:1.13rem;color:var(--ink2);max-width:46rem}
+button,[role="button"],summary{min-height:2.25rem}
+/* utility bar + navy nav (Jay-Bilt placement: reviews / phone / city on top, navy menu bar below) */
+.topbar{background:var(--paper);color:var(--ink);font-size:.95rem;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding-top:10px;padding-bottom:10px}
+.topbar .stars{color:var(--ink);letter-spacing:.12em}
+.topbar a{color:var(--ink);font-weight:700;text-decoration:none}
+.topbar a:hover{color:var(--red)}
+.topbar .loc{font-weight:600}
+.nav{background:var(--bar);border-radius:6px;margin:0 auto 14px;max-width:var(--max)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:2px 4px;padding:0 10px}
+.nav a{color:#fff;text-decoration:none;font-weight:500;padding:11px 13px;display:inline-block}
+.nav a:hover{background:var(--bar-d)}
+/* hero — full-bleed photo, dark overlay, condensed white H1, short white rule */
+.hero{padding:0;position:relative}
+.hero-img{width:100%;height:min(58vh,520px);object-fit:cover;display:block}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,20,.62) 0%,rgba(8,12,20,.38) 55%,rgba(8,12,20,.18) 100%)}
+.hero-content{position:absolute;inset:0;display:flex;align-items:center}
+.hero-content .wrap{width:100%}
+.hero h1{color:#fff;max-width:56rem;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero .rule{width:110px;height:4px;background:#fff;margin:20px 0 16px}
+.hero .sub{color:#f2f4f7;font-size:1.15rem;max-width:40rem;margin:0 0 20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:6px;font-weight:700;text-decoration:none;font-size:1.05rem;font-family:"Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.btn-call{background:var(--red);color:#fff}.btn-call:hover{background:var(--red-d)}
+.btn-ghost{border:2px solid var(--ink);color:var(--ink);background:transparent}
+.hero .btn-ghost{border-color:#fff;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:.88rem;font-weight:600;background:var(--paper)}
+.direct{background:var(--steel-bg);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:1.05rem}
+.direct strong{color:var(--navy-text)}
+.takeaways{border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin:22px 0;background:var(--card)}
+/* grids + cards */
+.grid{display:grid;gap:16px;margin:20px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:6px;display:block;margin-bottom:12px}
+.card p{color:var(--ink2);font-size:.98rem}
+.card .go{font-weight:700;color:var(--red);text-decoration:none}
+/* services — Jay-Bilt checkerboard: alternating red / white panels, no gaps */
+#services .grid{gap:0;border:1px solid var(--red);border-radius:0;overflow:hidden}
+#services .card{border:none;border-radius:0;padding:26px 22px;text-align:center}
+#services .card h3{font-size:1.45rem;margin-bottom:8px}
+#services .card p{margin:0}
+#services .card:nth-child(odd){background:var(--red);color:#fff}
+#services .card:nth-child(odd) p{color:#ffe9e9}
+#services .card:nth-child(even) p{color:var(--ink2)}
+@media(min-width:900px){#services .grid{grid-template-columns:repeat(3,1fr)}}
+/* pain points — Jay-Bilt benefits placement: navy header bar, photo, body */
+#pain .card{padding:0;overflow:hidden;display:flex;flex-direction:column;border-color:var(--bar)}
+#pain .card h3{order:-1;background:var(--bar);color:#fff;text-align:center;padding:13px 14px;font-size:1.35rem}
+#pain .card img{border-radius:0;margin:0;height:180px}
+#pain .card p{padding:14px 18px 18px;margin:0}
+/* tables */
+.twrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.97rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bar);color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:1.08rem;letter-spacing:.03em;font-weight:600}
+tr:last-child td{border-bottom:none}
+.src{font-size:.85rem;color:var(--ink2)}
+/* process */
+.steps{counter-reset:st;display:grid;gap:14px;margin:20px 0}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .n{counter-increment:st;font-family:"Barlow Condensed",sans-serif;font-size:2.2rem;font-weight:700;color:var(--red);line-height:1}
+.step .n::before{content:counter(st,decimal-leading-zero)}
+.step p{color:var(--ink2);margin:.3rem 0}
+.spec{font-weight:600;color:var(--ink)}
+/* hyper-local — Jay-Bilt navy band with a white rounded card inside, photo floated right */
+#local{width:100vw;margin-left:calc(50% - 50vw);background:var(--bar);padding:48px 20px 40px;margin-top:56px}
+.band-card{max-width:var(--max);margin:0 auto;background:var(--card);border-radius:14px;padding:30px 30px 22px}
+.band-card .local-photo{float:right;width:min(420px,100%);height:250px;object-fit:cover;border-radius:10px;margin:4px 0 14px 22px}
+.band-card .grid{clear:both}
+.citylist{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.citylist span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.95rem}
+/* Q&A — Jay-Bilt FAQ placement: full-width navy bars, white condensed questions */
+.qa{margin:10px 0}
+.qa h2{background:var(--bar);color:#fff;font-size:1.4rem;padding:15px 56px 15px 18px;border-radius:4px;position:relative;margin:0}
+.qa h2::after{content:"⌄";position:absolute;right:14px;top:50%;transform:translateY(-54%);background:#101216;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1}
+.qa p{margin:0;padding:13px 18px 5px;color:var(--ink2)}
+.qa p strong{color:var(--ink)}
+/* case + testimonial */
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.case .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;font-weight:600;color:var(--navy-text);margin-bottom:8px}
+.label{display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:6px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-bottom:10px}
+blockquote{margin:0;padding:16px 18px;background:var(--steel-bg);border-radius:8px;font-size:1.02rem}
+blockquote footer{font-size:.88rem;color:var(--ink2);margin-top:8px;font-weight:600}
+.sample-note{font-size:.85rem;color:var(--ink2);margin-top:14px}
+/* testimonials — Jay-Bilt reviews placement: plain columns, red stars, name under */
+.stars{color:var(--red);font-size:1.1rem;letter-spacing:.15em}
+.tst{padding:8px 4px}
+.tst blockquote{background:none;padding:0;font-size:1.03rem}
+.tst blockquote footer{margin-top:10px;font-family:"Barlow Condensed",sans-serif;font-size:1.05rem;color:var(--ink)}
+/* slider */
+.ba{position:relative;max-width:760px;margin:20px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.ba img{display:block;width:100%;height:340px;object-fit:cover}
+.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .after img{height:340px}
+.ba input{position:absolute;inset:auto 0 -6px 0;width:100%;min-height:44px;accent-color:var(--red);cursor:ew-resize}
+.ba .tag{position:absolute;top:10px;background:rgba(0,0,0,.65);color:#fff;padding:2px 10px;border-radius:5px;font-size:.82rem;font-weight:700;z-index:2}
+.note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px;margin:18px 0;font-size:.97rem}
+/* inquire / find us — Jay-Bilt closing split on a pale band */
+#cta{width:100vw;margin-left:calc(50% - 50vw);background:var(--pale);padding:52px 20px 48px;margin-top:56px}
+#cta .inner{max-width:var(--max);margin:0 auto}
+.split{display:grid;gap:20px 48px;margin-top:8px}
+@media(min-width:820px){.split{grid-template-columns:1fr 1fr}}
+.split h3{font-size:1.7rem;text-transform:uppercase;margin-bottom:10px}
+.findus p{margin:.45rem 0}
+.findus .lbl{font-weight:700}
+/* footer — Jay-Bilt placement: link columns + contact, navy copyright bar */
+footer.site{margin-top:0;background:var(--paper);color:var(--ink);padding:44px 0 0;border-top:1px solid var(--line)}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--red)}
+.fcols{display:grid;gap:26px}
+@media(min-width:820px){.fcols{grid-template-columns:1.2fr 1fr 1fr 1.2fr}}
+.fcols h3{font-size:1.25rem;margin-bottom:10px}
+.fcols ul{list-style:none;margin:0;padding:0}
+.fcols li{margin:.42rem 0;font-size:.97rem}
+.fbar{background:var(--bar);color:#fff;text-align:center;padding:13px 16px;margin-top:36px;font-size:.95rem}
+.sticky-call{position:fixed;left:0;right:0;bottom:0;background:var(--red);color:#fff;text-align:center;padding:13px;font-weight:700;font-size:1.05rem;text-decoration:none;z-index:50}
+@media(min-width:760px){.sticky-call{display:none}}
+ul.tight{margin:.5rem 0;padding-left:1.2rem}ul.tight li{margin:.3rem 0}
+@media(max-width:640px){
+.twrap{overflow:visible;border:none;background:transparent}
+table{min-width:0;display:block}
+table tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;padding:6px 0}
+table tr:first-child{display:none}
+table td{display:block;border-bottom:none;padding:6px 14px}
+table td:first-child{font-weight:700}
+.band-card .local-photo{float:none;margin:0 0 14px}
+.hero-content{position:relative;background:var(--bar-d)}
+.hero-shade{display:none}
+.hero-img{height:300px}
+}
+
+</style>
+</head>
+<body>
+<slot />
+<script>
+var r=document.getElementById('baRange'),a=document.getElementById('baAfter');
+if(r&&a){r.addEventListener('input',function(){a.style.clipPath='inset(0 0 0 '+r.value+'%)';});}
+</script>
+</body>
+</html>
