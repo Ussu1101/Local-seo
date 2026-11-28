@@ -1,0 +1,18 @@
+---
+/**
+ * BeforeAfter.astro — drag-to-compare slider, rebuilt 28 Nov 2026.
+ * Uses the owner's supplied photos only. The two photos are NOT the same
+ * house and NOT one job: the honest label below the slider says so.
+ * Wired to the #baRange / #baAfter script already in BaseLayout.astro.
+ * No new dependencies.
+ */
+---
+<div class="ba" id="baBox">
+  <span class="tag" style="left:10px">BEFORE — example: holed panel</span>
+  <span class="tag" style="right:10px">AFTER — example: finished wall</span>
+  <img width="1919" height="1017" loading="lazy" decoding="async" src="/images/siding_repair.webp" alt="Example before: small holes in a beige vinyl siding panel beside a corner post" />
+  <div class="after" id="baAfter">
+    <img width="1919" height="1025" loading="lazy" decoding="async" src="/images/vinyl_siding_repair.webp" alt="Example after: clean, straight beige vinyl siding on a two-story home" />
+  </div>
+  <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Slide to compare the example before and after photos" />
+</div>
