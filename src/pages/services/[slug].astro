@@ -101,7 +101,7 @@ const jsonld = buildGraph({
   </div>
 
   <SectionHeading kicker="Where we work" heading={`Get ${service.name} in these cities`} />
-  <p class="lede">This service is available in 79 cities with dedicated pages, and across all 1,155 cities in 8 states — Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado and Texas. Two of the top cities in each state:</p>
+  <p class="lede">This service is available in 1,154 cities with dedicated pages, and across all 1,155 cities in 8 states — Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado and Texas. Two of the top cities in each state:</p>
   {whereByState.map((g) => (
     <p><strong>{g.state}:</strong> {g.cities.map((c, i) => (<><a href={`/service-areas/${c.Slug}/`}>{c.City}, {c.State}</a>{i < g.cities.length - 1 ? ' · ' : ''}</>))}</p>
   ))}
