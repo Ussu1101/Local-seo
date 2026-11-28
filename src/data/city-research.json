@@ -1,0 +1,608 @@
+{
+ "cities": {
+  "altoona-pa": {
+   "labourRateHr": 31.4,
+   "medianYearBuilt": 1944,
+   "notes": [
+    "91% pre-1980 — highest of the 10 cities",
+    "Carpenter labour $31.40/hr — second-highest PA metro"
+   ],
+   "pre1980Pct": 91
+  },
+  "angleton-tx": {
+   "medianYearBuilt": 1979,
+   "notes": [
+    "County seat of Brazoria County",
+    "Historic core of 1950s–70s bungalows/ranches + newer planned subdivisions"
+   ],
+   "pre1980Pct": 52.4
+  },
+  "atlantic-beach-fl": {
+   "medianYearBuilt": 1986,
+   "notes": [
+    "Quieter residential beach town vs Jacksonville Beach"
+   ],
+   "pre1980Pct": 38
+  },
+  "bethesda-md": {
+   "hailDays": 39,
+   "medianYearBuilt": 1970,
+   "notes": [
+    "Planned-community covenants commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs ordered removed (Renovation Nation)"
+   ],
+   "pre1980Pct": 62
+  },
+  "bristow-va": {
+   "medianYearBuilt": "2002-2004",
+   "notes": [
+    "Median sources disagree (2002–2004) — reported as a range, not a single year",
+    "2000s builder-grade vinyl now 20+ years old; HOA-heavy"
+   ]
+  },
+  "broadview-heights-oh": {
+   "medianYearBuilt": 1984,
+   "notes": [
+    "Newest of the 10",
+    "83.4% owner-occupied — highest of the 10; median home value $316,700"
+   ]
+  },
+  "calhan-co": {
+   "notes": [
+    "Elevation 6,535 ft — highest non-mountain incorporated town in the US",
+    "Median year built NOT AVAILABLE (place-level ACS)",
+    "El Paso County Fair site; Paint Mines Interpretive Park nearby"
+   ]
+  },
+  "cascade-co": {
+   "medianYearBuilt": 1970,
+   "notes": [
+    "Ute Pass mountain community at base of Pikes Peak; older cabins/cottages",
+    "23.9% vacant homes (ACS)"
+   ],
+   "pre1980Pct": 62
+  },
+  "catharpin-va": {
+   "notes": [
+    "Median sources conflict (1976–2005 by geography) — no single median published",
+    "ZIP 20143: 20% pre-1950 — highest pre-1950 share in the set"
+   ]
+  },
+  "clarksburg-md": {
+   "medianYearBuilt": 2010
+  },
+  "daytona-beach-fl": {
+   "medianYearBuilt": 1981,
+   "notes": [
+    "Highest sourced pre-1980 share; building peaked in the 1980s (22%)",
+    "Only ≈4 freezing days/yr"
+   ],
+   "pre1980Pct": 47
+  },
+  "deltona-fl": {
+   "medianYearBuilt": 1988,
+   "notes": [
+    "Only inland city of the 10 — no salt-air angle; on Lake Monroe, ≈30 miles from coast",
+    "1962 Mackle-brothers planned community (Deltona Lakes)"
+   ]
+  },
+  "dumfries-va": {
+   "medianYearBuilt": 1983,
+   "notes": [
+    "53% built 1970–89; median value $331,800 — lowest of Prince William's 16 communities",
+    "Oldest incorporated town in the set, founded ≈1690"
+   ]
+  },
+  "euclid-oh": {
+   "medianYearBuilt": 1956,
+   "notes": [
+    "Lakefront east-side city in the lake-effect snowbelt"
+   ]
+  },
+  "fountain-co": {
+   "medianYearBuilt": 2000,
+   "notes": [
+    "Elevation 5,810 ft",
+    "Newest large stock; 19% built 2010+",
+    "Hail + UV story, not age"
+   ],
+   "pre1980Pct": 27
+  },
+  "freeport-tx": {
+   "medianYearBuilt": 1969,
+   "notes": [
+    "Oldest stock in TX set; 5,078 units, 23.6% vacant",
+    "Most coastal: 46 cyclones within 50 mi since 1851; TWIA first-tier county"
+   ],
+   "pre1980Pct": 69
+  },
+  "friendswood-tx": {
+   "medianYearBuilt": 1991,
+   "notes": [
+    "Highest median home value in TX set ($420,100, ACS 2020–2024)",
+    "Mold conditions ≈300 days/yr; 1990s stock at replacement age"
+   ],
+   "pre1980Pct": 30
+  },
+  "gainesville-va": {
+   "medianYearBuilt": 2007,
+   "notes": [
+    "Newest housing in the set; 39% built 2010+, median value $712,600 — highest of Prince William's 16 communities",
+    "Repair story: 1990s–2000s builder-grade vinyl warping and colour-match, not age"
+   ],
+   "pre1980Pct": 4
+  },
+  "gaithersburg-md": {
+   "hailDays": 33,
+   "medianYearBuilt": 1989,
+   "notes": [
+    "July average high 86°F / January average low 25°F; 44.74 in/yr precipitation (NOAA 1991–2020)",
+    "First-generation vinyl reaching end of life"
+   ],
+   "pre1980Pct": 32
+  },
+  "germantown-md": {
+   "hailDays": 27,
+   "medianYearBuilt": 1990,
+   "notes": [
+    "27 hail days since 2006 — lowest of the 7 cities with data",
+    "Mostly 1990s vinyl, now 30+ years old"
+   ],
+   "pre1980Pct": 15
+  },
+  "green-mountain-falls-co": {
+   "medianYearBuilt": 1947,
+   "notes": [
+    "Elevation 7,800 ft",
+    "42.6% built 1939 or earlier; 439 housing units",
+    "Resort town founded 1880s, incorporated 1890"
+   ],
+   "pre1980Pct": 89.2
+  },
+  "harrisburg-pa": {
+   "hailDays": 19,
+   "labourRateHr": 29.41,
+   "medianYearBuilt": 1947,
+   "notes": [
+    "43% rowhouses/twins/townhouses",
+    "19 hail days — highest found among the 10; Susquehanna river-flooding exposure"
+   ],
+   "pre1940Pct": 43,
+   "pre1960Pct": 67,
+   "pre1980Pct": 85
+  },
+  "haymarket-va": {
+   "medianYearBuilt": 2006,
+   "medianYearBuiltNote": "ZIP 20169 figure — town-level median NOT AVAILABLE",
+   "notes": [
+    "Hail hotspot: 4 of the county's 17 hail days since 2010 nearest Haymarket, highest in county"
+   ],
+   "pre1980Pct": 10
+  },
+  "jacksonville-beach-fl": {
+   "medianYearBuilt": 1983,
+   "notes": [
+    "Direct Atlantic oceanfront — full salt-air + wind exposure"
+   ],
+   "pre1980Pct": 45
+  },
+  "kempton-pa": {
+   "medianYearBuilt": 1938
+  },
+  "la-salle-co": {
+   "medianYearBuilt": 1974,
+   "notes": [
+    "Weld County; 23.7% built since 2010",
+    "2-inch hail events 29 Jul 2018 and 28 May 2024 recorded under nearby Evans"
+   ],
+   "pre1980Pct": 19.7
+  },
+  "lake-jackson-tx": {
+   "medianYearBuilt": 1983,
+   "notes": [
+    "≈8 mi north of the Gulf",
+    "1980s stock reaching replacement age; Beryl/coastal wind angle"
+   ]
+  },
+  "lakewood-oh": {
+   "medianYearBuilt": "1939 or earlier",
+   "notes": [
+    "59.6% pre-1940 — oldest of the 10",
+    "Siding permit required (city stated, March 2025)"
+   ],
+   "pre1940Pct": 59.6
+  },
+  "lancaster-pa": {
+   "labourRateHr": 27.88,
+   "medianYearBuilt": 1938,
+   "notes": [
+    "Per-ZIP medians: 17603: 1959, 17602: 1964, 17601: 1980",
+    "Carpenter labour $27.88/hr — lowest of the five PA metros listed (BLS May 2025)",
+    "SE PA heat: 25 days ≥90°F/summer"
+   ],
+   "pre1940Pct": 54,
+   "pre1980Pct": 86
+  },
+  "league-city-tx": {
+   "medianYearBuilt": 2003,
+   "notes": [
+    "58% built 2000 or later; 77% detached single-family",
+    "Clear Lake / Galveston Bay waterfront city",
+    "Mold conditions ≈300 days/yr"
+   ],
+   "pre1980Pct": 14
+  },
+  "manassas-va": {
+   "medianYearBuilt": 1985,
+   "notes": [
+    "Named in Nest Exteriors' warping passage; Mr. Handyman Manassas lists buckling/warping first",
+    "Homes pre-1978 may contain lead-based paint — EPA RRP rules apply",
+    "3 of the county's 17 hail days since 2010 near Manassas"
+   ],
+   "pre1980Pct": 35
+  },
+  "manitou-springs-co": {
+   "medianYearBuilt": 1954,
+   "notes": [
+    "Elevation ≈6,412 ft",
+    "Historic district: 1,001 buildings, 752 contributing, National Register 1980"
+   ]
+  },
+  "maple-heights-oh": {
+   "medianYearBuilt": 1955,
+   "notes": [
+    "Median home value $97,900 — lowest of the 10",
+    "9,933 housing units, 62.7% owner-occupied"
+   ]
+  },
+  "melbourne-fl": {
+   "medianYearBuilt": 1985,
+   "notes": [
+    "Official Brevard climate station (Melbourne WFO)"
+   ],
+   "pre1980Pct": 39
+  },
+  "mohrsville-pa": {
+   "medianYearBuilt": 1959
+  },
+  "montgomery-village-md": {
+   "medianYearBuilt": 1980,
+   "notes": [
+    "DC area's first master-planned community (1960s–70s): 69 subdivisions, each with its own HOA under the Montgomery Village Foundation"
+   ]
+  },
+  "neptune-beach-fl": {
+   "medianYearBuilt": 1973,
+   "notes": [
+    "Oldest stock of the 10",
+    "69% detached (highest of beach trio); smallest city (pop. 7,210)"
+   ]
+  },
+  "nokesville-va": {
+   "medianYearBuilt": 1971,
+   "notes": [
+    "Oldest median year built in the set; rural outlier, low-density",
+    "Many homes predate modern housewrap"
+   ]
+  },
+  "north-olmsted-oh": {
+   "medianYearBuilt": 1966,
+   "notes": [
+    "59.7% built 1940–1969",
+    "Siding permit required (city stated)"
+   ],
+   "pre1940Pct": 5.0
+  },
+  "north-royalton-oh": {
+   "medianYearBuilt": 1983,
+   "notes": [
+    "71.7% owner-occupied",
+    "Siding permit: city doesn't say — ask the building department"
+   ],
+   "pre1940Pct": 3.0
+  },
+  "olney-md": {
+   "hailDays": 34,
+   "medianYearBuilt": 1986,
+   "notes": [
+    "53% built 1980–1999; 67% single-family detached",
+    "1980s first-generation vinyl now 25–40 years old"
+   ],
+   "pre1980Pct": 32
+  },
+  "ormond-beach-fl": {
+   "medianYearBuilt": 1984,
+   "notes": [
+    "Beachfront city directly north of Daytona Beach"
+   ]
+  },
+  "palm-bay-fl": {
+   "medianYearBuilt": 1993,
+   "notes": [
+    "Newest stock of the 10; largest city (119,751); fastest-growing +23.7% 2020–2025",
+    "Mostly one-story concrete-block-and-stucco on slab"
+   ],
+   "pre1980Pct": 13
+  },
+  "pearland-tx": {
+   "medianYearBuilt": 2003,
+   "notes": [
+    "62% built 2000 or later, 27% built 2010 or later",
+    "Master-planned/HOA city: Shadow Creek Ranch, Silverlake, Southwyck",
+    "≈25% in special flood hazard area; Harvey flooding + Beryl damage history",
+    "Mold conditions ≈300 days/yr"
+   ],
+   "pre1980Pct": 11
+  },
+  "peyton-co": {
+   "medianYearBuilt": 2005,
+   "medianYearBuiltNote": "ZIP 80831 figure — place-level median NOT AVAILABLE",
+   "notes": [
+    "Newest stock of the 9 cities; exurban large-lot growth area east of Colorado Springs"
+   ]
+  },
+  "platteville-co": {
+   "medianYearBuilt": 1993,
+   "notes": [
+    "Weld County — highest hail-report county in northern CO: 431 reports 2016–2025",
+    "Hail = 52.7% of homeowners premium in Weld County"
+   ]
+  },
+  "port-orange-fl": {
+   "medianYearBuilt": 1989
+  },
+  "potomac-md": {
+   "hailDays": 38,
+   "medianYearBuilt": 1977,
+   "notes": [
+    "Planned-community covenants commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs ordered removed (Renovation Nation)"
+   ],
+   "pre1980Pct": 59
+  },
+  "quantico-va": {
+   "notes": [
+    "Town mostly inside Marine Corps Base Quantico; most housing is on-base military housing — not private vinyl-siding customers"
+   ]
+  },
+  "reading-pa": {
+   "medianYearBuilt": "1939 or earlier",
+   "notes": [
+    "Only city of the 10 with a city-level HOA fee estimate ($150–$295/mo, estimated)",
+    "Berks-Schuylkill region: freeze-thaw movement at joints matters (SidingShield)",
+    "Median owner-occupied value $121,300; ≈36,032 housing units; 2% built 2010+"
+   ],
+   "pre1960Pct": 75,
+   "pre1980Pct": 90
+  },
+  "rockville-md": {
+   "hailDays": 36,
+   "medianYearBuilt": 1979,
+   "notes": [
+    "Largest Montgomery County hail since 2006: 2.75 in (baseball), 2 May 2016, Rockville",
+    "July muggy 62% of the time; ≈23 days/yr ≥90°F"
+   ],
+   "pre1980Pct": 51
+  },
+  "rocky-river-oh": {
+   "medianYearBuilt": 1962,
+   "notes": [
+    "53.6% built 1940–1969",
+    "Siding permit: city doesn't say — ask the building department"
+   ],
+   "pre1940Pct": 17.1
+  },
+  "rosenberg-tx": {
+   "medianYearBuilt": 1997,
+   "notes": [
+    "Building peaked in the 2010s (28%)",
+    "Fort Bend inland; least coastal exposure of the 9 (with Sugar Land)"
+   ],
+   "pre1980Pct": 28
+  },
+  "rosharon-tx": {
+   "medianYearBuilt": 2005,
+   "notes": [
+    "Tiny CDP: pop 1,362 (2020), 707 housing units, 66% owner-occupied",
+    "Older rural core + newer master-planned communities from early 2000s"
+   ]
+  },
+  "silver-spring-md": {
+   "hailDays": 39,
+   "medianYearBuilt": 1964,
+   "notes": [
+    "39 hail days since 2006, joint-highest",
+    "1950s–70s split-levels: level-transition flashing failures, original aluminium siding, possible lead paint pre-1978 (EPA RRP)"
+   ],
+   "pre1980Pct": 69
+  },
+  "solon-oh": {
+   "medianYearBuilt": 1980,
+   "notes": [
+    "≈9,170 housing units"
+   ],
+   "pre1940Pct": 2.9
+  },
+  "state-college-pa": {
+   "freezeThawDays": 87,
+   "labourRateHr": 29.32,
+   "medianYearBuilt": 1971,
+   "notes": [
+    "Newest housing stock of the 10 by a wide margin; 74% renter households",
+    "Freeze-thaw 87 days/yr at the NOAA State College station",
+    "Median home value $437,800 — highest of the 10"
+   ]
+  },
+  "strongsville-oh": {
+   "medianYearBuilt": 1980,
+   "notes": [
+    "82.0% owner-occupied, 80.5% single-family detached",
+    "Siding permit: city doesn't say — ask the building department"
+   ],
+   "pre1940Pct": 3.4
+  },
+  "sugar-land-tx": {
+   "medianYearBuilt": 1994,
+   "notes": [
+    "HOA standout: 13 master-planned communities, 200+ subdivisions",
+    "Inland Fort Bend — NOT a TWIA first-tier county"
+   ],
+   "pre1980Pct": 13
+  },
+  "takoma-park-md": {
+   "medianYearBuilt": 1954,
+   "pre1980Pct": 90
+  },
+  "titusville-fl": {
+   "notes": [
+    "Median year built NOT AVAILABLE",
+    "Indian River lagoon frontage, not direct oceanfront"
+   ],
+   "pre1980Pct": 45.5
+  },
+  "triangle-va": {
+   "medianYearBuilt": 1998,
+   "notes": [
+    "Split stock: 1940s–60s plats vs 2000s subdivisions",
+    "Adjacent to Marine Corps Base Quantico"
+   ]
+  },
+  "wernersville-pa": {
+   "medianYearBuilt": 1974,
+   "notes": [
+    "ZIP 19565 median 1981 — use the borough figure (1974), not the ZIP figure",
+    "1,246 housing units; 70% owner-occupied; 50% detached"
+   ],
+   "pre1980Pct": 61
+  },
+  "westlake-oh": {
+   "medianYearBuilt": 1983,
+   "notes": [
+    "73.1% owner-occupied",
+    "Siding permit required (city stated)"
+   ],
+   "pre1940Pct": 3.7
+  },
+  "williamsport-pa": {
+   "freezeThawDays": 95,
+   "hailDays": 9,
+   "medianYearBuilt": 1938,
+   "notes": [
+    "Freeze-thaw 95 days/yr; rainfall 43.5 in/yr; 9 hail days",
+    "13,107 housing units; 43% owner-occupied, 57% renters"
+   ],
+   "pre1940Pct": 52,
+   "pre1960Pct": 70,
+   "pre1980Pct": 84,
+   "rainfallIn": 43.5
+  },
+  "woodbridge-va": {
+   "medianYearBuilt": 1985,
+   "notes": [
+    "Named in Nest Exteriors' warping passage for south/west walls",
+    "Local freeze-thaw estimate 30–50 cycles/winter (NWS Sterling)"
+   ]
+  },
+  "yoder-co": {
+   "medianYearBuilt": 1995,
+   "medianYearBuiltNote": "ZIP 80864 figure — place-level median NOT AVAILABLE",
+   "notes": []
+  },
+  "york-pa": {
+   "labourRateHr": 32.44,
+   "medianYearBuilt": 1941,
+   "notes": [
+    "Per-ZIP medians: 17404: 1964, 17401: 1938",
+    "Carpenter labour $32.44/hr — highest of all PA metros listed (BLS May 2025)"
+   ],
+   "pre1940Pct": 49,
+   "pre1980Pct": 86
+  }
+ },
+ "states": {
+  "CO": {
+   "climate": "The Front Range is Hail Alley: 7–9 hail days/yr, 4,491 Colorado hail reports 2016–2025. Freeze-thaw is 136/yr in Colorado Springs and 134/yr in Denver (ERA5 2014–2023). UV is ≈25% stronger than at sea level at 5,280 ft; daily temperature swings run 40–50°F.",
+   "hoa": "≈60% of Colorado's population lives in an HOA (DORA 2019); 8,615 active HOAs, 1,084,321 units (DORA 2025); median dues $96/mo.",
+   "prices": "No named Colorado contractor publishes a per-panel price. Guide ranges: full vinyl replacement $9,000–$16,000, vinyl $3–$8/sq ft, sheathing $70–$150/sheet (Renovation Nation CO guide); El Paso County repair $482–$664 (2026 estimator); spot repairs $300–$1,500.",
+   "pricesShort": "No named Colorado contractor publishes a per-panel price. Guide ranges: full vinyl replacement $9,000–$16,000, vinyl $3–$8/sq ft, sheathing $70–$150/sheet; El Paso County repair $482–$664 (2026 estimator).",
+   "problems": [
+    "Hail impact",
+    "High-altitude UV fading and brittleness",
+    "Freeze-thaw and daily temperature swings causing cracking and warping"
+   ],
+   "sources": "U.S. Census Bureau, ACS 2020–2024 for housing age; ERA5 2014–2023 for freeze-thaw; NOAA for hail reports; DORA for HOA figures; Renovation Nation CO guide for price ranges. Researched 28 Nov 2026."
+  },
+  "FL": {
+   "caveat": "Vinyl is a minority cladding in Florida — block-and-stucco dominates.",
+   "climate": "Freeze-thaw is not a factor in Florida (central FL <2 freeze days/yr, Daytona Beach ≈4). Florida leads the US in hurricane landfalls — 120 (1851–2020), 128–129 through 2025 (NOAA AOML). Average rain 53.7 in/yr; salt air corrodes fasteners and flashing near the coast.",
+   "hoa": "≈45% of Florida homes are in HOAs (≈3.9M — the highest share of any state); 70–80% of new for-sale homes are in deed-restricted communities.",
+   "prices": "Only metro benchmarks exist: Angi Orlando repair average $1,016 ($427–$1,605), vinyl $2–$4/sq ft; Angi Tampa average ≈$1,273, vinyl $3–$5/sq ft. Alpine Exteriors (named Florida contractor): 1–2 panels “a few hundred dollars”, a full wall “low thousands”. No per-panel repair price from a named Florida contractor was found.",
+   "pricesShort": "Only metro benchmarks exist: Angi Orlando repair average $1,016 ($427–$1,605); Angi Tampa average ≈$1,273. No per-panel repair price from a named Florida contractor was found.",
+   "problems": [
+    "Heat and UV — warping, fading, chalking, brittleness",
+    "Humidity and mold, plus moisture behind panels rotting sheathing",
+    "Hurricane wind lifting and peeling panels, plus wind-driven rain"
+   ],
+   "sources": "U.S. Census Bureau, ACS 2020–2024 for housing age; NOAA AOML for hurricane landfalls; Angi metro cost data; Alpine Exteriors. Researched 28 Nov 2026."
+  },
+  "MD": {
+   "climate": "Freeze-thaw is ≈83 days/yr at Baltimore Washington Intl Airport (NOAA 1991–2020 normals); no Montgomery County-specific count exists. Montgomery County has had 44 hail days since 2006, largest 2.75 in (baseball) on 2 May 2016 in Rockville; 759 damaging-wind reports on 215 days.",
+   "hoa": "About 7,300 associations cover ≈418,000 homes (FCAR 2025); median fee $112/mo (ACS). Covenants in Bethesda and Potomac planned communities commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs have been ordered removed. Montgomery Village has 69 subdivision HOAs under its Foundation.",
+   "prices": "Cliffbrook Construction (Montgomery County) publishes vinyl $4–$12/sq ft installed, whole-house $8,000–$25,000. DMV General Contracting Group (Silver Spring): standard vinyl $10,000–$20,000+, insulated vinyl $12,000–$24,000+ whole-home. Columbia Siding Services (Howard County — not Montgomery County) patch tiers $150–$300 / $400–$800 / $1,000–$2,500. No per-panel price from a named Montgomery County contractor was found, and no sheathing price was found.",
+   "pricesShort": "Cliffbrook Construction (Montgomery County) publishes vinyl $4–$12/sq ft installed, whole-house $8,000–$25,000; Columbia Siding Services (Howard County) patch tiers $150–$300 / $400–$800 / $1,000–$2,500. No per-panel price from a named Montgomery County contractor was found.",
+   "problems": [
+    "Humidity causing mold and mildew on shaded siding",
+    "Freeze-thaw expansion and contraction cracking and buckling — vinyl turns brittle in cold",
+    "Storm wind and hail, plus UV fading and chalking",
+    "HOA vinyl rejection — covenants in some planned communities prohibit vinyl"
+   ],
+   "sources": "Housing age: secondary-source readings of U.S. Census Bureau ACS 2020–2024 (Tables B25034/B25035) — direct Census API verification failed (api.census.gov required a key, 28 Nov 2026). Climate: NOAA 1991–2020 normals; HailHistory / NOAA NCEI. HOA: FCAR 2025; Renovation Nation. Prices: Cliffbrook Construction, DMV General Contracting Group, Columbia Siding Services."
+  },
+  "OH": {
+   "climate": "Freeze-thaw is 73.6 days/yr at Cleveland Hopkins (NOAA 1991–2020 normals, March peak 16.3 days). Snow 63.8 in/yr, precipitation 41.03 in/yr, July high 83.7°F. Storms 2016–2025 in Cuyahoga County: 199 thunderstorm-wind reports, 48 hail reports (max 2 in stone).",
+   "hoa": "About 1.66M Ohioans live in HOAs — 690,000 homes, 9,000+ associations (CAI Fact Book 2024); 13.8% of the population and 20.9% of homeowners are in HOAs, governed by the Ohio Planned Community Act.",
+   "prices": "Python Roofing (Parma, OH) publishes vinyl $6–$9/sq ft installed, insulated vinyl $8–$11, re-side $7,000–$11,000 (small ranch) to $14,000–$22,000 (large), sheathing/moisture repair $500–$5,000, permits $150–$500. SWORD Roofing (Cincinnati area): repairs average ≈$1,200. No per-panel repair price from a named Cleveland contractor was found.",
+   "pricesShort": "Python Roofing (Parma) publishes vinyl $6–$9/sq ft installed, sheathing/moisture repair $500–$5,000, permits $150–$500. No per-panel repair price from a named Cleveland contractor was found.",
+   "problems": [
+    "Freeze-thaw cracking and thermal-movement buckling (a 12 ft 6 in panel moves ≈½ in)",
+    "Wind and hail impact, worse in cold when vinyl turns brittle",
+    "Hidden moisture and rot in sheathing behind old siding, worst on pre-1978 homes"
+   ],
+   "sources": "U.S. Census Bureau, ACS 2020–2024 (Tables B25034/B25035) for housing age; NOAA 1991–2020 normals via Buckeye Exteriors for freeze-thaw; CAI Fact Book 2024 for HOA figures; Python Roofing (Parma) for prices; official city pages for permit status. Researched 28 Nov 2026."
+  },
+  "PA": {
+   "climate": "Pennsylvania freeze-thaw runs 50–131 days/yr across 160 NOAA stations (state median ≈102, NOAA 1991–2020 normals). Annual precipitation is ≈41 in/yr; hail ≈160 reports/yr since 2000, with ≈19 severe-hail days/yr.",
+   "hoa": "About 7,200 community associations cover ≈562,000 homes (FCAR 2025); 13.2% of Pennsylvania owner households pay a fee, median $161/mo (ACS 2025).",
+   "prices": "No named contractor in any of the 10 built cities publishes a per-panel repair price. Named Pennsylvania prices are Pittsburgh/Philadelphia/Plum only: McCormick Renovations (Pittsburgh) $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Ideal Siding (Pittsburgh) typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+; Angi Philadelphia average $891 (typical range $406–$1,408).",
+   "pricesShort": "McCormick Renovations (Pittsburgh) publishes $50–$200 per panel, $300–$800 for 5–10 panels, $800–$2,500 for 15+ panels; Ideal Siding (Pittsburgh) typical job $200–$1,500, rot/moisture jobs $2,000–$5,000+. No named contractor in the 10 cities themselves publishes a per-panel price.",
+   "problems": [
+    "Moisture intrusion rotting sheathing behind panels",
+    "Freeze-thaw and cold-impact cracking",
+    "Warping and buckling from heat and tight nailing"
+   ],
+   "sources": "U.S. Census Bureau, ACS 2020–2024 (Tables B25034/B25035) for housing age; NOAA 1991–2020 normals via Muthler Landscaping for freeze-thaw; FCAR 2025 and ACS 2025 (Table B25143) for HOA figures; McCormick Renovations and Ideal Siding (Pittsburgh) for prices. Researched 28 Nov 2026."
+  },
+  "TX": {
+   "climate": "Humid subtropical: ≈75% relative humidity year-round, summer highs 94–95°F, UV index 10–11 (Extreme), ≈52 in rain/yr. Hail: 305 Houston-metro events 2015–Aug 2026, 64 golf-ball+. Hurricanes Beryl (2024), Harvey (2017) and Ike (2008) hit this corridor. Brazoria and Galveston are TWIA first-tier coastal counties; Fort Bend is not. No freeze-thaw count is published for Texas.",
+   "hoa": "≈20% of Texas homes are in HOAs statewide. Sugar Land is the standout: 13 master-planned communities, 200+ subdivisions, and very few parts not covered by an HOA. Pearland also has named master-planned communities, including Shadow Creek Ranch.",
+   "prices": "Houston-area contractor-published repairs $700–$3,300 (Angi local average ≈$1,990), vinyl $2–$7/sq ft, full re-side $8,000–$24,000 (≈2,000 sq ft) — Vinyl Siding Houston TX, citing HomeAdvisor/Angi. No per-panel price from a named Texas contractor was found.",
+   "pricesShort": "Houston-area contractor-published repairs $700–$3,300 (Angi local average ≈$1,990), vinyl $2–$7/sq ft. No per-panel price from a named Texas contractor was found.",
+   "problems": [
+    "Heat and UV warping, fading and melting — vinyl softens above 160°F, and Low-E window reflections can exceed 220°F",
+    "Hurricane wind and wind-driven rain",
+    "Hail"
+   ],
+   "sources": "U.S. Census Bureau, ACS 2020–2024 (place-level) for housing age; NOAA for hail and hurricane data; Angi and Vinyl Siding Houston TX for prices. Researched 28 Nov 2026."
+  },
+  "VA": {
+   "climate": "Humid subtropical; Norfolk average relative humidity 69.1%. Freeze-thaw is 38 days/yr at Norfolk Intl and 53 at Reagan National (NOAA 1991–2020 normals); Woodbridge local estimate 30–50/winter. Hail ≈1.0 day/yr in Prince William County, largest stone 2.25 in (2016).",
+   "hoa": "60% of houses sold in Prince William County had an HOA (Bright MLS, Oct 2025–Oct 2026); Virginia statewide median fee $126/mo (ACS 2025); ≈9,300 associations statewide.",
+   "prices": "Nest Exteriors (Falls Church, serves Prince William County) publishes single vinyl panel $150–$500, small section $400–$1,200, one wall $1,500–$4,000. Regal Home Improvement (Henrico): $100–$400/panel. Virginia requires a DPOR licence for jobs over $1,000.",
+   "pricesShort": "Nest Exteriors (Falls Church, serves Prince William County) publishes single panel $150–$500, small section $400–$1,200, one wall $1,500–$4,000; Regal Home Improvement $100–$400/panel.",
+   "problems": [
+    "Heat warping and buckling of 1990s–2000s builder-grade vinyl (named for Woodbridge and Manassas)",
+    "Trapped moisture leading to mould and rot in humid summers",
+    "Freeze-thaw cracking, plus infrequent hail"
+   ],
+   "sources": "U.S. Census Bureau, ACS 2020–2024 (Table B25035) for housing age; NOAA 1991–2020 normals for freeze-thaw; Bright MLS (Oct 2025–Oct 2026) for HOA share; Nest Exteriors for prices. Researched 28 Nov 2026."
+  }
+ }
+}
