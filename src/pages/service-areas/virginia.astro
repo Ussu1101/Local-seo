@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import {
+  STATES, FIRST_TEN, ALL_CITIES_ALL, citiesByState, topTenByState,
+  displayAllCity, normalizeCounty, countyLabel, populationLabel,
+} from '../../lib/cities';
+import { buildGraph, shortDesc } from '../../lib/schema';
+import { cityUrl, stateUrl } from '../../lib/urls';
+
+const state = STATES.find((s) => s.code === 'VA')!;
+const stateCities = citiesByState('VA');
+const fmt = (n: number) => `$${n.toFixed(2)}`;
+const popLabel = (c: (typeof ALL_CITIES_ALL)[number]) => populationLabel(c as any);
+// Top 10 with dedicated pages: Michigan uses the existing first-10 wave
+// (Rochester Hills area page built from Rochester data, population NOT AVAILABLE);
+// other states use top 10 by payout, then 2020 population.
+const topTen = state.code === 'MI'
+  ? FIRST_TEN.map((e) => ({
+      slug: e.slug,
+      display: e.display,
+      record: ALL_CITIES_ALL.find((c) => c.City === e.record.City)!,
+      pop: e.populationOverride ?? populationLabel(e.record),
+    }))
+  : topTenByState(state.code).map((c) => ({
+      slug: c.Slug, display: displayAllCity(c), record: c, pop: popLabel(c),
+    }));
+const topSlugs = new Set(topTen.map((t) => t.slug));
+const title = `Vinyl Siding Repair in ${state.name} | ${state.cities} Cities`;
+const description = shortDesc(`Vinyl siding repair and partial replacement in ${state.name}: cracked, warped and loose panels, panel matching for faded and discontinued profiles, wood rot behind siding. ${state.cities} cities, ${state.zips} ZIP codes.`);
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL(stateUrl(state.slug), origin).href;
+const jsonld = buildGraph({
+  origin, url, title, description,
+  cities: [],
+  breadcrumbs: [
+    { name: 'Service Areas', url: new URL('/service-areas/', origin).href },
+    { name: state.name },
+  ],
+  includeFaq: false, includeHowTo: false,
+});
+---
+<BaseLayout title={title} description={description} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Service Areas', url: '/service-areas/' }, { name: state.name }]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">Service Areas — Virginia</p>
+  <h1>Vinyl Siding Repair in Virginia</h1>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in Virginia can usually be repaired or partially replaced without re-siding the whole house. We fix the damaged panels, match your profile, exposure and fade, check the sheathing and house wrap behind them for wood rot, and stop at a natural break — a corner, not the middle of your wall.</div>
+  <div class="city-facts">
+    <span>Virginia cities: {state.cities}</span>
+    <span>ZIP codes: {state.zips}</span>
+    <span>LeadSmart Siding payout: {fmt(state.payoutMin)}–{fmt(state.payoutMax)}</span>
+    <span>City pages built: {topTen.length} of {state.cities}</span>
+  </div>
+  <p class="lede">Vinyl Siding Repair &amp; Partial Replacement — repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. No Google Business Profile; phone-only booking.</p>
+
+  <SectionHeading kicker="Cities with dedicated pages" heading={`Top ${topTen.length} cities in ${state.name} with dedicated pages`} />
+  <div class="area-grid">
+    {topTen.map((t) => (
+      <article class="card">
+        <h3><a href={cityUrl(t.slug)}>{t.display}</a></h3>
+        <p>ZIPs: {t.record.ZipsList.join(', ')} · Payout: {fmt(t.record.PayoutMax)} · Population (2020): {t.pop}</p>
+        <p><a class="go" href={cityUrl(t.slug)}>Vinyl siding repair in {t.display} →</a></p>
+      </article>
+    ))}
+  </div>
+
+  <SectionHeading kicker="What we do not publish yet" heading="Honest limits for Virginia" />
+  <p class="lede">County is NOT AVAILABLE for Virginia cities in our verified data, so no county groupings are shown here. State housing ages, climate details, HOA rules, and local repair prices for Virginia are also NOT AVAILABLE — none are invented on this page. The cost figures on this site are published Southeast Michigan contractor figures, not Virginia prices; your fixed price comes after inspection.</p>
+
+  <SectionHeading kicker="All cities" heading={`All ${state.cities} cities in ${state.name}`} />
+  <div class="area-grid">
+    {stateCities.map((c) => {
+      const isBuilt = topSlugs.has(c.Slug) || (state.code === 'MI' && c.Slug === 'rochester');
+      const link = c.Slug === 'rochester' ? 'rochester-hills' : c.Slug;
+      return (
+        <article class="card">
+          <h3>{isBuilt ? <a href={cityUrl(link)}>{displayAllCity(c)}</a> : displayAllCity(c)}</h3>
+          <p>ZIPs: {c.ZipsList.join(', ')} · Payout: {fmt(c.PayoutMax)}{state.code === 'MI' ? ` · ${countyLabel(normalizeCounty(c.County))}` : ''}</p>
+          <p>{isBuilt
+            ? <a class="go" href={cityUrl(link)}>Vinyl siding repair in {displayAllCity(c)} →</a>
+            : 'City page coming in a later wave — coverage from the same 1,155-city data.'}</p>
+        </article>
+      );
+    })}
+  </div>
+</div></section>
+</main>
+<CtaBand heading={`Vinyl siding repair in ${state.name} — start with a call`} text="Cracked, warped or loose panels, a faded profile nobody matches, or rot behind the siding: call for a repair-first inspection." />
+<Footer />
+</BaseLayout>

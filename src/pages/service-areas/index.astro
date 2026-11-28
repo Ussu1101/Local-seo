@@ -5,21 +5,37 @@ import Footer from '../../components/Footer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { ALL_CITIES, COUNTIES, citiesByCounty, countyLabel, displayCity, slugifyCity, FIRST_TEN, cityZips } from '../../lib/cities';
+import {
+  ALL_CITIES_ALL, STATES, FIRST_TEN, BUILT_CITY_SLUGS,
+  citiesByState, topTenByState, displayAllCity, normalizeCounty, countyLabel,
+} from '../../lib/cities';
 import { buildGraph } from '../../lib/schema';
-import { cityUrl } from '../../lib/urls';
+import { cityUrl, stateUrl } from '../../lib/urls';
 
-const title = 'Service Areas — Vinyl Siding Repair in 110 Michigan Cities';
-const description = 'Vinyl siding repair and partial replacement across 110 cities in Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe and Lenawee counties.';
+const title = 'Service Areas — Vinyl Siding Repair in 1,155 Cities Across 8 States';
+const description = 'Vinyl siding repair and partial replacement in 1,155 cities across 8 states — Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado and Texas — covering 1,347 ZIP codes.';
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/service-areas/', origin).href;
-const built = new Set(FIRST_TEN.map((c) => c.slug));
+const built = new Set(BUILT_CITY_SLUGS);
+const fmt = (n: number) => `$${n.toFixed(2)}`;
 const jsonld = buildGraph({
   origin, url, title, description,
-  cities: ALL_CITIES.map((c) => ({ City: c.City, County: c.County })),
+  cities: [],
   breadcrumbs: [{ name: 'Service Areas' }],
   includeFaq: false, includeHowTo: false,
 });
+
+/** Michigan cities grouped by county (county is known for Michigan only). */
+function miByCounty() {
+  const groups = new Map<string, typeof ALL_CITIES_ALL>();
+  for (const c of citiesByState('MI')) {
+    const county = normalizeCounty(c.County);
+    if (!groups.has(county)) groups.set(county, []);
+    groups.get(county)!.push(c);
+  }
+  return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+const miCounties = miByCounty();
 ---
 <BaseLayout title={title} description={description} jsonld={jsonld}>
 <Header />
@@ -27,33 +43,69 @@ const jsonld = buildGraph({
 <main id="main">
 <section class="sec"><div class="wrap">
   <p class="kicker">Where we work</p>
-  <h1>Service Areas — 110 Michigan Cities, 7 Counties</h1>
-  <p class="lede">Vinyl siding repair and partial replacement across the region: 110 cities, 171 ZIP codes, in Oakland (38), Macomb (19), Washtenaw (8), Wayne (18), Livingston (6), Monroe (9) and Lenawee (12) counties.</p>
-  <div class="answer-box"><strong>Direct answer:</strong> Yes — we serve all 110 cities listed below. The first 10 cities have their own dedicated pages with ZIP codes, housing eras, neighborhoods and top local issues. The remaining 100 cities are covered from the same data and get their own pages as the site rolls out in waves — they are data-ready, not built, so no thin city page is published before its local content is ready.</div>
+  <h1>Service Areas — Vinyl Siding Repair in 1,155 Cities Across 8 States</h1>
+  <p class="lede">Vinyl siding repair and partial replacement across 8 states: 1,155 cities, 1,347 ZIP codes. LeadSmart Siding payout range $108.50–$141.50 (verified 2026-11-23).</p>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — we serve all 1,155 cities listed below, in Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9). 79 cities have their own dedicated pages (Michigan's first 10, plus the top 10 in each other state — Texas has only 9 cities, so all 9 are built). The remaining 1,076 cities are covered from the same data and get their own pages as the site rolls out in waves — they are data-ready, not built, so no thin city page is published before its local content is ready.</div>
 
-  <SectionHeading kicker="First service wave" heading="10 cities with dedicated pages" />
+  <SectionHeading kicker="8 states" heading="Browse by state" />
   <div class="citylist">
-    {FIRST_TEN.map((c) => <a href={cityUrl(c.slug)}>{c.display}</a>)}
+    {STATES.map((s) => <a href={stateUrl(s.slug)}>{s.name} — {s.cities} cities</a>)}
   </div>
 
-  {COUNTIES.map((county) => (
-    <>
-      <SectionHeading kicker={countyLabel(county)} heading={`${countyLabel(county)} — ${citiesByCounty(county).length} cities`} />
-      <div class="area-grid">
-        {citiesByCounty(county).map((c) => {
-          const slug = slugifyCity(displayCity(c.City));
-          const isBuilt = built.has(slug);
-          return (
-            <article class="card">
-              <h3>{isBuilt ? <a href={cityUrl(slug)}>{displayCity(c.City)}</a> : displayCity(c.City)}</h3>
-              <p>ZIPs: {cityZips(c).join(', ')} · {countyLabel(c.County)}</p>
-              <p>{isBuilt ? <a class="go" href={cityUrl(slug)}>Vinyl siding repair in {displayCity(c.City)} →</a> : 'City page coming in a later wave — coverage from the same 110-city data.'}</p>
-            </article>
-          );
-        })}
-      </div>
-    </>
-  ))}
+  {STATES.map((state) => {
+    const stateCities = citiesByState(state.code);
+    const topTen = state.code === 'MI'
+      ? FIRST_TEN.map((e) => ({ slug: e.slug, display: e.display }))
+      : topTenByState(state.code).map((c) => ({ slug: c.Slug, display: displayAllCity(c) }));
+    const topSlugs = new Set(topTen.map((t) => t.slug));
+    const remaining = stateCities.filter((c) => !topSlugs.has(c.Slug));
+    return (
+      <>
+        <SectionHeading kicker={state.name} heading={`${state.name} — ${state.cities} cities`} />
+        <p class="lede">{state.cities} cities · {state.zips} ZIP codes · LeadSmart Siding payout {fmt(state.payoutMin)}–{fmt(state.payoutMax)} · <a href={stateUrl(state.slug)}>Vinyl siding repair in {state.name} →</a></p>
+        <p><strong>Cities with dedicated pages:</strong></p>
+        <div class="citylist">
+          {topTen.map((t) => <a href={cityUrl(t.slug)}>{t.display}</a>)}
+        </div>
+        {state.code === 'MI' ? (
+          miCounties.map(([county, cities]) => (
+            <>
+              <h3>{countyLabel(county)} — {cities.length} cities</h3>
+              <div class="area-grid">
+                {cities.filter((c) => !topSlugs.has(c.Slug)).map((c) => (
+                  c.Slug === 'rochester' ? (
+                  <article class="card">
+                    <h3><a href={cityUrl('rochester-hills')}>Rochester</a></h3>
+                    <p>ZIPs: {c.ZipsList.join(', ')} · {countyLabel(county)} · Payout: {fmt(c.PayoutMax)}</p>
+                    <p>Covered by the <a href={cityUrl('rochester-hills')}>Rochester Hills area page</a> — built from Rochester data; population for Rochester Hills itself is NOT AVAILABLE.</p>
+                  </article>
+                  ) : (
+                  <article class="card">
+                    <h3>{displayAllCity(c)}</h3>
+                    <p>ZIPs: {c.ZipsList.join(', ')} · {countyLabel(county)} · Payout: {fmt(c.PayoutMax)}</p>
+                    <p>City page coming in a later wave — coverage from the same 1,155-city data.</p>
+                  </article>
+                  )
+                ))}
+              </div>
+            </>
+          ))
+        ) : remaining.length ? (
+          <div class="area-grid">
+            {remaining.map((c) => (
+              <article class="card">
+                <h3>{displayAllCity(c)}</h3>
+                <p>ZIPs: {c.ZipsList.join(', ')} · Payout: {fmt(c.PayoutMax)}</p>
+                <p>City page coming in a later wave — coverage from the same 1,155-city data.</p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p>All {state.cities} cities in {state.name} have dedicated pages — no later-wave cities remain in this state.</p>
+        )}
+      </>
+    );
+  })}
 </div></section>
 </main>
 <CtaBand heading="Your city is on the list — now tell us about the wall" text="Cracked, warped or loose panels, a faded profile nobody matches, or rot behind the siding: call for a repair-first inspection." />
