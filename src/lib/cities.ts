@@ -166,14 +166,19 @@ function popNum(c: AllCityRecord): number {
   return Number.isNaN(n) ? -1 : n;
 }
 /** Top 10 built city pages per state: MI = the existing FIRST_TEN (rich data);
- *  other states = highest payout, then largest 2020 population. */
+ *  other states = highest payout, then largest 2020 population.
+ *  USAF Academy (CO) is EXCLUDED by user decision (28 Nov 2026): a federal
+ *  military base with no private homeowner market. The filter runs AFTER the
+ *  slice, so CO returns 9 built pages and the #11 city is NOT promoted. */
+export const EXCLUDED_BUILT_SLUGS = ['usaf-academy-co'] as const;
 export function topTenByState(code: string): AllCityRecord[] {
   if (code === 'MI') return FIRST_TEN.map((e) => ALL_CITIES_ALL.find((c) => c.City === e.record.City)!).filter(Boolean);
   return [...citiesByState(code)]
     .sort((a, b) => b.PayoutMax - a.PayoutMax || popNum(b) - popNum(a))
-    .slice(0, 10);
+    .slice(0, 10)
+    .filter((c) => !(EXCLUDED_BUILT_SLUGS as readonly string[]).includes(c.Slug));
 }
-/** Slugs of the 80 built city pages (MI first 10 + top 10 per other state). */
+/** Slugs of the 78 built city pages (MI first 10 + top 10 per other state, minus USAF Academy). */
 export const BUILT_CITY_SLUGS: string[] = [
   ...FIRST_TEN.map((e) => e.slug),
   ...(['PA', 'MD', 'VA', 'OH', 'FL', 'CO', 'TX'] as const).flatMap((code) =>
