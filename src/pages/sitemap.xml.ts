@@ -5,8 +5,9 @@ import { COMBO_PAGES_ENABLED } from '../data/site';
 import { stateUrl } from '../lib/urls';
 
 // Every route the build actually produces. thank-you and 404 are NOT listed.
-// Built city pages: 79, not 80 — Texas has only 9 cities, so its top 10 is 9.
-// BUILT_CITY_SLUGS is the source of truth; combo pages stay MI first-10 only.
+// Built city pages: all 1,155 city-page URLs (1,154 listed cities + the
+// Rochester Hills folded area page). BUILT_CITY_SLUGS is the source of truth;
+// combo pages stay MI first-10 only.
 const paths = ['/', '/services/', '/service-areas/', '/about/', '/contact/', '/privacy-policy/'];
 for (const s of servicesFull as any[]) paths.push(`/services/${s.slug}/`);
 for (const st of STATES) paths.push(stateUrl(st.slug));
