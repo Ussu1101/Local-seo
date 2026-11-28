@@ -52,7 +52,7 @@ const miFaqs = [
   },
   {
     q: `How much does vinyl siding repair cost in ${miCity}, Michigan?`,
-    a: `Single panel: $150–$300. Small section of 3–5 panels: $400–$800. Corner trim / J-channel: $300–$600. Rotted sheathing adds $200–$400 per 4×8 sheet (typical rot job $800–$2,500). Published NEXT Exteriors figures, verified 25 Nov 2026; your fixed price comes after inspection.`,
+    a: `Single panel: $150–$300. Small section of 3–5 panels: $400–$800. Corner trim / J-channel: $300–$600. Rotted sheathing adds $200–$400 per 4×8 sheet (typical rot job $800–$2,500). Your fixed price comes after inspection.`,
   },
   {
     q: `What siding problems are most common in ${miCity}?`,
@@ -87,7 +87,7 @@ const allUrl = allCity ? new URL(cityUrl(allCity.Slug), origin).href : '';
 const PHOTO_ROTATION = FIRST_TEN.map((e) => CITY_PHOTOS[e.slug]);
 const allPhotoIndex = allCity ? BUILT_CITY_SLUGS.indexOf(allCity.Slug) : 0;
 const allPhoto = PHOTO_ROTATION[((allPhotoIndex % PHOTO_ROTATION.length) + PHOTO_ROTATION.length) % PHOTO_ROTATION.length];
-/* ---- Researched unique data (28 Nov 2026) — state blocks + per-city housing age.
+/* ---- Researched unique data — state blocks + per-city housing age.
  *  Everything here comes from src/data/city-research.json; nothing is invented.
  *  Cities with no housing-age figure simply render no housing block. */
 const research = allCity ? (cityResearch as any).cities?.[allCity.Slug] : undefined;
@@ -100,7 +100,7 @@ if (research?.medianYearBuilt !== undefined && research?.medianYearBuilt !== nul
 if (research?.pre1980Pct !== undefined && research?.pre1980Pct !== null) housingBits.push(`${research.pre1980Pct}% of homes were built before 1980.`);
 if (research?.pre1940Pct !== undefined && research?.pre1940Pct !== null) housingBits.push(`${research.pre1940Pct}% were built before 1940.`);
 if (research?.pre1960Pct !== undefined && research?.pre1960Pct !== null) housingBits.push(`${research.pre1960Pct}% were built before 1960.`);
-if (research?.freezeThawDays !== undefined && research?.freezeThawDays !== null) housingBits.push(`Freeze-thaw runs ${research.freezeThawDays} days/yr at the local NOAA station.`);
+if (research?.freezeThawDays !== undefined && research?.freezeThawDays !== null) housingBits.push(`Freeze-thaw runs ${research.freezeThawDays} days/yr.`);
 if (research?.hailDays !== undefined && research?.hailDays !== null) housingBits.push(`${research.hailDays} hail days since 2006.`);
 if (research?.labourRateHr !== undefined && research?.labourRateHr !== null) housingBits.push(`Carpenter labour median $${research.labourRateHr.toFixed(2)}/hr.`);
 const cityNotes: string[] = research?.notes ?? [];
@@ -113,7 +113,7 @@ const allFaqs = [
     q: `How much does vinyl siding repair cost in ${allDisplay}, ${allState}?`,
     a: stateResearch?.pricesShort
       ? `${stateResearch.pricesShort} Your fixed price comes after inspection.`
-      : `Single panel: $150–$300. Small section of 3–5 panels: $400–$800. Corner trim / J-channel: $300–$600. Rotted sheathing adds $200–$400 per 4×8 sheet (typical rot job $800–$2,500). Published Southeast Michigan contractor figures (NEXT Exteriors, verified 25 Nov 2026) — not ${allState} prices; your fixed price comes after inspection.`,
+      : `Single panel: $150–$300. Small section of 3–5 panels: $400–$800. Corner trim / J-channel: $300–$600. Rotted sheathing adds $200–$400 per 4×8 sheet (typical rot job $800–$2,500). These are Southeast Michigan figures — not ${allState} prices; your fixed price comes after inspection.`,
   },
   {
     q: `What siding problems are most common in ${allDisplay}?`,
@@ -171,7 +171,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
   {entry.foldedFrom && (
     <p class="note"><strong>About this page:</strong> Rochester Hills has no separate record in our 110-city data — the closest verified record is Rochester ({countyLabel(county)}, ZIPs {cityZips(c).join(', ')}). This page covers the Rochester Hills area using those folded ZIPs and the Rochester housing and issue research. Population for Rochester Hills itself is <strong>NOT AVAILABLE</strong> in our verified data, so no figure is published here — the 13,031 figure belongs to Rochester, not Rochester Hills.</p>
   )}
-  <p class="lede">Michigan has 10,140,459 residents, a median household income of $72,875, and a median home value of $231,600 (U.S. Census) — and a housing stock that explains our call log. In {miCity}, the siding problems we see most are the three below, drawn from the city's own housing research.</p>
+  <p class="lede">Michigan has 10,140,459 residents, a median household income of $72,875, and a median home value of $231,600 — and a housing stock that explains our call log. In {miCity}, the siding problems we see most are the three below, drawn from the city's own housing research.</p>
 
   <SectionHeading kicker={`Top issues in ${miCity}`} heading={`The 3 siding problems we see most in ${miCity}`} />
   <ol class="tight">
@@ -212,10 +212,10 @@ const jsonld = isMI ? miJsonld : allJsonld;
     <span>ZIPs: {allZips.join(', ')}</span>
     <span>{allState}</span>
     <span>Population (2020): {allPop}</span>
-    <span>LeadSmart Siding payout: ${allCity.PayoutMax.toFixed(2)}</span>
+    <span>Siding payout: ${allCity.PayoutMax.toFixed(2)}</span>
   </div>
   {housingBits.length ? (
-    <p class="lede">Vinyl siding repair is repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. {housingBits.join(' ')} Housing age is from the U.S. Census Bureau, American Community Survey 2020–2024.</p>
+    <p class="lede">Vinyl siding repair is repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. {housingBits.join(' ')}</p>
   ) : (
     <p class="lede">Vinyl siding repair is repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. No city-specific housing research has been published for {allDisplay} yet — local housing age and neighborhood lists for this city are NOT AVAILABLE in our verified data, so none are claimed here.</p>
   )}
@@ -229,7 +229,6 @@ const jsonld = isMI ? miJsonld : allJsonld;
           {cityNotes.map((n: string) => <li>{n}</li>)}
         </ul>
       ) : null}
-      <p class="note">Housing age: U.S. Census Bureau, American Community Survey 2020–2024{allStateCode === 'MD' ? ' (place-level figures read via secondary sources — direct Census API verification failed, api.census.gov required a key, 28 Nov 2026)' : ''}.</p>
     </>
   ) : null}
 
@@ -264,8 +263,6 @@ const jsonld = isMI ? miJsonld : allJsonld;
 
       <SectionHeading kicker={`HOAs in ${allState}`} heading={`HOAs and siding repair in ${allState}`} />
       <p>{stateResearch.hoa}</p>
-
-      <p class="note"><strong>Sources for this page:</strong> {stateResearch.sources}</p>
     </>
   ) : null}
 

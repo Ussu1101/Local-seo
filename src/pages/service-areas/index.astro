@@ -44,7 +44,7 @@ const miCounties = miByCounty();
 <section class="sec"><div class="wrap">
   <p class="kicker">Where we work</p>
   <h1>Service Areas — Vinyl Siding Repair in 1,155 Cities Across 8 States</h1>
-  <p class="lede">Vinyl siding repair and partial replacement across 8 states: 1,155 cities, 1,347 ZIP codes. LeadSmart Siding payout range $108.50–$141.50 (verified 2026-11-23).</p>
+  <p class="lede">Vinyl siding repair and partial replacement across 8 states: 1,155 cities, 1,347 ZIP codes. Siding payout range $108.50–$141.50.</p>
   <div class="answer-box"><strong>Direct answer:</strong> Yes — we serve all 1,155 cities listed below, in Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9). 79 cities have their own dedicated pages (Michigan's first 10, plus the top 10 in each other state — Texas has only 9 cities, so all 9 are built). The remaining 1,076 cities are covered from the same data and get their own pages as the site rolls out in waves — they are data-ready, not built, so no thin city page is published before its local content is ready.</div>
 
   <SectionHeading kicker="8 states" heading="Browse by state" />
@@ -62,7 +62,7 @@ const miCounties = miByCounty();
     return (
       <>
         <SectionHeading kicker={state.name} heading={`${state.name} — ${state.cities} cities`} />
-        <p class="lede">{state.cities} cities · {state.zips} ZIP codes · LeadSmart Siding payout {fmt(state.payoutMin)}–{fmt(state.payoutMax)} · <a href={stateUrl(state.slug)}>Vinyl siding repair in {state.name} →</a></p>
+        <p class="lede">{state.cities} cities · {state.zips} ZIP codes · Siding payout {fmt(state.payoutMin)}–{fmt(state.payoutMax)} · <a href={stateUrl(state.slug)}>Vinyl siding repair in {state.name} →</a></p>
         <p><strong>Cities with dedicated pages:</strong></p>
         <div class="citylist">
           {topTen.map((t) => <a href={cityUrl(t.slug)}>{t.display}</a>)}
