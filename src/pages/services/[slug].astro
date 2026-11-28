@@ -93,6 +93,13 @@ const jsonld = buildGraph({
   <SectionHeading kicker="Frequently asked questions" heading={`${service.name} — straight answers`} />
   <FaqAccordion faqs={service.faqs} />
 
+  {service.outbound && (
+    <>
+      <SectionHeading kicker="Worth a read" heading="A useful page from outside this site" />
+      <p class="lede">{service.outbound.note} <a href={service.outbound.url} target="_blank" rel="noopener">{service.outbound.label}</a></p>
+    </>
+  )}
+
   <SectionHeading kicker="Related services" heading="Related services" />
   <div class="svc-grid">
     {related.map((r: any, i: number) => (
