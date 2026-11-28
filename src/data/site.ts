@@ -34,11 +34,11 @@ export const COMBO_PAGES_ENABLED = true;
 
 export const HERO_IMAGE = '/images/vinyl_siding_repair.webp';
 export const HERO_ALT =
-  'Two-story Michigan home with clean, straight beige vinyl siding — the finish a repair should match';
+  'Two-story home with clean, straight beige vinyl siding — the finish a repair should match';
 
 /** Phrases already used on the page (headings, FAQ, services) — no invented terms. */
 export const KEYWORDS = [
-  'vinyl siding repair Michigan',
+  'vinyl siding repair',
   'vinyl siding partial replacement Michigan',
   'cracked vinyl siding repair',
   'warped vinyl siding repair',
@@ -53,7 +53,7 @@ export const KEYWORDS = [
   'corner post repair',
   'HOA siding violation repair',
   'pre-sale inspection siding repair',
-  'vinyl siding repair cost Michigan',
+  'vinyl siding repair cost',
   'Oakland County vinyl siding repair',
   'Macomb County vinyl siding repair',
   'Washtenaw County vinyl siding repair',
@@ -68,7 +68,7 @@ export const KEYWORDS = [
  * painted-wood header photo is NOT used on city pages; it stays only as the
  * honest fallback on service pages that have no real photo of their own. */
 export const CITY_PHOTOS: Record<string, { src: string; alt: string; width: number; height: number }> = {
-  'sterling-heights': { src: '/images/vinyl_siding_repair.webp', alt: 'Two-story Michigan home with clean, straight beige vinyl siding after repair', width: 1919, height: 1025 },
+  'sterling-heights': { src: '/images/vinyl_siding_repair.webp', alt: 'Two-story home with clean, straight beige vinyl siding after repair', width: 1919, height: 1025 },
   'warren': { src: '/images/siding_repair.webp', alt: 'Small holes in a beige vinyl siding panel beside a corner post', width: 1919, height: 1017 },
   'troy': { src: '/images/vinyl_fixes.webp', alt: 'Hands locking a new vinyl siding panel into place, sheathing exposed behind it', width: 1919, height: 1041 },
   'livonia': { src: '/images/vinyl_replace.webp', alt: 'Worker installing a vinyl panel over an exposed wall with foam board and sheathing visible', width: 1916, height: 1038 },
