@@ -221,7 +221,7 @@ blockquote footer{font-size:.9rem;color:var(--ink2);margin-top:8px;font-weight:6
 .tst blockquote footer{margin-top:12px;font:600 1.12rem "Barlow Condensed",sans-serif;color:var(--navy-text);letter-spacing:.03em}
 .note{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px;margin:18px 0;font-size:.97rem}
 
-/* ---------- collapsed owner / sourcing notes ---------- */
+/* ---------- collapsed owner notes ---------- */
 .fold-sec{padding:28px 0;background:var(--paper)}
 .fold{border:1px dashed var(--line);border-radius:12px;padding:6px 22px;background:var(--tint)}
 .fold summary{cursor:pointer;list-style:none;padding:14px 0;display:flex;flex-direction:column}
