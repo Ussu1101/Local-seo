@@ -78,7 +78,7 @@ lines.push('- Sheathing: $200-$400 per 4x8 sheet, typical $800-$2,500');
 lines.push('- Full vinyl replacement: $8,000-$14,000 mid-grade / $12,000-$18,000 premium insulated');
 lines.push('- Repair if <30% damaged; replace if 40-50%+ damaged, 25+ years old, or rot/moisture behind siding.');
 lines.push('- These are published Southeast Michigan contractor figures, not prices for the other 7 states; local prices outside Michigan are NOT AVAILABLE.');
-lines.push('- Roofing and other exterior services: priced after inspection — no published figure for those services.');
+lines.push('- All 7 services are repair services: priced after inspection — no published figure beyond the repair ranges above.');
 lines.push('');
 lines.push(`## Cities by state (1,155)`);
 for (const st of states) {
