@@ -96,12 +96,20 @@ AI-generated images, no generated imagery presented as real work.
   same house**. It is replaced job-by-job with dated photos of one real wall
   when real jobs exist.
 
-**Image restore note:** `.webp` binaries cannot be pushed through a text-only
-GitHub push route. If `public/images/` is empty in the repo, restore with
-`python3 tools/extract-images.py` (decodes them from `docs/homepage-export.html`,
-which inlines all 11 images as base64) or upload the 11 originals plus the 2
-crops from the owner's media library. Verify with `md5sum` against the list in
-`CLAUDE.md` / `public/images/README.md`.
+**Image restore note (fixed at the root, 28 Nov 2026):** `.webp` binaries
+cannot be pushed through a text-only GitHub push route, so they are never in
+the repo — but every build restores them automatically. `package.json` has a
+`prebuild` script (`node tools/extract-images.mjs`) that decodes the 11
+referenced images from `docs/homepage-export.html` (base64, in the repo) into
+`public/images/` before Astro builds, verifies each MD5 against CLAUDE.md
+§13, and **fails the build loudly if any image is missing or mismatched**.
+`netlify.toml` runs `npm run build` (which runs `prebuild` automatically) and
+publishes `dist`, so a GitHub → Netlify deploy now shows images. The 2 banned
+files (`vinyl_repair.webp`, `vinyl_services.webp`) are intentionally not
+restored by prebuild — they are unreferenced by every page. Manual restore is
+still possible with `python3 tools/extract-images.py` or by uploading the 11
+originals plus the 2 crops from the owner's media library; verify with
+`md5sum` against the list in `CLAUDE.md` / `public/images/README.md`.
 
 ## SEO
 
