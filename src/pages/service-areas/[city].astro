@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: `What siding problems are most common in ${city}?`,
-    a: issues[0] ? `${issues[0]} The other two issues we see most here: ${issues[1] ?? ''} ${issues[2] ?? ''}`.trim() : `Cracked, warped and loose panels from Michigan freeze-thaw, faded and discontinued profiles, and wood rot behind the siding.`,
+    a: issues[0] ? `${issues[0]} The other two issues we see most here: ${issues[1] ?? ''} ${issues[2] ?? ''}`.trim() : `Cracked, warped and loose panels from freeze-thaw, faded and discontinued profiles, and wood rot behind the siding.`,
   },
 ];
 const jsonld = buildGraph({
@@ -63,7 +63,7 @@ const jsonld = buildGraph({
 ]} />
 <main id="main">
 <section class="sec"><div class="wrap">
-  <p class="kicker">{countyLabel(county)} · Michigan</p>
+  <p class="kicker">{countyLabel(county)}</p>
   <h1>{h1}</h1>
   <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {city} can usually be repaired or partially replaced without re-siding the whole house. We fix the damaged panels, match your profile, exposure and fade, check the sheathing and house wrap behind them for wood rot, and stop at a natural break — a corner, not the middle of your wall.</div>
   {photo && (
