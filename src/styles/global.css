@@ -260,9 +260,10 @@ footer.site .src{color:#93a1bb}footer.site .src a{color:#c4d2ea;text-decoration:
 .sticky-call{position:fixed;left:0;right:0;bottom:0;background:var(--accent);color:#fff;text-align:center;padding:14px;font-weight:700;font-size:1.05rem;text-decoration:none;z-index:90;box-shadow:0 -6px 20px rgba(0,0,0,.25);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 @media(min-width:760px){.sticky-call{display:none}}
 /* ---------- floating buttons: call (right) + scroll-to-top (left) ---------- */
-.float-call{position:fixed;right:16px;bottom:20px;z-index:95;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+/* bottom:56px on desktop clears the Netlify-injected "Powered by Netlify" badge (bottom-right) */
+.float-call{position:fixed;right:16px;bottom:56px;z-index:95;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .float-call:hover{background:var(--accent-d);color:#fff}
-.float-top{position:fixed;left:16px;bottom:20px;z-index:95;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,visibility .2s,transform .2s}
+.float-top{position:fixed;left:16px;bottom:56px;z-index:95;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,visibility .2s,transform .2s}
 .float-top.show{opacity:1;visibility:visible;transform:none}
 .float-top:hover{background:var(--navy-d)}
 @media(max-width:759px){.float-call{bottom:calc(58px + 16px + env(safe-area-inset-bottom,0px));padding:12px 16px;font-size:.95rem}.float-top{bottom:calc(58px + 16px + env(safe-area-inset-bottom,0px))}}
