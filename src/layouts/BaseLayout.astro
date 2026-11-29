@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE, KEYWORDS, HERO_IMAGE, HERO_ALT } from '../data/site';
 import { serializeJsonLd } from '../lib/schema';
+import FloatingButtons from '../components/FloatingButtons.astro';
 
 interface Props {
   title: string;
@@ -70,6 +71,7 @@ const robots = noindex
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <slot />
+<FloatingButtons />
 <script is:inline>
 (function(){
   var r=document.getElementById('baRange'),a=document.getElementById('baAfter');
