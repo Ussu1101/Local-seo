@@ -1,0 +1,15 @@
+---
+import { CONTACT } from '../data/site';
+---
+<a class="float-call" href={`tel:${CONTACT.phoneTel}`} aria-label={`Call ${CONTACT.phoneDisplay}`}>☎ <span>Call {CONTACT.phoneDisplay}</span></a>
+<button class="float-top" id="floatTop" type="button" aria-label="Scroll back to top">↑</button>
+<script>
+  var t = document.getElementById('floatTop');
+  if (t) {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var onScroll = function(){ t.classList.toggle('show', window.scrollY > 400); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    t.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+  }
+</script>
