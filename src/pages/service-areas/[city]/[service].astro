@@ -36,6 +36,7 @@ const url = new URL(comboUrl(entry.slug, service.slug), origin).href;
 const otherServices = (servicesFull as any[]).filter(
   (s) => (SIDING_PILLARS as readonly string[]).includes(s.slug) && s.slug !== service.slug,
 );
+const isSiding = service.category === 'Siding';
 const jsonld = buildGraph({
   origin, url, title, description,
   faqs: service.faqs,
@@ -61,7 +62,7 @@ const jsonld = buildGraph({
 <section class="sec"><div class="wrap">
   <p class="kicker">{city} · {countyLabel(county)}</p>
   <h1>{service.name} in {city}, Michigan</h1>
-  <div class="answer-box"><strong>Direct answer:</strong> Yes — {service.answer} In {city}, the work is done the same repair-first way: inspection first, scope in writing, and a match shown to you before you commit.</div>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — {service.answer} {isSiding ? `In ${city}, the work is done the same repair-first way: inspection first, scope in writing, and a match shown to you before you commit.` : `In ${city}, the work is done the same way: inspection first, scope in writing, and an honest answer before you commit.`}</div>
   <div class="city-facts">
     <span>ZIPs: {cityZips(c).join(', ')}</span>
     <span>{countyLabel(county)}</span>
@@ -97,17 +98,17 @@ const jsonld = buildGraph({
   <SectionHeading kicker="Frequently asked questions" heading={`${service.name} in ${city} — straight answers`} />
   <FaqAccordion faqs={service.faqs} />
 
-  <SectionHeading kicker={`More in ${city}`} heading={`Other siding services in ${city}`} />
+  <SectionHeading kicker={`More in ${city}`} heading={isSiding ? `Other siding services in ${city}` : `Other services in ${city}`} />
   <div class="citylist">
     {otherServices.map((s: any) => <a href={comboUrl(entry.slug, s.slug)}>{s.name} in {city}</a>)}
   </div>
-  <p><a href={cityUrl(entry.slug)}>All siding services in {city} →</a> · <a href={serviceUrl(service.slug)}>{service.name} in all 110 cities →</a></p>
+  <p><a href={cityUrl(entry.slug)}>{isSiding ? `All siding services in ${city}` : `All services in ${city}`} →</a> · <a href={serviceUrl(service.slug)}>{service.name} in all 110 cities →</a></p>
 
   <SectionHeading kicker="Get started" heading={`Call to book your inspection in ${city}`} />
-  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the problem, and whether there is an HOA or inspection deadline. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
+  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the problem, and whether there is an HOA or inspection deadline. {isSiding ? 'Your price is fixed after an opened-wall inspection, in writing — never from a photo.' : 'Your price is fixed after inspection, in writing — never from a photo.'}</p>
   <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div></section>
 </main>
-<CtaBand heading={`One cracked panel in ${city} is a small job — this winter, it becomes a wall`} text="Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you." />
+<CtaBand heading={isSiding ? `One cracked panel in ${city} is a small job — this winter, it becomes a wall` : `Not sure what it needs in ${city}? Start with an inspection.`} text={isSiding ? 'Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you.' : 'Call to book your inspection. The scope is decided in writing after inspection — never from a photo.'} />
 <Footer />
 </BaseLayout>
