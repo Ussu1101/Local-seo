@@ -34,8 +34,10 @@ const META_SUFFIX: Record<string, string> = {
   Remodeling: 'Home Remodeling',
 };
 const suffix = META_SUFFIX[service.category] ?? 'Vinyl Siding Repair';
-// Skip the suffix when it repeats the service name ("Roofing | Roofing").
-const metaTitle = suffix === service.name ? service.name : `${service.name} | ${suffix}`;
+// Skip the suffix when it repeats the service name ("Roofing | Roofing"),
+// and drop it when the combined title would run over 60 characters.
+const combined = `${service.name} | ${suffix}`;
+const metaTitle = suffix === service.name || combined.length > 60 ? service.name : combined;
 const metaDescription = shortDesc(service.description);
 const STATE_CODES = ['PA', 'MD', 'VA', 'OH', 'MI', 'FL', 'CO', 'TX', 'OK'] as const;
 const whereByState = STATE_CODES.map((code) => ({
