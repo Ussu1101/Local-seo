@@ -9,3 +9,5 @@ export const comboUrl = (citySlug: string, serviceSlug: string) =>
 export const aboutUrl = '/about/';
 export const contactUrl = '/contact/';
 export const privacyUrl = '/privacy-policy/';
+export const blogUrl = (slug: string) => `/blog/${slug}/`;
+export const blogIndexUrl = '/blog/';
