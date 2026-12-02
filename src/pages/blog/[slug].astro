@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import blogPosts from '../../data/blog-posts.json';
+import { CONTACT } from '../../data/site';
+import { buildGraph, shortDesc } from '../../lib/schema';
+import { blogUrl, blogIndexUrl } from '../../lib/urls';
+
+export async function getStaticPaths() {
+  return (blogPosts as any[]).map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL(blogUrl(post.slug), origin).href;
+const metaTitle = `${post.title} | Vinyl Siding Repair`;
+const metaDescription = shortDesc(post.description);
+const formatDate = (d: string) =>
+  new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// Other posts, newest first — rendered only when there is at least one.
+const others = [...(blogPosts as any[])]
+  .filter((p) => p.slug !== post.slug)
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+const jsonld = buildGraph({
+  origin, url, title: metaTitle, description: metaDescription,
+  faqs: post.faqs ?? [],
+  breadcrumbs: [
+    { name: 'Blog', url: new URL(blogIndexUrl, origin).href },
+    { name: post.title },
+  ],
+  includeHowTo: false,
+});
+---
+<BaseLayout title={metaTitle} description={metaDescription} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+  { name: post.title },
+]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">{post.category} · {formatDate(post.date)}</p>
+  <h1>{post.title}</h1>
+  <div class="answer-box"><strong>Direct answer:</strong> {post.answer}</div>
+
+  {post.priceNote && (
+    <div class="price-note"><strong>Cost:</strong> {post.priceNote}</div>
+  )}
+
+  {post.sections.map((sec: any) => (
+    <>
+      <SectionHeading kicker={sec.kicker} heading={sec.heading} />
+      {sec.body.split(/\n\s*\n/).map((para: string) => <p>{para}</p>)}
+    </>
+  ))}
+
+  {post.faqs && post.faqs.length > 0 && (
+    <>
+      <SectionHeading kicker="Frequently asked questions" heading={`${post.title} — straight answers`} />
+      <FaqAccordion faqs={post.faqs} />
+    </>
+  )}
+
+  {others.length > 0 && (
+    <>
+      <SectionHeading kicker="More from the blog" heading="Keep reading" />
+      <div class="svc-grid">
+        {others.map((p: any, i: number) => (
+          <article class="card svc">
+            <span class="svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <p><small>{p.category} · {formatDate(p.date)}</small></p>
+            <h3><a href={blogUrl(p.slug)}>{p.title}</a></h3>
+            <p>{p.description}</p>
+            <p><a class="go" href={blogUrl(p.slug)}>Read →</a></p>
+          </article>
+        ))}
+      </div>
+    </>
+  )}
+
+  <SectionHeading kicker="Get started" heading="Call to book your inspection" />
+  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the city and the problem. Your price is fixed after inspection, in writing — never from a photo.</p>
+  <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
+</div></section>
+</main>
+<CtaBand heading="Not sure what it needs? Start with an inspection." text="Tell us the city and the problem — cracked, warped or loose panels, a panel that will not match, or rot behind the wall — and we will book an inspection. The scope is decided in writing after inspection — never from a photo." />
+<Footer />
+</BaseLayout>
