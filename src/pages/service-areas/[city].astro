@@ -195,7 +195,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
     <p>City-wide coverage in {miCity} — no verified named neighborhood list was published in our research for this city, so none is invented here.</p>
   )}
 
-  <SectionHeading kicker="Services in this city" heading={`Siding services in ${miCity}`} />
+  <SectionHeading kicker="Services in this city" heading={`Services in ${miCity}`} />
   <div class="svc-grid">
     {pillars.map((s: any, i: number) => (
       <article class="card svc"><span class="svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3><a href={comboUrl(entry.slug, s.slug)}>{s.name} in {miCity}</a></h3><p>{s.description}</p><p><a class="go" href={comboUrl(entry.slug, s.slug)}>Learn more →</a></p></article>
@@ -280,7 +280,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
   <SectionHeading kicker="Coverage" heading={`Coverage in ${allDisplay}`} />
   <p>City-wide coverage in {allDisplay}, {allState} — ZIPs {allZips.join(', ')}. No verified named neighborhood list was published in our research for this city, so none is invented here. See the <a href={stateUrl(allState.toLowerCase())}>{allState} hub</a> for every city we cover in the state.</p>
 
-  <SectionHeading kicker="Services in this city" heading={`Siding services in ${allDisplay}`} />
+  <SectionHeading kicker="Services in this city" heading={`Services in ${allDisplay}`} />
   <div class="svc-grid">
     {pillars.map((s: any, i: number) => (
       <article class="card svc"><span class="svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3><a href={serviceUrl(s.slug)}>{s.name} in {allDisplay}</a></h3><p>{s.description}</p><p><a class="go" href={serviceUrl(s.slug)}>Learn more →</a></p></article>
