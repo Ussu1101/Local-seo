@@ -130,7 +130,7 @@ export function citiesByCounty(county: string): CityRecord[] {
   return ALL_CITIES.filter((c) => normalizeCounty(c.County) === county);
 }
 
-/* ---- 8-state data (Phase 1, Nov 2026) ---- */
+/* ---- 9-state data (Phase 1, Nov 2026) ---- */
 import citiesAll from '../data/cities-all.json';
 import statesData from '../data/states.json';
 
@@ -154,7 +154,7 @@ export const STATES = statesData as unknown as {
 
 export const STATE_NAMES: Record<string, string> = {
   PA: 'Pennsylvania', MD: 'Maryland', VA: 'Virginia', OH: 'Ohio',
-  MI: 'Michigan', FL: 'Florida', CO: 'Colorado', TX: 'Texas',
+  MI: 'Michigan', FL: 'Florida', CO: 'Colorado', TX: 'Texas', OK: 'Oklahoma',
 };
 
 export function stateName(code: string): string { return STATE_NAMES[code] ?? code; }
@@ -183,23 +183,23 @@ export function topTenByState(code: string): AllCityRecord[] {
     .slice(0, 10)
     .filter((c) => !(EXCLUDED_BUILT_SLUGS as readonly string[]).includes(c.Slug));
 }
-/** Every city in cities-all.json with a dedicated page: all 1,155 cities
+/** Every city in cities-all.json with a dedicated page: all 1,161 cities
  *  except EXCLUDED_BUILT_SLUGS (USAF Academy only). Since 28 Nov 2026 every
  *  city gets its own page — the top-10 limit is gone. */
 export function builtCitiesByState(code: string): AllCityRecord[] {
   return citiesByState(code).filter((c) => !(EXCLUDED_BUILT_SLUGS as readonly string[]).includes(c.Slug));
 }
 const FIRST_TEN_SLUGS = new Set(FIRST_TEN.map((e) => e.slug));
-/** Slugs of all 1,155 city-page URLs: the 10 Michigan first-ten pages
+/** Slugs of all 1,161 city-page URLs: the 10 Michigan first-ten pages
  *  (Rochester Hills is a folded area page whose slug is NOT in cities-all.json)
  *  plus every cities-all.json slug except the first-ten overlap and USAF Academy.
- *  Total = 10 + (1,155 − 9 overlap − 1 excluded) = 1,155 page URLs covering
- *  1,154 listed cities. */
+ *  Total = 10 + (1,161 − 9 overlap − 1 excluded) = 1,161 page URLs covering
+ *  1,160 listed cities. */
 export const BUILT_CITY_SLUGS: string[] = [
   ...FIRST_TEN.map((e) => e.slug),
   ...ALL_CITIES_ALL.filter((c) => !FIRST_TEN_SLUGS.has(c.Slug) && !(EXCLUDED_BUILT_SLUGS as readonly string[]).includes(c.Slug)).map((c) => c.Slug),
 ];
 export function isBuiltCity(slug: string): boolean { return BUILT_CITY_SLUGS.includes(slug); }
 export function displayAllCity(c: AllCityRecord): string { return displayCity(c.City); }
-export const TOTAL_CITIES = ALL_CITIES_ALL.length; // 1155
-export const TOTAL_ZIPS = ALL_CITIES_ALL.reduce((n, c) => n + c.ZipsList.length, 0); // 1347
+export const TOTAL_CITIES = ALL_CITIES_ALL.length; // 1161
+export const TOTAL_ZIPS = ALL_CITIES_ALL.reduce((n, c) => n + c.ZipsList.length, 0); // 1434
