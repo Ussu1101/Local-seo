@@ -59,7 +59,7 @@ export function buildGraph(opts: {
   const pageId = `${url}#webpage`;
   const heroUrl = origin + HERO_IMAGE;
 
-  /** Site-wide service area: the 8 states + the built city pages ("City, ST").
+  /** Site-wide service area: the 9 states + the built city pages ("City, ST").
    *  Rochester Hills has no cities-all.json record of its own — its page is
    *  built from the Rochester record (folded ZIPs), so it maps to that record
    *  and still renders as "Rochester Hills, MI". */
