@@ -11,7 +11,7 @@ import { buildGraph } from '../../lib/schema';
 import { serviceUrl } from '../../lib/urls';
 
 const title = 'Vinyl Siding Repair Services — 1,155 Cities, 8 States';
-const description = 'All 7 repair services — vinyl siding repair, partial replacement, panel matching, wood rot restoration, soffit and fascia repair, HOA and pre-sale inspection repair — 1,155 cities, 8 states.';
+const description = `All ${servicesFull.length} services — vinyl siding repair, partial replacement, panel matching, wood rot restoration, soffit and fascia repair, HOA and pre-sale inspection repair, replacement windows, replacement doors, roofing, seamless gutters, and remodeling — 1,155 cities, 8 states.`;
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/services/', origin).href;
 const jsonld = buildGraph({
@@ -20,7 +20,9 @@ const jsonld = buildGraph({
   breadcrumbs: [{ name: 'Services' }],
   includeFaq: false, includeHowTo: false,
 });
-const groups = ['Siding', 'Exterior'].map((cat) => ({
+// Groups follow the categories in services-full.json, in first-appearance
+// order — a new category gets its own section automatically.
+const groups = [...new Set((servicesFull as any[]).map((s) => s.category))].map((cat) => ({
   cat, items: (servicesFull as any[]).filter((s) => s.category === cat),
 }));
 ---
@@ -31,7 +33,7 @@ const groups = ['Siding', 'Exterior'].map((cat) => ({
 <section class="sec"><div class="wrap">
   <p class="kicker">Our services</p>
   <h1>Vinyl Siding Repair Services — 1,155 Cities, 8 States</h1>
-  <p class="lede">Repair-first siding work is what this company is built on — cracked, warped and loose panels, partial replacement, panel matching and wood rot restoration. Every service below is a repair service, by the same crew, the same inspection-first method, and the same honest scope: priced after inspection, never from a photo. We do not sell new-siding installation, roofing, or full exterior remodeling — repair and partial replacement only.</p>
+  <p class="lede">Repair-first siding work is what this company is built on — cracked, warped and loose panels, partial replacement, panel matching and wood rot restoration. Every service below is done by the same crew, the same inspection-first method, and the same honest scope: priced after inspection, never from a photo. Repair and partial replacement are the core — and the same crew also handles replacement windows and doors, roofing, seamless gutters, and remodeling.</p>
   <p class="lede">We work in <strong>1,155 cities across 8 states</strong> — Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9) — with dedicated city pages for the top 10 cities in each state. Michigan is where our research is deepest; the other states are served the same way, with the same inspection-first method. <a href="/service-areas/">See all service areas →</a></p>
   <div class="answer-box"><strong>Direct answer:</strong> Yes — most damaged siding can be repaired without re-siding the whole house, and most trim problems are local too. Every service below starts with an inspection that decides the scope in writing: repair, replace, or nothing yet.</div>
   {groups.map((g) => (
@@ -44,7 +46,7 @@ const groups = ['Siding', 'Exterior'].map((cat) => ({
       </div>
     </>
   ))}
-  <div class="price-note"><strong>Cost:</strong> Southeast Michigan figures apply to vinyl siding repair: single panel $150–$300; small section of 3–5 panels $400–$800; corner trim / J-channel $300–$600; sheathing $200–$400 per 4×8 sheet (typical rot job $800–$2,500); full-house replacement $8,000–$14,000 mid-grade. These are Southeast Michigan figures, not prices for the other seven states — prices there are fixed after inspection, never from a photo. All 7 services below are priced after inspection — no published figure beyond the repair ranges above.</div>
+  <div class="price-note"><strong>Cost:</strong> Southeast Michigan figures apply to vinyl siding repair: single panel $150–$300; small section of 3–5 panels $400–$800; corner trim / J-channel $300–$600; sheathing $200–$400 per 4×8 sheet (typical rot job $800–$2,500); full-house replacement $8,000–$14,000 mid-grade. These are Southeast Michigan figures, not prices for the other seven states — prices there are fixed after inspection, never from a photo. All {servicesFull.length} services below are priced after inspection — no published figure beyond the repair ranges above.</div>
 </div></section>
 </main>
 <CtaBand heading="Not sure which service you need?" text="Describe the problem — cracked panels, a leak, rotted trim — and we will tell you honestly which service fits, after inspection." />
