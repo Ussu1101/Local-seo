@@ -27,7 +27,7 @@ export const CONTACT_CONFIRMED = false;
 /**
  * Combo pages (/service-areas/<city>/<service>/) are built ONLY for the
  * first 10 cities x the 12 pillar services (120 pages max). The
- * remaining cities are data-ready in cities-all.json (1,155 total), not built,
+ * remaining cities are data-ready in cities-all.json (1,161 total), not built,
  * to avoid thin pages. Set false to stop building combo pages entirely.
  */
 export const COMBO_PAGES_ENABLED = true;
@@ -47,6 +47,7 @@ export const KEYWORDS = [
   'vinyl siding repair Florida',
   'vinyl siding repair Colorado',
   'vinyl siding repair Texas',
+  'vinyl siding repair Oklahoma',
   'vinyl siding partial replacement',
   'cracked vinyl siding repair',
   'warped vinyl siding repair',
