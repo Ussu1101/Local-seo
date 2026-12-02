@@ -22,8 +22,8 @@ export async function getStaticPaths() {
   // Every city in cities-all.json gets its own page (28 Nov 2026) — the top-10
   // limit is gone. Rochester Hills' slug is NOT in cities-all.json (folded area
   // page), so it never collides; USAF Academy (CO) stays excluded by user
-  // decision and redirects to the Colorado hub. Total city-page URLs: 1,155
-  // (1,154 listed cities + the Rochester Hills folded page).
+  // decision and redirects to the Colorado hub. Total city-page URLs: 1,161
+  // (1,160 listed cities + the Rochester Hills folded page).
   const firstTenSlugs = new Set(FIRST_TEN.map((c) => c.slug));
   const rest = ALL_CITIES_ALL.filter((c) => !firstTenSlugs.has(c.Slug) && c.Slug !== 'usaf-academy-co').map((c) => ({ params: { city: c.Slug }, props: { kind: 'all', allCity: c } }));
   return [...mi, ...rest];
@@ -223,7 +223,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
     <span>{allState}</span>
     {allStateCode === 'MI' && allCity.County && !/^NOT AVAILABLE/i.test(allCity.County) ? <span>{countyLabel(normalizeCounty(allCity.County))}</span> : null}
     <span>Population (2020): {allPop}</span>
-    <span>Siding payout: ${allCity.PayoutMax.toFixed(2)}</span>
+    {allCity.PayoutMax > 0 && <span>Siding payout: ${allCity.PayoutMax.toFixed(2)}</span>}
   </div>
   {housingBits.length ? (
     <p class="lede">Vinyl siding repair is repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. {housingBits.join(' ')}</p>
