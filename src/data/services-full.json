@@ -557,5 +557,430 @@
       "panel-color-matching",
       "wood-rot-sheathing-repair"
     ]
+  },
+  {
+    "answer": "Yes — a single window can be replaced on its own; there is no need to replace every window in the house at once. We measure the opening, check the frame for rot, fit an Energy Star rated window with Low-E Argon gas-filled glass, and flash and seal it so it does not leak.",
+    "benefits": [
+      "One window at a time — replace the failed unit only, not the whole house.",
+      "Energy Star rated windows with Low-E Argon gas-filled glass — the energy-efficient option, fitted to the opening.",
+      "Measured from the opening, not the old window — a window ordered to the wrong size is a leak, not a saving.",
+      "Free estimates — the opening is measured, the frame checked for rot, and the price is set in writing before the unit is ordered."
+    ],
+    "category": "Windows",
+    "description": "Replacement windows: Energy Star rated windows with Low-E Argon gas-filled glass, measured and fitted to the opening, flashed and sealed — one window at a time or the whole house. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).",
+    "faqs": [
+      {
+        "a": "Just one. A failed window — fogged glass, a rotted frame, a sash that will not stay up — is replaced on its own. The rest of the house keeps its windows until they fail.",
+        "q": "Can you replace just one window, or do I have to replace them all?"
+      },
+      {
+        "a": "Low-E is a low-emissivity coating on the glass and argon is the gas sealed between the panes — together they are the energy-efficient glass option we fit. Energy Star rated windows use this glass.",
+        "q": "What is Low-E Argon glass?"
+      },
+      {
+        "a": "Yes — free estimates. The opening is measured, the frame is checked, and the fixed price is set in writing after inspection.",
+        "q": "Do you offer free estimates for window replacement?"
+      },
+      {
+        "a": "The frame color and the glass tint are matched to the windows you already have, and the grid pattern is matched where the old windows have one. Where the old windows are a style no longer made, we show you the closest option and the difference before you commit.",
+        "q": "Will a new window match the rest of my house?"
+      },
+      {
+        "a": "Fogged or cloudy glass between the panes, a frame that is soft or rotted, a sash that will not open, stay up or lock, and drafts at the edges are the signs. Inspection decides whether the window or just the glass and seals need attention.",
+        "q": "How do I know if my window needs replacing?"
+      }
+    ],
+    "materials": [
+      "Don Young windows — the maker named in the old business's own listings, fitted to the opening.",
+      "Energy Star rated window units with Low-E Argon gas-filled glass.",
+      "Sill flashing and sealant — the sill is flashed so water runs out, not in, and the trim is sealed against drafts and rain.",
+      "Trim, caulk and sealant — matched to the house, sealed against drafts and water.",
+      "Insulation around the frame — the gap between the new unit and the rough opening is filled and sealed."
+    ],
+    "name": "Replacement Windows",
+    "outbound": {
+      "label": "ENERGY STAR on residential windows, doors & skylights",
+      "note": "The federal Energy Star program's own page on rated windows, doors and skylights — what the rating means and how to read it.",
+      "url": "https://www.energystar.gov/products/res_windows_doors_skylights"
+    },
+    "priceNote": "Priced after inspection — no published figure for window replacement. Your fixed price comes after the opening is measured and the frame is checked, in writing — never from a photo.",
+    "problems": [
+      "Fogged or cloudy glass — the seal between the panes has failed and moisture is inside the unit.",
+      "Frames that have gone soft — a frame that gives under a thumb press, or paint that bubbles at the sill, means the wood underneath is wet and the opening has to be rebuilt before a new unit goes in.",
+      "Drafts and rattling sashes — a sash that will not lock or stay up, and air coming in at the edges.",
+      "Windows that will not open or close — swollen, painted-shut or warped sashes.",
+      "Condensation and ice on the inside of the glass in winter — a sign the glass or the seal has failed."
+    ],
+    "process": [
+      {
+        "body": "The window, the frame and the wall around it are checked — fogged glass, rot, drafts — and the opening is measured before anything is ordered.",
+        "name": "Inspect"
+      },
+      {
+        "body": "The opening is measured in three places, and the frame is checked for rot. A window is ordered to the opening, not to the old window.",
+        "name": "Measure"
+      },
+      {
+        "body": "The old window comes out without tearing the siding or trim around it, and the rough opening is checked and its condition photographed.",
+        "name": "Remove"
+      },
+      {
+        "name": "Fix the opening",
+        "body": "Where the wood at the sill or jambs is wet, it is cut back to sound wood and rebuilt, and the opening is checked square and level. The new unit is never ordered until the opening it will sit in is sound."
+      },
+      {
+        "body": "The new unit is set level and square, shimmed, fastened, and the gap is insulated; flashing is renewed and the trim is caulked.",
+        "name": "Set & seal"
+      },
+      {
+        "body": "The sash is opened, closed and locked with you, the seal is checked, and the finished window is photographed.",
+        "name": "Check"
+      }
+    ],
+    "related": [
+      "soffit-fascia",
+      "wood-rot-sheathing-repair",
+      "siding-replacement",
+      "vinyl-siding-repair"
+    ],
+    "slug": "replacement-windows",
+    "title": "Replacement Windows — Energy Star Windows, Measured & Fitted"
+  },
+  {
+    "answer": "Yes — a single door can be replaced on its own. We measure the opening, check the frame for rot, fit an entry, storm or patio door, hang it square, and weatherstrip and seal it so it does not draft or leak.",
+    "benefits": [
+      "One door at a time — replace the failed door only, not every door in the house.",
+      "Entry, storm and patio doors — the three door types the old business fitted, hung square and sealed.",
+      "Measured from the opening, not the old door — a door ordered to the wrong size drafts and sticks.",
+      "Free estimates — the door, the frame and the threshold are checked in person, and the price is set in writing before anything is ordered."
+    ],
+    "category": "Doors",
+    "description": "Replacement doors: entry, storm and patio doors, measured and fitted to the opening, hung square, weatherstripped and sealed. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).",
+    "faqs": [
+      {
+        "a": "Yes — one door on its own. A failed entry, storm or patio door is replaced without touching the other doors in the house.",
+        "q": "Can you replace just one door?"
+      },
+      {
+        "a": "The entry door is the main door of the house. The storm door is the outer glass-and-screen door that protects it, adds ventilation in summer, and takes the weather so the entry door does not.",
+        "q": "What is the difference between an entry door and a storm door?"
+      },
+      {
+        "a": "Yes — free estimates. The opening is measured, the frame is checked, and the fixed price is set in writing after inspection.",
+        "q": "Do you offer free estimates for door replacement?"
+      },
+      {
+        "a": "Not always. A door that sticks is often a hinge or frame problem, and a lock that will not catch is often the strike plate. Inspection decides whether the door, the frame, or just the hardware needs attention.",
+        "q": "My door sticks and will not lock — does it need replacing?"
+      },
+      {
+        "a": "The slab style, the glass, and the hardware finish are matched to the doors you already have. Where the old doors are a style no longer made, we show you the closest option and the difference before you commit.",
+        "q": "Will a new door match the rest of my house?"
+      }
+    ],
+    "materials": [
+      "Don Young doors — the maker named in the old business's own listings.",
+      "Entry, storm and patio door units, fitted to the opening.",
+      "Weatherstripping and thresholds — renewed so the door seals against drafts and water.",
+      "Threshold and sill protection — the threshold is set so water runs off the sill, and the door bottom is sealed against drafts and rain.",
+      "Hinges, locks and hardware — fitted and adjusted so the door opens, closes and locks."
+    ],
+    "name": "Replacement Doors",
+    "outbound": {
+      "label": "ENERGY STAR on residential windows, doors & skylights",
+      "note": "The federal Energy Star program's own page on rated windows, doors and skylights — what the rating means and how to read it.",
+      "url": "https://www.energystar.gov/products/res_windows_doors_skylights"
+    },
+    "priceNote": "Priced after inspection — no published figure for door replacement. Your fixed price comes after the opening is measured and the frame is checked, in writing — never from a photo.",
+    "problems": [
+      "Doors that stick, drag or will not lock — warped slabs, sagging hinges, or a frame that has moved.",
+      "Drafts at the edges — failed weatherstripping and thresholds letting air and water in.",
+      "Frames that have gone soft — a jamb that gives under a thumb press, or paint bubbling at the threshold, means the wood underneath is wet and the opening has to be rebuilt before a new door is hung.",
+      "Cracked or fogged glass in patio doors — failed seals and broken panes.",
+      "Storm doors that will not close — bent frames, failed closers, torn screens."
+    ],
+    "process": [
+      {
+        "body": "The door, the frame and the wall around it are checked — sticking, drafts, rot — and the opening is measured.",
+        "name": "Inspect"
+      },
+      {
+        "body": "The opening is measured in three places and the frame is checked for rot. A door is ordered to the opening, not to the old door.",
+        "name": "Measure"
+      },
+      {
+        "body": "The old door comes out without tearing the siding or trim around it, and the rough opening is checked and its condition photographed.",
+        "name": "Remove"
+      },
+      {
+        "name": "Fix the opening",
+        "body": "Where the jambs or the threshold are wet, they are cut back to sound wood and rebuilt, and the opening is checked square and plumb. The new door is never ordered until the opening it will hang in is sound."
+      },
+      {
+        "body": "The new door is hung square, shimmed and fastened, weatherstripping and threshold renewed, flashing renewed, trim caulked.",
+        "name": "Hang & seal"
+      },
+      {
+        "body": "The door is opened, closed and locked with you, the seal is checked, and the finished door is photographed.",
+        "name": "Check"
+      }
+    ],
+    "related": [
+      "siding-repair",
+      "vinyl-siding-repair",
+      "wood-rot-sheathing-repair",
+      "soffit-fascia"
+    ],
+    "slug": "replacement-doors",
+    "title": "Replacement Doors — Entry, Storm & Patio Doors"
+  },
+  {
+    "answer": "Yes — a roof can be repaired without replacing the whole roof when the damage is local: a few shingles, a flashing failure, a vent boot. When the damage covers the roof or the decking underneath has failed, replacement is the honest scope — and the decision is made in writing after inspection.",
+    "benefits": [
+      "Repair when repair is enough — a few shingles or a flashing failure does not need a new roof.",
+      "Flashing first — most roof leaks start at flashing, valleys and vents, not in the middle of the field.",
+      "Decking checked — soft or rotted decking is found while the roof is open, with photos.",
+      "Free estimates — the roof and the attic underneath are looked at in person, and the price is set in writing before any shingle comes off."
+    ],
+    "category": "Roofing",
+    "description": "Roofing: repair and replacement, with flashing, underlayment and venting done as part of the job — not as an afterthought. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).",
+    "faqs": [
+      {
+        "a": "Local damage — a few shingles, one flashing point — is a repair. Damage across the roof, or decking that has failed, pushes toward replacement. The decision is made in writing after inspection.",
+        "q": "How do I know if my roof needs repair or replacement?"
+      },
+      {
+        "a": "At flashing, valleys, chimneys, skylights and vent boots — the places where the roof is interrupted — not in the middle of a shingle field.",
+        "q": "Where do most roof leaks start?"
+      },
+      {
+        "a": "Yes — free estimates. The roof and the decking are inspected, and the fixed price is set in writing after inspection.",
+        "q": "Do you offer free estimates for roofing?"
+      },
+      {
+        "a": "A leak can be covered to stop water getting in; the permanent repair is scheduled when the weather allows the work to be done properly. Inspection decides the order.",
+        "q": "Can a leak be stopped in winter?"
+      },
+      {
+        "a": "It depends on the size of the roof and the condition of the decking — the schedule is set in writing after inspection.",
+        "q": "How long does a roof replacement take?"
+      }
+    ],
+    "materials": [
+      "Shingles — matched to the roof's existing shingles where the job is a repair.",
+      "Underlayment — renewed under the new shingles so the deck is protected.",
+      "Flashing — renewed at chimneys, valleys, skylights and vent boots, where most leaks start.",
+      "Drip edge and ridge vent — renewed so water runs off and the attic can breathe.",
+      "Decking — replaced where it is soft or rotted, found while the roof is open."
+    ],
+    "name": "Roofing",
+    "priceNote": "Priced after inspection — no published figure for roofing. Your fixed price comes after the roof and the decking are inspected, in writing — never from a photo.",
+    "problems": [
+      "Missing or lifted shingles after wind — a few shingles is a repair, a whole slope is not.",
+      "Leaks at flashing, valleys, chimneys and vents — the most common leak points on a roof.",
+      "A deck that gives underfoot — shingles can look sound from the street while the boards underneath are soft from years of slow leaks; the only honest test is walking the roof and lifting the shingles where the leak shows.",
+      "Ice dams and gutter overflow backing water under the shingles.",
+      "Granule loss and curling shingles — the signs a roof is at the end of its life."
+    ],
+    "process": [
+      {
+        "body": "The roof, the flashing, the valleys and the attic underneath are checked and photographed, and the leak is traced to its source.",
+        "name": "Inspect"
+      },
+      {
+        "body": "Repair or replacement is decided in writing: local damage is a repair, damage across the roof or failed decking is a replacement.",
+        "name": "Scope"
+      },
+      {
+        "name": "Strip the damage",
+        "body": "The failed shingles and the flashing around them come off, and the boards underneath are walked and probed. Anything soft is marked before a single new shingle is cut."
+      },
+      {
+        "name": "Replace bad boards",
+        "body": "Boards that give underfoot are cut out and new decking goes in, and fresh underlayment covers the repair. A new roof is never laid over boards that cannot hold a nail."
+      },
+      {
+        "body": "Flashing is renewed at chimneys, valleys, skylights and vents, then shingles are laid with drip edge and ridge vent.",
+        "name": "Flash & lay"
+      },
+      {
+        "body": "The finished roof is checked for lifted edges and open seams, the gutters are cleared of debris, and the work is photographed with you.",
+        "name": "Check"
+      }
+    ],
+    "related": [
+      "soffit-fascia",
+      "wood-rot-sheathing-repair",
+      "siding-replacement",
+      "vinyl-siding-repair"
+    ],
+    "slug": "roofing",
+    "title": "Roofing — Repair & Replacement, Flashing First"
+  },
+  {
+    "answer": "Yes — seamless gutters are formed as one continuous run, so there are no seams along the length to leak — only at corners and downspouts. We measure the run, form the gutter on site, hang it with the right fall, and place the downspouts so water moves away from the wall.",
+    "benefits": [
+      "One continuous run — no seams along the length, so fewer places to leak.",
+      "Formed on site — measured to the run, not cut to a guess.",
+      "Hung with the right fall — water moves to the downspout instead of pooling.",
+      "Free estimates — every run and downspout is walked in person, and the price is set in writing before anything is formed."
+    ],
+    "category": "Gutters",
+    "description": "Seamless gutters: one continuous run formed on site, hung with the right fall, with downspouts placed to move water away from the wall. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).",
+    "faqs": [
+      {
+        "a": "It is formed as one continuous run on site, with no seams along the length — only at corners and downspouts, where sections join.",
+        "q": "What makes a gutter 'seamless'?"
+      },
+      {
+        "a": "Overflow is usually a blockage, the wrong fall, or too few downspouts — not the gutter itself. Inspection finds which one it is.",
+        "q": "Why do my gutters overflow?"
+      },
+      {
+        "a": "Yes — free estimates. The runs are measured, the fascia is checked, and the fixed price is set in writing after inspection.",
+        "q": "Do you offer free estimates for gutters?"
+      },
+      {
+        "a": "Yes — one run at a time. The rest of the house keeps its gutters until they fail.",
+        "q": "Can you replace just one run of gutter?"
+      },
+      {
+        "a": "The gutter is what keeps rain off the wall — when it overflows, the water runs down the trim and soaks into the fascia and the wall behind it. That is why an overflowing gutter is treated as a wall problem, not just a gutter problem.",
+        "q": "Why does gutter overflow matter for the wall?"
+      }
+    ],
+    "materials": [
+      "Seamless gutter runs — formed on site to the measured length.",
+      "Downspouts — placed to move water away from the wall and the foundation.",
+      "Hangers and brackets — fastened to the fascia so the run holds its fall.",
+      "End caps, corners and outlets — sealed where sections join.",
+      "Splash blocks or extensions — where the downspout needs to carry water further from the wall."
+    ],
+    "name": "Seamless Gutters",
+    "priceNote": "Priced after inspection — no published figure for gutters. Your fixed price comes after the runs are measured and the fascia is checked, in writing — never from a photo.",
+    "problems": [
+      "Overflowing gutters — blockages, the wrong fall, or too few downspouts.",
+      "Runs that pull away from the house — hangers that have worked loose, or a fascia board too soft to hold them, lets the run sag and the water pool instead of running to the downspout.",
+      "Leaking seams and corners — the joints are where sectional gutters fail first.",
+      "Downspouts dumping water at the wall — rotting the fascia and soaking the ground at the foundation.",
+      "Ice dams in winter — water backing up under the shingles when the gutter cannot drain."
+    ],
+    "process": [
+      {
+        "body": "Every run, downspout and the fascia behind them are checked — overflow, sag, leaks — and the runs are measured.",
+        "name": "Inspect"
+      },
+      {
+        "body": "Each run is measured, the fall is checked, and downspout positions are planned so water moves away from the wall.",
+        "name": "Measure"
+      },
+      {
+        "body": "The gutter is formed on site as one continuous run to the measured length.",
+        "name": "Form"
+      },
+      {
+        "name": "Fix the wood first",
+        "body": "Where the fascia board behind the run is soft, it is taken out and a new board goes in, primed. A gutter run is never fastened to wood that cannot hold a hanger."
+      },
+      {
+        "body": "The run is hung with the right fall, fastened to the fascia, corners and outlets sealed, downspouts connected.",
+        "name": "Hang"
+      },
+      {
+        "body": "Water is run through the gutter with you to check the fall and the downspouts, and the finished runs are photographed.",
+        "name": "Check"
+      }
+    ],
+    "related": [
+      "soffit-fascia",
+      "wood-rot-sheathing-repair",
+      "siding-repair",
+      "vinyl-siding-repair"
+    ],
+    "slug": "seamless-gutters",
+    "title": "Seamless Gutters — One Run, Fewer Seams, Fewer Leaks"
+  },
+  {
+    "answer": "Yes — exterior remodeling is done as one job, not a set of separate call-outs: siding, windows, doors, trim and roofing scoped together, in writing, after inspection. One crew, one scope, and the work is photographed as it runs.",
+    "benefits": [
+      "One job, one crew — siding, windows, doors and trim scoped together instead of four separate call-outs.",
+      "Scope in writing — the whole job is priced after inspection, never from a photo.",
+      "The wall system done together — wrap, flashing, trim and panels renewed as one system, not patched in pieces.",
+      "Free estimates — the whole exterior is walked in person, and the price is set in writing before any work is scheduled."
+    ],
+    "category": "Remodeling",
+    "description": "Remodeling and home improvements: exterior remodeling work — siding, windows, doors, trim and roofing — done by one crew with over 40 years in the trade, scoped in writing after inspection. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).",
+    "faqs": [
+      {
+        "a": "Exterior remodeling: siding, windows, doors, trim and roofing done together as one job — the outside of the house, scoped as a whole.",
+        "q": "What counts as remodeling here?"
+      },
+      {
+        "a": "No — a repair fixes what is broken; remodeling renews the outside of the house as one scope. Inspection decides which one your house needs.",
+        "q": "Is remodeling just a bigger repair?"
+      },
+      {
+        "a": "Yes — free estimates. The whole scope is inspected, and the fixed price is set in writing after inspection.",
+        "q": "Do you offer free estimates for remodeling?"
+      },
+      {
+        "a": "Yes — the scope is written so the job can be staged: the worst elevation first, the rest when you are ready. Inspection sets the order.",
+        "q": "Can the work be done in stages?"
+      },
+      {
+        "a": "The profile, color and trim are picked from samples held against the house before work starts, so the finished exterior sits with the brick and trim that stay.",
+        "q": "Will remodeling change how my house looks?"
+      }
+    ],
+    "materials": [
+      "Siding matched to the house — the profile and color are picked by holding a sample against the existing walls and trim, so the new elevations sit with the parts of the house that are not changing.",
+      "Energy Star rated windows with Low-E Argon gas-filled glass, fitted to the opening.",
+      "Entry, storm and patio doors, hung square and sealed.",
+      "Fresh wrap, flashing and trim throughout — when the walls are open, every layer behind the siding is renewed together instead of one at a time.",
+      "Roofing and gutters where the scope includes them — flashed and hung as part of the same job."
+    ],
+    "name": "Remodeling & Home Improvements",
+    "priceNote": "Priced after inspection — no published figure for remodeling. Your fixed price comes after the whole scope is inspected, in writing — never from a photo.",
+    "problems": [
+      "A house that needs several trades at once — siding, windows, doors and trim, each pointing at the others.",
+      "Piecemeal repairs that never add up — each fix solves one symptom while the wall system behind it keeps failing.",
+      "Walls no one can match any more — when the profile is out of production and the color has faded past matching, patching stops making sense and the honest scope is the whole elevation.",
+      "Damage you cannot see from the street — wet sheathing and framing hide behind walls that look fine, and the full scope only shows once the old siding comes off.",
+      "A sale or an HOA deadline with the outside of the house as the problem — the whole exterior has to present as one finished house, with no elevation looking like a different job."
+    ],
+    "process": [
+      {
+        "body": "The whole exterior is mapped — siding, windows, doors, trim, roof and gutters — and the scope is decided in writing before work starts.",
+        "name": "Inspect"
+      },
+      {
+        "name": "Choose",
+        "body": "The look is decided before work starts — siding profile and color, window and door styles, and trim, all picked from samples held against the house, so there are no surprises once the walls are open."
+      },
+      {
+        "name": "Open",
+        "body": "Old siding and trim come off one side at a time, and every wall that is opened is checked for wet wood and photographed before anything new goes on."
+      },
+      {
+        "name": "Repair",
+        "body": "Wet sheathing is taken out and new sheathing goes in, fresh wrap goes on, and the flashing around every window, door and roofline is renewed while the wall is open."
+      },
+      {
+        "body": "Siding, windows, doors, trim, roofing and gutters go on as one system, in the order the wall needs.",
+        "name": "Renew"
+      },
+      {
+        "name": "Check",
+        "body": "Each finished side is walked with you, the trim is caulked, and the completed house is photographed from every angle before the crew leaves."
+      }
+    ],
+    "related": [
+      "siding-replacement",
+      "vinyl-siding-repair",
+      "siding-repair",
+      "wood-rot-sheathing-repair"
+    ],
+    "slug": "remodeling-home-improvements",
+    "title": "Remodeling & Home Improvements — Exterior Work, One Crew"
   }
 ]
