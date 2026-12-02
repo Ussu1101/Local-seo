@@ -6,3 +6,7 @@
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
+
+[[edge_functions]]
+  path = "/*"
+  function = "redirect-netlify-app"
