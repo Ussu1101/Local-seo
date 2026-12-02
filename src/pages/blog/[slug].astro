@@ -7,9 +7,10 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import blogPosts from '../../data/blog-posts.json';
+import servicesFull from '../../data/services-full.json';
 import { CONTACT } from '../../data/site';
 import { buildGraph, shortDesc } from '../../lib/schema';
-import { blogUrl, blogIndexUrl } from '../../lib/urls';
+import { blogUrl, blogIndexUrl, serviceUrl } from '../../lib/urls';
 
 export async function getStaticPaths() {
   return (blogPosts as any[]).map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
@@ -26,6 +27,10 @@ const formatDate = (d: string) =>
 const others = [...(blogPosts as any[])]
   .filter((p) => p.slug !== post.slug)
   .sort((a, b) => (a.date < b.date ? 1 : -1));
+// Related service pages — links the post to the service hubs it is about.
+const relatedServices = (post.relatedServices ?? [])
+  .map((slug: string) => (servicesFull as any[]).find((s) => s.slug === slug))
+  .filter(Boolean);
 const jsonld = buildGraph({
   origin, url, title: metaTitle, description: metaDescription,
   faqs: post.faqs ?? [],
@@ -59,6 +64,22 @@ const jsonld = buildGraph({
       {sec.body.split(/\n\s*\n/).map((para: string) => <p>{para}</p>)}
     </>
   ))}
+
+  {relatedServices.length > 0 && (
+    <>
+      <SectionHeading kicker="Related services" heading="The service behind this guide" />
+      <div class="svc-grid">
+        {relatedServices.map((s: any, i: number) => (
+          <article class="card svc">
+            <span class="svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3><a href={serviceUrl(s.slug)}>{s.name}</a></h3>
+            <p>{s.description}</p>
+            <p><a class="go" href={serviceUrl(s.slug)}>See this service →</a></p>
+          </article>
+        ))}
+      </div>
+    </>
+  )}
 
   {post.faqs && post.faqs.length > 0 && (
     <>
