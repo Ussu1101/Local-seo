@@ -16,6 +16,11 @@ Coverage: 1,155 cities, 1347 ZIP codes. 1154 city pages built (every city except
 - Panel Color Matching: https://streetswindowsandsiding.com/services/panel-color-matching/
 - Wood Rot & Sheathing Restoration: https://streetswindowsandsiding.com/services/wood-rot-sheathing-repair/
 - HOA Violation & Pre-Sale Inspection Repair: https://streetswindowsandsiding.com/services/hoa-violation-pre-sale-inspection-repair/
+- Replacement Windows: https://streetswindowsandsiding.com/services/replacement-windows/
+- Replacement Doors: https://streetswindowsandsiding.com/services/replacement-doors/
+- Roofing: https://streetswindowsandsiding.com/services/roofing/
+- Seamless Gutters: https://streetswindowsandsiding.com/services/seamless-gutters/
+- Remodeling & Home Improvements: https://streetswindowsandsiding.com/services/remodeling-home-improvements/
 - Service areas: https://streetswindowsandsiding.com/service-areas/
 - Pennsylvania (373 cities, 397 ZIPs, payout $120.00-$137.50): https://streetswindowsandsiding.com/service-areas/pennsylvania/
 - Maryland (269 cities, 303 ZIPs, payout $120.00-$124.00): https://streetswindowsandsiding.com/service-areas/maryland/
@@ -37,6 +42,63 @@ Coverage: 1,155 cities, 1347 ZIP codes. 1154 city pages built (every city except
 - Panel Color Matching — Panel and color matching: profile, exposure and thickness identified from a sample of your own siding, discontinued stock sourced where it exists, and donor-panel harvest from a hidden wall when new stock would glare against a faded wall. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
 - Wood Rot & Sheathing Restoration — Wood rot and sheathing restoration behind vinyl siding: open, inspect, replace rotted OSB sheathing per 4×8 sheet, patch house wrap, renew flashing, then close with matched panels. Worst in pre-1980 housing stock. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
 - HOA Violation & Pre-Sale Inspection Repair — HOA cure-letter repairs matched to your approved profile and color, with dated photo documentation for the association — and fast inspector-listed repairs (cracked, warped, loose or missing panels, rotted trim, failed caulk and flashing) that keep a sale closing on time.
+- Replacement Windows — Replacement windows: Energy Star rated windows with Low-E Argon gas-filled glass, measured and fitted to the opening, flashed and sealed — one window at a time or the whole house. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
+- Replacement Doors — Replacement doors: entry, storm and patio doors, measured and fitted to the opening, hung square, weatherstripped and sealed. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
+- Roofing — Roofing: repair and replacement, with flashing, underlayment and venting done as part of the job — not as an afterthought. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
+- Seamless Gutters — Seamless gutters: one continuous run formed on site, hung with the right fall, with downspouts placed to move water away from the wall. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
+- Remodeling & Home Improvements — Remodeling and home improvements: exterior remodeling work — siding, windows, doors, trim and roofing — done by one crew with over 40 years in the trade, scoped in writing after inspection. Serving 1,155 cities across 8 states (PA, MD, VA, OH, MI, FL, CO, TX).
+
+## Service-area combo pages (Michigan first ten × 5 new services)
+- Replacement Windows in Sterling Heights: https://streetswindowsandsiding.com/service-areas/sterling-heights/replacement-windows/
+- Replacement Doors in Sterling Heights: https://streetswindowsandsiding.com/service-areas/sterling-heights/replacement-doors/
+- Roofing in Sterling Heights: https://streetswindowsandsiding.com/service-areas/sterling-heights/roofing/
+- Seamless Gutters in Sterling Heights: https://streetswindowsandsiding.com/service-areas/sterling-heights/seamless-gutters/
+- Remodeling & Home Improvements in Sterling Heights: https://streetswindowsandsiding.com/service-areas/sterling-heights/remodeling-home-improvements/
+- Replacement Windows in Warren: https://streetswindowsandsiding.com/service-areas/warren/replacement-windows/
+- Replacement Doors in Warren: https://streetswindowsandsiding.com/service-areas/warren/replacement-doors/
+- Roofing in Warren: https://streetswindowsandsiding.com/service-areas/warren/roofing/
+- Seamless Gutters in Warren: https://streetswindowsandsiding.com/service-areas/warren/seamless-gutters/
+- Remodeling & Home Improvements in Warren: https://streetswindowsandsiding.com/service-areas/warren/remodeling-home-improvements/
+- Replacement Windows in Troy: https://streetswindowsandsiding.com/service-areas/troy/replacement-windows/
+- Replacement Doors in Troy: https://streetswindowsandsiding.com/service-areas/troy/replacement-doors/
+- Roofing in Troy: https://streetswindowsandsiding.com/service-areas/troy/roofing/
+- Seamless Gutters in Troy: https://streetswindowsandsiding.com/service-areas/troy/seamless-gutters/
+- Remodeling & Home Improvements in Troy: https://streetswindowsandsiding.com/service-areas/troy/remodeling-home-improvements/
+- Replacement Windows in Livonia: https://streetswindowsandsiding.com/service-areas/livonia/replacement-windows/
+- Replacement Doors in Livonia: https://streetswindowsandsiding.com/service-areas/livonia/replacement-doors/
+- Roofing in Livonia: https://streetswindowsandsiding.com/service-areas/livonia/roofing/
+- Seamless Gutters in Livonia: https://streetswindowsandsiding.com/service-areas/livonia/seamless-gutters/
+- Remodeling & Home Improvements in Livonia: https://streetswindowsandsiding.com/service-areas/livonia/remodeling-home-improvements/
+- Replacement Windows in Novi: https://streetswindowsandsiding.com/service-areas/novi/replacement-windows/
+- Replacement Doors in Novi: https://streetswindowsandsiding.com/service-areas/novi/replacement-doors/
+- Roofing in Novi: https://streetswindowsandsiding.com/service-areas/novi/roofing/
+- Seamless Gutters in Novi: https://streetswindowsandsiding.com/service-areas/novi/seamless-gutters/
+- Remodeling & Home Improvements in Novi: https://streetswindowsandsiding.com/service-areas/novi/remodeling-home-improvements/
+- Replacement Windows in Ann Arbor: https://streetswindowsandsiding.com/service-areas/ann-arbor/replacement-windows/
+- Replacement Doors in Ann Arbor: https://streetswindowsandsiding.com/service-areas/ann-arbor/replacement-doors/
+- Roofing in Ann Arbor: https://streetswindowsandsiding.com/service-areas/ann-arbor/roofing/
+- Seamless Gutters in Ann Arbor: https://streetswindowsandsiding.com/service-areas/ann-arbor/seamless-gutters/
+- Remodeling & Home Improvements in Ann Arbor: https://streetswindowsandsiding.com/service-areas/ann-arbor/remodeling-home-improvements/
+- Replacement Windows in Clinton Township: https://streetswindowsandsiding.com/service-areas/clinton-township/replacement-windows/
+- Replacement Doors in Clinton Township: https://streetswindowsandsiding.com/service-areas/clinton-township/replacement-doors/
+- Roofing in Clinton Township: https://streetswindowsandsiding.com/service-areas/clinton-township/roofing/
+- Seamless Gutters in Clinton Township: https://streetswindowsandsiding.com/service-areas/clinton-township/seamless-gutters/
+- Remodeling & Home Improvements in Clinton Township: https://streetswindowsandsiding.com/service-areas/clinton-township/remodeling-home-improvements/
+- Replacement Windows in Royal Oak: https://streetswindowsandsiding.com/service-areas/royal-oak/replacement-windows/
+- Replacement Doors in Royal Oak: https://streetswindowsandsiding.com/service-areas/royal-oak/replacement-doors/
+- Roofing in Royal Oak: https://streetswindowsandsiding.com/service-areas/royal-oak/roofing/
+- Seamless Gutters in Royal Oak: https://streetswindowsandsiding.com/service-areas/royal-oak/seamless-gutters/
+- Remodeling & Home Improvements in Royal Oak: https://streetswindowsandsiding.com/service-areas/royal-oak/remodeling-home-improvements/
+- Replacement Windows in Rochester Hills: https://streetswindowsandsiding.com/service-areas/rochester-hills/replacement-windows/
+- Replacement Doors in Rochester Hills: https://streetswindowsandsiding.com/service-areas/rochester-hills/replacement-doors/
+- Roofing in Rochester Hills: https://streetswindowsandsiding.com/service-areas/rochester-hills/roofing/
+- Seamless Gutters in Rochester Hills: https://streetswindowsandsiding.com/service-areas/rochester-hills/seamless-gutters/
+- Remodeling & Home Improvements in Rochester Hills: https://streetswindowsandsiding.com/service-areas/rochester-hills/remodeling-home-improvements/
+- Replacement Windows in St. Clair Shores: https://streetswindowsandsiding.com/service-areas/st-clair-shores/replacement-windows/
+- Replacement Doors in St. Clair Shores: https://streetswindowsandsiding.com/service-areas/st-clair-shores/replacement-doors/
+- Roofing in St. Clair Shores: https://streetswindowsandsiding.com/service-areas/st-clair-shores/roofing/
+- Seamless Gutters in St. Clair Shores: https://streetswindowsandsiding.com/service-areas/st-clair-shores/seamless-gutters/
+- Remodeling & Home Improvements in St. Clair Shores: https://streetswindowsandsiding.com/service-areas/st-clair-shores/remodeling-home-improvements/
 
 ## Verified repair pricing (NEXT Exteriors, SE Michigan 2026)
 - Single vinyl panel: $150-$300
@@ -46,7 +108,7 @@ Coverage: 1,155 cities, 1347 ZIP codes. 1154 city pages built (every city except
 - Full vinyl replacement: $8,000-$14,000 mid-grade / $12,000-$18,000 premium insulated
 - Repair if <30% damaged; replace if 40-50%+ damaged, 25+ years old, or rot/moisture behind siding.
 - These are published Southeast Michigan contractor figures, not prices for the other 7 states; local prices outside Michigan are NOT AVAILABLE.
-- All 7 services are repair services: priced after inspection — no published figure beyond the repair ranges above.
+- All 12 services are priced after inspection — no published figure beyond the repair ranges above.
 
 ## Cities by state (1,155)
 
