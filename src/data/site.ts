@@ -26,7 +26,7 @@ export const CONTACT_CONFIRMED = false;
 
 /**
  * Combo pages (/service-areas/<city>/<service>/) are built ONLY for the
- * first 10 cities x the 7 repair-only pillar services (70 pages max). The
+ * first 10 cities x the 12 pillar services (120 pages max). The
  * remaining cities are data-ready in cities-all.json (1,155 total), not built,
  * to avoid thin pages. Set false to stop building combo pages entirely.
  */
