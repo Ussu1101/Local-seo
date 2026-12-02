@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import blogPosts from '../../data/blog-posts.json';
+import { buildGraph, shortDesc } from '../../lib/schema';
+import { blogUrl, blogIndexUrl } from '../../lib/urls';
+
+const title = 'Blog | Vinyl Siding Repair';
+const description = 'Homeowner guides from the crew: vinyl siding problems, fixes and facts — what to look for, what causes it, and how it is fixed. New posts added regularly.';
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL(blogIndexUrl, origin).href;
+const jsonld = buildGraph({
+  origin, url, title, description,
+  breadcrumbs: [{ name: 'Blog' }],
+  includeFaq: false, includeHowTo: false,
+});
+
+// Newest first.
+const posts = [...(blogPosts as any[])].sort((a, b) => (a.date < b.date ? 1 : -1));
+const formatDate = (d: string) =>
+  new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title={title} description={shortDesc(description)} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Blog' }]} />
+<main id="main">
+<section class="sec"><div class="wrap">
+  <p class="kicker">Blog</p>
+  <h1>Vinyl Siding Repair Blog</h1>
+  <p class="lede">Homeowner guides from the crew: the siding problems we see most, what causes them, and how each one is fixed — written in plain language, with honest prices and no sales talk. New posts added regularly.</p>
+  <div class="svc-grid">
+    {posts.map((p: any, i: number) => (
+      <article class="card svc">
+        <span class="svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <p><small>{p.category} · {formatDate(p.date)}</small></p>
+        <h3><a href={blogUrl(p.slug)}>{p.title}</a></h3>
+        <p>{p.description}</p>
+        <p><a class="go" href={blogUrl(p.slug)}>Read →</a></p>
+      </article>
+    ))}
+  </div>
+  <p><a href="/services/">Browse all services →</a> · <a href="/service-areas/">See all 1,155 cities →</a></p>
+</div></section>
+</main>
+<CtaBand heading="Not sure what it needs? Start with an inspection." text="Call to book your inspection. The scope is decided in writing after inspection — never from a photo." />
+<Footer />
+</BaseLayout>
