@@ -14,11 +14,11 @@ export const SITE = {
 export const CONTACT = {
   phoneDisplay: '(888) 555-0147',
   phoneTel: '+18885550147',
-  address: '12480 Hall Road, Suite 210, Sterling Heights, MI 48313',
-  street: '12480 Hall Road, Suite 210',
-  city: 'Sterling Heights',
-  state: 'MI',
-  zip: '48313',
+  address: '2001 SW 31st St, Moore, OK 73170',
+  street: '2001 SW 31st St',
+  city: 'Moore',
+  state: 'OK',
+  zip: '73170',
 };
 
 /** false = phone/address never appear in JSON-LD. Set true when confirmed & verifiable. */
