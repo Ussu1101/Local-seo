@@ -22,7 +22,18 @@ const { service } = Astro.props;
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL(serviceUrl(service.slug), origin).href;
 // Meta title stays short; the full service.title is the visible H1.
-const metaTitle = `${service.name} | Vinyl Siding Repair`;
+// The suffix follows the service category, not the site name — a windows
+// page must not read as a siding page.
+const META_SUFFIX: Record<string, string> = {
+  Siding: 'Vinyl Siding Repair',
+  Exterior: 'Vinyl Siding Repair',
+  Windows: 'Replacement Windows',
+  Doors: 'Replacement Doors',
+  Roofing: 'Roofing',
+  Gutters: 'Seamless Gutters',
+  Remodeling: 'Home Remodeling',
+};
+const metaTitle = `${service.name} | ${META_SUFFIX[service.category] ?? 'Vinyl Siding Repair'}`;
 const metaDescription = shortDesc(service.description);
 const STATE_CODES = ['PA', 'MD', 'VA', 'OH', 'MI', 'FL', 'CO', 'TX'] as const;
 const whereByState = STATE_CODES.map((code) => ({
@@ -31,6 +42,14 @@ const whereByState = STATE_CODES.map((code) => ({
 }));
 const related = (servicesFull as any[]).filter((s) => service.related.includes(s.slug));
 const isSiding = service.category === 'Siding';
+// Fallback hero image/caption (used when the service has no own photo) must
+// not claim siding damage on a non-siding page.
+const heroAltFallback = isSiding
+  ? 'Damaged siding on a home — the kind of exterior damage homeowners call about'
+  : 'Exterior damage on a home — the kind of damage homeowners call about';
+const heroCaptionFallback = isSiding
+  ? 'Photo: damaged siding (hero image shows peeling painted wood siding, captioned as damaged siding, not vinyl)'
+  : 'Photo: exterior damage (hero image shows peeling painted wood siding, captioned as exterior damage, not the service shown)';
 const jsonld = buildGraph({
   origin, url, title: metaTitle, description: metaDescription,
   faqs: service.faqs, services: [{ name: service.name, desc: service.description }],
@@ -53,8 +72,8 @@ const jsonld = buildGraph({
   title={service.title}
   sub={service.description}
   image={service.image ?? '/images/Vinyl_repair_services__Header.webp'}
-  imageAlt={service.imageAlt || 'Damaged siding on a home — the kind of exterior damage homeowners call about'}
-  caption={service.image ? service.name : 'Photo: damaged siding (hero image shows peeling painted wood siding, captioned as damaged siding, not vinyl)'}
+  imageAlt={service.imageAlt || heroAltFallback}
+  caption={service.image ? service.name : heroCaptionFallback}
   primaryCtaLabel={`Call ${CONTACT.phoneDisplay}`}
   primaryCtaHref={`tel:${CONTACT.phoneTel}`}
   secondaryCtaLabel="Browse all services"
@@ -115,10 +134,10 @@ const jsonld = buildGraph({
   <p><a href="/service-areas/">See all 1,155 cities →</a></p>
 
   <SectionHeading kicker="Get started" heading="Call to book your inspection" />
-  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the city, the problem, and whether there is an HOA or inspection deadline. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
+  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the city, the problem, and whether there is an HOA or inspection deadline. {isSiding ? 'Your price is fixed after an opened-wall inspection, in writing — never from a photo.' : 'Your price is fixed after inspection, in writing — never from a photo.'}</p>
   <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div></section>
 </main>
-<CtaBand heading="One cracked panel is a small job — this winter, it becomes a wall" text="Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you." />
+<CtaBand heading={isSiding ? 'One cracked panel is a small job — this winter, it becomes a wall' : 'Not sure what it needs? Start with an inspection.'} text={isSiding ? 'Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you.' : 'Call to book your inspection. The scope is decided in writing after inspection — never from a photo.'} />
 <Footer />
 </BaseLayout>
