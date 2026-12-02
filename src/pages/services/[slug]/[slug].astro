@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import servicesFull from '../../data/services-full.json';
+import { CONTACT } from '../../data/site';
+import { buildGraph, shortDesc } from '../../lib/schema';
+import { serviceUrl } from '../../lib/urls';
+import { FIRST_TEN, topTenByState, stateName } from '../../lib/cities';
+
+export async function getStaticPaths() {
+  return (servicesFull as any[]).map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const url = new URL(serviceUrl(service.slug), origin).href;
+// Meta title stays short; the full service.title is the visible H1.
+// The suffix follows the service category, not the site name — a windows
+// page must not read as a siding page.
+const META_SUFFIX: Record<string, string> = {
+  Siding: 'Vinyl Siding Repair',
+  Exterior: 'Vinyl Siding Repair',
+  Windows: 'Replacement Windows',
+  Doors: 'Replacement Doors',
+  Roofing: 'Roofing',
+  Gutters: 'Seamless Gutters',
+  Remodeling: 'Home Remodeling',
+};
+const metaTitle = `${service.name} | ${META_SUFFIX[service.category] ?? 'Vinyl Siding Repair'}`;
+const metaDescription = shortDesc(service.description);
+const STATE_CODES = ['PA', 'MD', 'VA', 'OH', 'MI', 'FL', 'CO', 'TX'] as const;
+const whereByState = STATE_CODES.map((code) => ({
+  state: stateName(code),
+  cities: topTenByState(code).slice(0, 2),
+}));
+const related = (servicesFull as any[]).filter((s) => service.related.includes(s.slug));
+const isSiding = service.category === 'Siding';
+// Fallback hero image/caption (used when the service has no own photo) must
+// not claim siding damage on a non-siding page.
+const heroAltFallback = isSiding
+  ? 'Damaged siding on a home — the kind of exterior damage homeowners call about'
+  : 'Exterior damage on a home — the kind of damage homeowners call about';
+const heroCaptionFallback = isSiding
+  ? 'Photo: damaged siding (hero image shows peeling painted wood siding, captioned as damaged siding, not vinyl)'
+  : 'Photo: exterior damage (hero image shows peeling painted wood siding, captioned as exterior damage, not the service shown)';
+const jsonld = buildGraph({
+  origin, url, title: metaTitle, description: metaDescription,
+  faqs: service.faqs, services: [{ name: service.name, desc: service.description }],
+  breadcrumbs: [
+    { name: 'Services', url: new URL('/services/', origin).href },
+    { name: service.name },
+  ],
+  service: { name: service.name, description: service.description, url },
+  includeHowTo: false,
+});
+---
+<BaseLayout title={metaTitle} description={metaDescription} image={service.image ?? undefined} jsonld={jsonld}>
+<Header />
+<Breadcrumbs items={[
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+  { name: service.name },
+]} />
+<Hero
+  title={service.title}
+  sub={service.description}
+  image={service.image ?? '/images/Vinyl_repair_services__Header.webp'}
+  imageAlt={service.imageAlt || heroAltFallback}
+  caption={service.image ? service.name : heroCaptionFallback}
+  primaryCtaLabel={`Call ${CONTACT.phoneDisplay}`}
+  primaryCtaHref={`tel:${CONTACT.phoneTel}`}
+  secondaryCtaLabel="Browse all services"
+  secondaryCtaHref="/services/"
+/>
+<main id="main">
+<section class="sec"><div class="wrap">
+  <div class="answer-box"><strong>Direct answer:</strong> {service.answer}</div>
+  {service.image && (
+    <figure class="page-hero-img"><img src={service.image} alt={service.imageAlt} width={service.imageWidth} height={service.imageHeight} loading="lazy" decoding="async" /></figure>
+  )}
+  <div class="price-note"><strong>Cost:</strong> {service.priceNote}</div>
+
+  <SectionHeading kicker="The problems we fix" heading={`What goes wrong — ${service.name}`} />
+  <ul class="tight">
+    {service.problems.map((p: string) => <li>{p}</li>)}
+  </ul>
+
+  <SectionHeading kicker="Materials & options" heading="What the job is made of" />
+  <ul class="tight">
+    {service.materials.map((m: string) => <li>{m}</li>)}
+  </ul>
+
+  <SectionHeading kicker="Our process" heading="How the job runs — 6 steps" />
+  <div class="steps" id="process">
+    {service.process.map((st: any) => (
+      <div class="step"><div class="n"></div><div><h3>{st.name}</h3><p>{st.body}</p></div></div>
+    ))}
+  </div>
+
+  <SectionHeading kicker="Why homeowners call us first" heading="Why this service, why us" />
+  <ul class="tight">
+    {service.benefits.map((b: string) => <li>{b}</li>)}
+  </ul>
+
+  <SectionHeading kicker="Frequently asked questions" heading={`${service.name} — straight answers`} />
+  <FaqAccordion faqs={service.faqs} />
+
+  {service.outbound && (
+    <>
+      <SectionHeading kicker="Worth a read" heading="A useful page from outside this site" />
+      <p class="lede">{service.outbound.note} <a href={service.outbound.url} target="_blank" rel="noopener">{service.outbound.label}</a></p>
+    </>
+  )}
+
+  <SectionHeading kicker="Related services" heading="Related services" />
+  <div class="svc-grid">
+    {related.map((r: any, i: number) => (
+      <ServiceCard name={r.name} desc={r.description} href={serviceUrl(r.slug)} index={i} />
+    ))}
+  </div>
+
+  <SectionHeading kicker="Where we work" heading={`Get ${service.name} in these cities`} />
+  <p class="lede">This service is available in 1,154 cities with dedicated pages, and across all 1,155 cities in 8 states — Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado and Texas. Two of the top cities in each state:</p>
+  {whereByState.map((g) => (
+    <p><strong>{g.state}:</strong> {g.cities.map((c, i) => (<><a href={`/service-areas/${c.Slug}/`}>{c.City}, {c.State}</a>{i < g.cities.length - 1 ? ' · ' : ''}</>))}</p>
+  ))}
+  <p><a href="/service-areas/">See all 1,155 cities →</a></p>
+
+  <SectionHeading kicker="Get started" heading="Call to book your inspection" />
+  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the city, the problem, and whether there is an HOA or inspection deadline. {isSiding ? 'Your price is fixed after an opened-wall inspection, in writing — never from a photo.' : 'Your price is fixed after inspection, in writing — never from a photo.'}</p>
+  <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
+</div></section>
+</main>
+<CtaBand heading={isSiding ? 'One cracked panel is a small job — this winter, it becomes a wall' : 'Not sure what it needs? Start with an inspection.'} text={isSiding ? 'Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you.' : 'Call to book your inspection. The scope is decided in writing after inspection — never from a photo.'} />
+<Footer />
+</BaseLayout>
