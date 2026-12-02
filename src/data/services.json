@@ -22,5 +22,25 @@
  {
   "name": "HOA Violation &amp; Pre-Sale Inspection Repair",
   "desc": "HOA cure-letter repairs matched to your approved profile and color, with photo documentation for the association — and fast, inspector-list repairs (cracked, warped, or missing panels, rotted trim, failed caulk and flashing) that keep a sale closing on time."
+ },
+ {
+  "name": "Replacement Windows",
+  "desc": "Energy Star rated windows with Low-E Argon gas-filled glass, measured and fitted to the opening — one window at a time or the whole house, flashed and sealed."
+ },
+ {
+  "name": "Replacement Doors",
+  "desc": "Entry, storm and patio doors, measured and fitted to the opening, hung square, weatherstripped and sealed."
+ },
+ {
+  "name": "Roofing",
+  "desc": "Roof repair and replacement with flashing, underlayment and venting done as part of the job — repair when repair is enough, replacement when the deck has failed."
+ },
+ {
+  "name": "Seamless Gutters",
+  "desc": "One continuous gutter run formed on site, hung with the right fall, with downspouts placed to move water away from the wall."
+ },
+ {
+  "name": "Remodeling &amp; Home Improvements",
+  "desc": "Exterior remodeling — siding, windows, doors, trim and roofing scoped together as one job, by one crew, priced in writing after inspection."
  }
 ]
