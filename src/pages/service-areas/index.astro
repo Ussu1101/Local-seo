@@ -12,8 +12,8 @@ import {
 import { buildGraph } from '../../lib/schema';
 import { cityUrl, stateUrl } from '../../lib/urls';
 
-const title = 'Service Areas — Vinyl Siding Repair in 1,155 Cities Across 8 States';
-const description = 'Vinyl siding repair and partial replacement in 1,155 cities across 8 states — Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado and Texas — covering 1,347 ZIP codes.';
+const title = 'Service Areas — Vinyl Siding Repair in 1,161 Cities Across 9 States';
+const description = 'Vinyl siding repair and partial replacement in 1,161 cities across 9 states — Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado, Texas and Oklahoma — covering 1,434 ZIP codes.';
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/service-areas/', origin).href;
 const built = new Set(BUILT_CITY_SLUGS);
@@ -43,11 +43,11 @@ const miCounties = miByCounty();
 <main id="main">
 <section class="sec"><div class="wrap">
   <p class="kicker">Where we work</p>
-  <h1>Service Areas — Vinyl Siding Repair in 1,155 Cities Across 8 States</h1>
-  <p class="lede">Vinyl siding repair and partial replacement across 8 states: 1,155 cities, 1,347 ZIP codes. Siding payout range $108.50–$141.50.</p>
-  <div class="answer-box"><strong>Direct answer:</strong> Yes — we serve all 1,155 cities listed below, in Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19) and Texas (9). 1,154 of them have their own dedicated pages — every city except USAF Academy, Colorado, a federal military base with no private homeowner market (its address redirects to the Colorado hub). The Rochester Hills area page is an additional page built from Rochester data.</div>
+  <h1>Service Areas — Vinyl Siding Repair in 1,161 Cities Across 9 States</h1>
+  <p class="lede">Vinyl siding repair and partial replacement across 9 states: 1,161 cities, 1,434 ZIP codes. Siding payout range $108.50–$141.50 across the 8 LeadSmart states — no payout coverage in Oklahoma.</p>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — we serve all 1,161 cities listed below, in Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19), Texas (9) and Oklahoma (6). 1,160 of them have their own dedicated pages — every city except USAF Academy, Colorado, a federal military base with no private homeowner market (its address redirects to the Colorado hub). The Rochester Hills area page is an additional page built from Rochester data.</div>
 
-  <SectionHeading kicker="8 states" heading="Browse by state" />
+  <SectionHeading kicker="9 states" heading="Browse by state" />
   <div class="citylist">
     {STATES.map((s) => <a href={stateUrl(s.slug)}>{s.name} — {s.cities} cities</a>)}
   </div>
@@ -62,7 +62,7 @@ const miCounties = miByCounty();
     return (
       <>
         <SectionHeading kicker={state.name} heading={`${state.name} — ${state.cities} cities`} />
-        <p class="lede">{state.cities} cities · {state.zips} ZIP codes · Siding payout {fmt(state.payoutMin)}–{fmt(state.payoutMax)} · <a href={stateUrl(state.slug)}>Vinyl siding repair in {state.name} →</a></p>
+        <p class="lede">{state.cities} cities · {state.zips} ZIP codes · {state.payoutMax > 0 ? `Siding payout ${fmt(state.payoutMin)}–${fmt(state.payoutMax)}` : 'No siding payout coverage'} · <a href={stateUrl(state.slug)}>Vinyl siding repair in {state.name} →</a></p>
         <p><strong>Top cities with dedicated pages:</strong></p>
         <div class="citylist">
           {topTen.map((t) => <a href={cityUrl(t.slug)}>{t.display}</a>)}
@@ -87,7 +87,7 @@ const miCounties = miByCounty();
             {remaining.map((c) => (
               <article class="card">
                 <h3>{c.Slug === 'usaf-academy-co' ? displayAllCity(c) : <a href={cityUrl(c.Slug)}>{displayAllCity(c)}</a>}</h3>
-                <p>ZIPs: {c.ZipsList.join(', ')} · Payout: {fmt(c.PayoutMax)}</p>
+                <p>ZIPs: {c.ZipsList.join(', ')}{c.PayoutMax > 0 ? ` · Payout: ${fmt(c.PayoutMax)}` : ''}</p>
                 <p>{c.Slug === 'usaf-academy-co'
                   ? 'No dedicated page — the U.S. Air Force Academy is a federal military base with no private homeowner market.'
                   : <a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a>}</p>
