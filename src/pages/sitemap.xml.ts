@@ -6,7 +6,7 @@ import { COMBO_PAGES_ENABLED } from '../data/site';
 import { stateUrl } from '../lib/urls';
 
 // Every route the build actually produces. thank-you and 404 are NOT listed.
-// Built city pages: all 1,155 city-page URLs (1,154 listed cities + the
+// Built city pages: all 1,161 city-page URLs (1,160 listed cities + the
 // Rochester Hills folded area page). BUILT_CITY_SLUGS is the source of truth;
 // combo pages stay MI first-10 only.
 const paths = ['/', '/services/', '/service-areas/', '/blog/', '/about/', '/contact/', '/privacy-policy/'];
