@@ -55,7 +55,6 @@ const jsonld = buildGraph({
   <div class="city-facts">
     <span>Texas cities: {state.cities}</span>
     <span>ZIP codes: {state.zips}</span>
-    <span>Siding payout: {fmt(state.payoutMin)}–{fmt(state.payoutMax)}</span>
     <span>City pages built: {builtCitiesByState(state.code).length} of {state.cities}</span>
   </div>
   <p class="lede">Vinyl Siding Repair &amp; Partial Replacement — repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. No Google Business Profile; phone-only booking.</p>
@@ -65,7 +64,7 @@ const jsonld = buildGraph({
     {topTen.map((t) => (
       <article class="card">
         <h3><a href={cityUrl(t.slug)}>{t.display}</a></h3>
-        <p>ZIPs: {t.record.ZipsList.join(', ')} · Payout: {fmt(t.record.PayoutMax)} · Population (2020): {t.pop}</p>
+        <p>ZIPs: {t.record.ZipsList.join(', ')} · Population (2020): {t.pop}</p>
         <p><a class="go" href={cityUrl(t.slug)}>Vinyl siding repair in {t.display} →</a></p>
       </article>
     ))}
@@ -81,7 +80,7 @@ const jsonld = buildGraph({
       return (
         <article class="card">
           <h3>{isBuilt ? <a href={cityUrl(c.Slug)}>{displayAllCity(c)}</a> : displayAllCity(c)}</h3>
-          <p>ZIPs: {c.ZipsList.join(', ')} · Payout: {fmt(c.PayoutMax)}{state.code === 'MI' ? ` · ${countyLabel(normalizeCounty(c.County))}` : ''}</p>
+          <p>ZIPs: {c.ZipsList.join(', ')}{state.code === 'MI' ? ` · ${countyLabel(normalizeCounty(c.County))}` : ''}</p>
           <p>{isBuilt
             ? <a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a>
             : 'No dedicated page.'}</p>

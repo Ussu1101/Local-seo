@@ -170,7 +170,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
   <h1>{miH1}</h1>
   <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {miCity} can usually be repaired or partially replaced without re-siding the whole house. We fix the damaged panels, match your profile, exposure and fade, check the sheathing and house wrap behind them for wood rot, and stop at a natural break — a corner, not the middle of your wall.</div>
   {miPhoto && (
-    <figure class="page-hero-img"><img src={miPhoto.src} alt={miPhoto.alt} width={miPhoto.width} height={miPhoto.height} loading="lazy" decoding="async" /><figcaption>Example photo from the owner's supplied set — not a job in {miCity}. The repair process is the same in every city.</figcaption></figure>
+    <figure class="page-hero-img"><img src={miPhoto.src} alt={miPhoto.alt} width={miPhoto.width} height={miPhoto.height} loading="lazy" decoding="async" /></figure>
   )}
   <div class="city-facts">
     <span>ZIPs: {cityZips(c).join(', ')}</span>
@@ -216,14 +216,13 @@ const jsonld = isMI ? miJsonld : allJsonld;
   <h1>{allH1}</h1>
   <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {allDisplay} can usually be repaired or partially replaced without re-siding the whole house. We fix the damaged panels, match your profile, exposure and fade, check the sheathing and house wrap behind them for wood rot, and stop at a natural break — a corner, not the middle of your wall.</div>
   {allPhoto && (
-    <figure class="page-hero-img"><img src={allPhoto.src} alt={allPhoto.alt} width={allPhoto.width} height={allPhoto.height} loading="lazy" decoding="async" /><figcaption>Example photo from the owner's supplied set — not a job in {allDisplay}. The repair process is the same in every city.</figcaption></figure>
+    <figure class="page-hero-img"><img src={allPhoto.src} alt={allPhoto.alt} width={allPhoto.width} height={allPhoto.height} loading="lazy" decoding="async" /></figure>
   )}
   <div class="city-facts">
     <span>ZIPs: {allZips.join(', ')}</span>
     <span>{allState}</span>
     {allStateCode === 'MI' && allCity.County && !/^NOT AVAILABLE/i.test(allCity.County) ? <span>{countyLabel(normalizeCounty(allCity.County))}</span> : null}
     <span>Population (2020): {allPop}</span>
-    {allCity.PayoutMax > 0 && <span>Siding payout: ${allCity.PayoutMax.toFixed(2)}</span>}
   </div>
   {housingBits.length ? (
     <p class="lede">Vinyl siding repair is repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. {housingBits.join(' ')}</p>
