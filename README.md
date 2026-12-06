@@ -1,9 +1,10 @@
 # Michigan Vinyl Siding Repair & Partial Replacement
 
-Repair-first vinyl siding repair in Michigan: cracked, warped and loose panels,
+Repair-first vinyl siding repair: cracked, warped and loose panels,
 partial replacement, panel matching for faded and discontinued profiles, and wood
-rot restoration behind the siding — across 110 Michigan cities in 7 counties
-(Oakland, Macomb, Washtenaw, Wayne, Livingston, Monroe, Lenawee).
+rot restoration behind the siding — across 1,161 cities in 9 states
+(Michigan, Pennsylvania, Maryland, Virginia, Ohio, Florida, Colorado, Texas,
+Oklahoma). Michigan's first 10 cities are the rich branch.
 
 LeadSmart rank-and-rent site (leads sold per call/lead, not a contractor's own
 jobs). No Google Business Profile. Ranking comes from content, structure and
@@ -24,25 +25,25 @@ npm run verify     # build + placeholder scan + SEO audit (see below)
 npm run generate-llms   # rebuild public/llms.txt from the data files
 ```
 
-## Pages (93 built HTML files)
+## Pages (1,315 built HTML files)
 
 | Route | Count | Notes |
 |---|---|---|
 | `/` | 1 | Homepage — title, description, H1, all 64 headings and all copy preserved verbatim from the original build |
-| `/services/` | 1 | All 17 services grouped by Siding / Roofing / Exterior |
-| `/services/<slug>/` | 17 | Per-service pages from `src/data/services-full.json` — incl. `panel-color-matching` and `wood-rot-sheathing-repair`, added 28 Nov 2026 |
-| `/service-areas/` | 1 | All 110 cities grouped by county |
-| `/service-areas/<city>/` | 10 | First-10 cities only (see below) |
-| `/service-areas/<city>/<service>/` | 60 | First-10 cities × 6 siding pillar services, gated by `COMBO_PAGES_ENABLED` |
+| `/services/` | 1 | All 12 services grouped by Siding / Roofing / Exterior |
+| `/services/<slug>/` | 12 | Per-service pages from `src/data/services-full.json` — 7 original (incl. `panel-color-matching` and `wood-rot-sheathing-repair`, added 28 Nov 2026) + replacement windows, replacement doors, roofing, seamless gutters, remodeling (added 2 Dec 2026) |
+| `/service-areas/` | 1 | All 1,161 cities grouped by state |
+| `/service-areas/<city>/` | 1,161 | One page per city (see below) |
+| `/service-areas/<city>/<service>/` | 120 | First-10 Michigan cities × 12 services, gated by `COMBO_PAGES_ENABLED` |
 | `/about/` | 1 | About (honest, no invented history/years) |
 | `/contact/`, `/privacy-policy/` | 2 | Contact (phone only, no form, no email) and privacy policy (no data collected on the site) — added 28 Nov 2026 |
 | `/404/` | 1 | Noindex, excluded from the sitemap |
 
-**The remaining 100 cities are data-ready, not built.** All 110 cities live in
-`src/data/cities.json` with ZIPs, county, payout, population, top issues and
-neighbourhoods. Only the first 10 have dedicated pages today, deliberately, to
-avoid publishing 100 thin city pages before their local content is ready. They
-roll out in waves from the same data file.
+**All 1,161 cities are built and live** since the 28 Nov 2026 all-city build
+and the 2 Dec 2026 expansion. City data lives in `src/data/cities-all.json`
+with ZIPs, county, payout, population, top issues and neighbourhoods. The
+first 10 Michigan cities also have per-service combo pages (see the table
+above).
 
 **Rochester Hills has no record in `cities.json`** — only Rochester (Oakland,
 ZIPs 48306/48307/48309, $141.50, pop 13,031). The Rochester Hills area page is
@@ -54,15 +55,28 @@ population is published as NOT AVAILABLE — never invented.
 the data; code normalises it to "Washtenaw" so schema never says
 "Washtenaw County County".
 
+## Blog
+
+`/blog/` hub + 5 posts live (2–6 Dec 2026), one post per day, from
+`src/data/blog-posts.json`:
+
+- 5 Vinyl Siding Problems We Fix Most — and How to Spot Them (live 2 Dec)
+- Why Vinyl Siding Warps in Michigan Winter — and When It Can Be Saved (live 3 Dec)
+- Why Vinyl Siding Panels Come Loose in Wind — and When to Re-Lock Them (live 4 Dec)
+- Will the New Panel Match? Matching Faded and Discontinued Vinyl Siding (live 5 Dec)
+- Fogged Windows? That Is a Window Problem, Not a Siding One (live 5 Dec, dated 6 Dec)
+
+Post #6 (wood rot) is drafted for 7 Dec 2026.
+
 ## Config — everything that changes at launch (`src/data/site.ts`)
 
 | Flag / value | Current | What to do |
 |---|---|---|
-| `astro.config.mjs` `site:` | `https://michigan-vinyl-siding-repair.example.com` | **Placeholder domain — do NOT invent a domain.** Replace with the real custom domain when it is pointed at Netlify. Canonicals, OG, sitemap and schema all follow it. |
+| `astro.config.mjs` `site:` | `https://streetswindowsandsiding.com` | **Live domain since 2 Dec 2026.** Canonicals, OG, sitemap and schema all follow it. |
 | `CONTACT.phoneDisplay` / `phoneTel` | `(888) 555-0147` | **Temporary, owner-instructed fill.** Replace with the real number, then set `CONTACT_CONFIRMED = true`. |
 | `CONTACT.address` | `12480 Hall Road, Suite 210, Sterling Heights, MI 48313` | **Temporary random address, owner-instructed.** Replace with the real address before launch — a random address could belong to a real person/business. |
 | `CONTACT_CONFIRMED` | `false` | While false, phone/address never appear in JSON-LD. Set true only when the real number/address are final and verifiable. |
-| `COMBO_PAGES_ENABLED` | `true` | Builds the 60 combo pages (10 cities × 6 siding pillars). Set false to stop building them entirely. Do not generate the full 110 × 15 cross-product — thin-page risk. |
+| `COMBO_PAGES_ENABLED` | `true` | Builds the 120 combo pages (10 cities × 12 services). Set false to stop building them entirely. Do not generate the full 1,161 × 12 cross-product — thin-page risk. |
 
 ## Forms — removed (28 Nov 2026)
 
@@ -130,9 +144,9 @@ from a competitor.
   FAQPage **only where the page visibly shows those FAQs**, HowTo (homepage
   6-step process). `<` escaped as `\u003c`. **No Review/AggregateRating
   anywhere** — no reviews exist on the site.
-- `areaServed` is built from `cities.json` (all 110 cities + 7 counties, with
-  the Ann Arbor county fix).
-- Hand-written `sitemap.xml.ts` (92 URLs) and `robots.txt.ts` (disallows
+- `areaServed` is built from `cities-all.json` (1,161 cities across 9 states,
+  with the Ann Arbor county fix).
+- Hand-written `sitemap.xml.ts` (1,314 URLs) and `robots.txt.ts` (disallows
   `/404/`). `public/llms.txt` is generated from the data
   (`npm run generate-llms`).
 
@@ -168,16 +182,17 @@ and `~/workspace/Local-seo_Reference_Repo5_Audit.md`.
   so in plain terms ("priced after inspection — no published Michigan figure
   for this service") and never invent a price, rating, warranty or year.
 - Services/FAQs/steps copy lives in `src/data/*.json` (verbatim from the
-  original page). City data lives in `src/data/cities.json` (110 cities).
+  original page). City data lives in `src/data/cities-all.json` (1,161 cities).
   Redesign notes: `docs/REDESIGN_NOTES.md`. (The old 1.3 MB `CLAUDE.md` handover was removed from this repo on 28 Nov 2026 on the owner's instruction — it confused the workflow. The local copy stays in the workspace only.)
 
 ## Remaining config (before launch)
 
-1. Real domain in `astro.config.mjs`.
+1. Real domain in `astro.config.mjs` — DONE, live since 2 Dec 2026 (`https://streetswindowsandsiding.com`).
 2. Real phone + address in `src/data/site.ts`, then `CONTACT_CONFIRMED = true`.
 3. Form endpoint (`FORM_ENDPOINT`) + a real test submission.
 4. Real reviews, real case studies with dated job photos, real project photos
    for roofing/exterior services (replace the placeholder slots).
 5. `SHOW_PLACEHOLDER_LABELS = false` once testimonials/case studies are real.
-6. No external credentials are needed for the build itself. Netlify site
-   creation and domain pointing are owner steps (no Netlify site exists yet).
+6. Live on Netlify since 2 Dec 2026 as `streetswindowsandsiding`
+   (https://streetswindowsandsiding.com), Netlify DNS since 3 Dec 2026.
+   No external credentials are needed for the build itself.
