@@ -40,7 +40,7 @@ const isSiding = service.category === 'Siding';
 const jsonld = buildGraph({
   origin, url, title, description,
   faqs: service.faqs,
-  cities: [{ City: c.City, County: c.County }],
+  cities: [{ City: city, County: c.County, State: c.State ?? 'MI' }],
   breadcrumbs: [
     { name: 'Service Areas', url: new URL('/service-areas/', origin).href },
     { name: city, url: new URL(cityUrl(entry.slug), origin).href },
@@ -83,7 +83,7 @@ const jsonld = buildGraph({
     {service.problems.map((p: string) => <li>{p}</li>)}
   </ul>
 
-  <SectionHeading kicker="Our process" heading="How the job runs — 6 steps" />
+  <SectionHeading kicker="The process" heading="How the job runs — 6 steps" />
   <div class="steps" id="process">
     {service.process.map((st: any) => (
       <div class="step"><div class="n"></div><div><h3>{st.name}</h3><p>{st.body}</p></div></div>

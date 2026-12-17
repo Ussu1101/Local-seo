@@ -1,5 +1,5 @@
 import { SITE, CONTACT, CONTACT_CONFIRMED, HERO_IMAGE } from '../data/site';
-import { STATES, BUILT_CITY_SLUGS, findAllCity, displayCity } from './cities';
+import { STATES } from './cities';
 
 const strip = (h: string) =>
   h
@@ -11,7 +11,7 @@ const strip = (h: string) =>
 type Faq = { q: string; a: string };
 type Step = { name: string; body: string };
 type Service = { name: string; desc: string };
-type City = { City: string; County: string };
+type City = { City: string; County: string; State?: string };
 
 export interface BreadcrumbItem {
   name: string;
@@ -59,22 +59,13 @@ export function buildGraph(opts: {
   const pageId = `${url}#webpage`;
   const heroUrl = origin + HERO_IMAGE;
 
-  /** Site-wide service area: the 9 states + the built city pages ("City, ST").
-   *  Rochester Hills has no cities-all.json record of its own — its page is
-   *  built from the Rochester record (folded ZIPs), so it maps to that record
-   *  and still renders as "Rochester Hills, MI". */
-  const builtCityArea = (slug: string): Record<string, unknown> | null => {
-    if (slug === 'rochester-hills') {
-      const c = findAllCity('rochester');
-      return c ? { '@type': 'City', name: `Rochester Hills, ${c.State}` } : null;
-    }
-    const c = findAllCity(slug);
-    return c ? { '@type': 'City', name: `${displayCity(c.City)}, ${c.State}` } : null;
-  };
-  const areaServed: Record<string, unknown>[] = [
-    ...STATES.map((s) => ({ '@type': 'AdministrativeArea', name: s.name })),
-    ...BUILT_CITY_SLUGS.map(builtCityArea).filter((c): c is Record<string, unknown> => c !== null),
-  ];
+  /** Service area for this page only: a city/combo page lists its own city;
+   *  every other page (homepage, hubs, services) lists the 9 states.
+   *  Listing all 1,161 cities on every page bloated each HTML file by
+   *  ~49–566 KB of JSON-LD (audit 2026-12-17). */
+  const areaServed: Record<string, unknown>[] = cities.length === 1
+    ? [{ '@type': 'City', name: cities[0].State ? `${cities[0].City}, ${cities[0].State}` : cities[0].City }]
+    : STATES.map((s) => ({ '@type': 'AdministrativeArea', name: s.name }));
 
   const business: Record<string, unknown> = {
     '@type': ['HomeAndConstructionBusiness', 'LocalBusiness'],

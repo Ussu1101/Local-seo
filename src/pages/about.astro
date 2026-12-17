@@ -8,7 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { buildGraph } from '../lib/schema';
 
 const title = 'About — Vinyl Siding Repair & Partial Replacement';
-const description = 'About Vinyl Siding Repair: a repair-first siding company serving 1,161 cities across 9 states. No invented history, no fake credentials — what we do, how we work, and what is still to be confirmed.';
+const description = 'About this site: it connects callers with independent local siding providers for repair-first vinyl siding work across 1,161 cities in 9 states. The site is not the siding company itself.';
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/about/', origin).href;
 const jsonld = buildGraph({
@@ -22,12 +22,12 @@ const jsonld = buildGraph({
 <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'About' }]} />
 <main id="main">
 <section class="sec"><div class="wrap">
-  <p class="kicker">About us</p>
+  <p class="kicker">About this site</p>
   <h1>Repair-First Siding Help for Your Home</h1>
-  <div class="answer-box"><strong>Direct answer:</strong> We are a siding company that does the job most companies will not take: the few-panel repair. Cracked, warped and loose panels, partial replacement, panel matching for faded and discontinued profiles, and wood rot restoration behind the siding — across 1,161 cities in 9 states.</div>
-  <p class="lede">Most siding companies want the full replacement job. Most national guides only tell you how to do it yourself. We do the job in between — the few-panel repair, done properly, by a local crew.</p>
+  <div class="answer-box"><strong>Direct answer:</strong> This site connects callers with independent local siding providers. It is not the siding company itself, and it does not carry out the work. The focus is the job most companies will not take: the few-panel repair — cracked, warped and loose panels, partial replacement, panel matching for faded and discontinued profiles, and wood rot restoration behind the siding — across 1,161 cities in 9 states.</div>
+  <p class="lede">Most siding companies want the full replacement job. Most national guides only tell you how to do it yourself. This site covers the job in between — the few-panel repair — and connects you with an independent local siding provider who does that work.</p>
 
-  <SectionHeading kicker="What we do" heading="What we do" />
+  <SectionHeading kicker="What this site covers" heading="What this site covers" />
   <ul class="tight">
     <li><strong>Vinyl siding repair</strong> — cracked, warped and loose panels, panel by panel.</li>
     <li><strong>Partial replacement</strong> — one wall, one elevation, ending at an outside corner, not mid-wall.</li>
@@ -37,21 +37,14 @@ const jsonld = buildGraph({
     <li><strong>HOA and pre-sale inspection repair</strong> — matched to the approved profile, with photo documentation.</li>
   </ul>
 
-  <SectionHeading kicker="How we work" heading="How we work" />
-  <p>Every job runs the same six steps — inspect, match, open, repair the rot, replace, lock and check — with the measurements published on this site: nails centred in the slot every 12–16 inches, heads left a dime's width (1/16 inch) above the nailing fin, panel overlap 1 to 1¼ inches, expansion gaps of 1/4 inch (3/8 inch below 40°F). A 12-foot panel moves up to ½ inch between January and July, and a panel nailed tight has nowhere to go but wavy.</p>
-  <p>Your price is fixed after an opened-wall inspection, in writing — never from a photo. Dated before, during and after photos are taken on every job, and they are yours to keep.</p>
+  <SectionHeading kicker="How it works" heading="How it works" />
+  <p>Call the number on this site and describe your city and the problem. You are connected with an independent local siding provider, who inspects the wall, agrees the scope with you, and fixes the price in writing after inspection — never from a photo. The provider you speak to is the company that would carry out any work, so questions about scheduling, pricing and the job itself are answered by them directly.</p>
+  <p>A repair job typically runs the same six steps — inspect, match, open, repair the rot, replace, lock and check — with the measurements published on this site: nails centred in the slot every 12–16 inches, heads left a dime's width (1/16 inch) above the nailing fin, panel overlap 1 to 1¼ inches, expansion gaps of 1/4 inch (3/8 inch below 40°F). A 12-foot panel moves up to ½ inch between January and July, and a panel nailed tight has nowhere to go but wavy.</p>
 
-  <SectionHeading kicker="Honest limits" heading="What we do not claim" />
-  <p>This page makes no claims about founding years, license numbers, insurance, review ratings or project counts, because none of those have been confirmed and published yet. When they are confirmed and verifiable, they will be added here — and only then.</p>
-  <p><strong>Real jobs and reviews of this company are still pending from the owner.</strong> No testimonials or case studies are published yet — nothing on this site is presented as a review or a job of this company. Case studies and reviews of this company's own work will be added only when the owner supplies confirmed jobs with dated job photos and verified reviews.</p>
-
-  <SectionHeading kicker="What the homepage shows" heading="What the homepage shows" />
-  <p>Until this company's own jobs are confirmed, the homepage shows the work itself — the services, the costs by scope, and a <a href="/#before-after">before-and-after comparison</a> using the owner's example photos, labelled as example photos of two different houses — not one job.</p>
-
-  <SectionHeading kicker="Where we work" heading="Where we work" />
+  <SectionHeading kicker="Where coverage runs" heading="Where coverage runs" />
   <p>1,161 cities across Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado, Texas and Oklahoma — <a href="/service-areas/">see all service areas</a>. The first 10 Michigan cities have dedicated pages, and so do the top cities in the other eight states.</p>
 </div></section>
 </main>
-<CtaBand heading="Tell us about your wall" text="Cracked, warped or loose panels — or rot behind the siding. Call for a repair-first inspection." />
+<CtaBand heading="Tell us about your wall" text="Cracked, warped or loose panels — or rot behind the siding. Call to be connected with an independent local siding provider." />
 <Footer />
 </BaseLayout>

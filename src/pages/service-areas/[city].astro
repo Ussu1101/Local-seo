@@ -53,7 +53,7 @@ const miFaqs = [
   },
   {
     q: `How much does vinyl siding repair cost in ${miCity}, Michigan?`,
-    a: `Single panel: $150–$300. Small section of 3–5 panels: $400–$800. Corner trim / J-channel: $300–$600. Rotted sheathing adds $200–$400 per 4×8 sheet (typical rot job $800–$2,500). Your fixed price comes after inspection.`,
+    a: `It depends on how many panels are damaged, whether trim has to come off, and whether the sheathing behind the siding is sound. Your fixed price comes after inspection, in writing — never from a photo.`,
   },
   {
     q: `What siding problems are most common in ${miCity}?`,
@@ -63,7 +63,7 @@ const miFaqs = [
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const miJsonld = c ? buildGraph({
   origin, url: miUrl, title: miTitle, description: miDescription, faqs: miFaqs,
-  cities: [{ City: c.City, County: c.County }],
+  cities: [{ City: miCity, County: c.County, State: c.State ?? 'MI' }],
   breadcrumbs: [
     { name: 'Service Areas', url: new URL('/service-areas/', origin).href },
     { name: miCity },
@@ -110,7 +110,6 @@ if (research?.pre1940Pct !== undefined && research?.pre1940Pct !== null) housing
 if (research?.pre1960Pct !== undefined && research?.pre1960Pct !== null) housingBits.push(`${research.pre1960Pct}% were built before 1960.`);
 if (research?.freezeThawDays !== undefined && research?.freezeThawDays !== null) housingBits.push(`Freeze-thaw runs ${research.freezeThawDays} days/yr.`);
 if (research?.hailDays !== undefined && research?.hailDays !== null) housingBits.push(`${research.hailDays} hail days since 2006.`);
-if (research?.labourRateHr !== undefined && research?.labourRateHr !== null) housingBits.push(`Carpenter labour median $${research.labourRateHr.toFixed(2)}/hr.`);
 const cityNotes: string[] = research?.notes ?? [];
 const allFaqs = [
   {
@@ -121,7 +120,7 @@ const allFaqs = [
     q: `How much does vinyl siding repair cost in ${allDisplay}, ${allState}?`,
     a: stateResearch?.pricesShort
       ? `${stateResearch.pricesShort} Your fixed price comes after inspection.`
-      : `Single panel: $150–$300. Small section of 3–5 panels: $400–$800. Corner trim / J-channel: $300–$600. Rotted sheathing adds $200–$400 per 4×8 sheet (typical rot job $800–$2,500). These are Southeast Michigan figures — not ${allState} prices; your fixed price comes after inspection.`,
+      : `It depends on how many panels are damaged, whether trim has to come off, and whether the sheathing behind the siding is sound. Your fixed price comes after inspection, in writing — never from a photo.`,
   },
   {
     q: `What siding problems are most common in ${allDisplay}?`,
@@ -134,7 +133,7 @@ const allFaqs = [
 ];
 const allJsonld = allCity ? buildGraph({
   origin, url: allUrl, title: allTitle, description: allDescription, faqs: allFaqs,
-  cities: [],
+  cities: [{ City: allDisplay, County: allCity.County, State: allCity.State }],
   breadcrumbs: [
     { name: 'Service Areas', url: new URL('/service-areas/', origin).href },
     { name: allState, url: new URL(stateUrl(allState.toLowerCase()), origin).href },
@@ -181,7 +180,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
   {entry.foldedFrom && (
     <p class="note"><strong>About this page:</strong> Rochester Hills has no separate record in our 110-city data — the closest verified record is Rochester ({countyLabel(county)}, ZIPs {cityZips(c).join(', ')}). This page covers the Rochester Hills area using those folded ZIPs and the Rochester housing and issue research. Population for Rochester Hills itself is <strong>NOT AVAILABLE</strong> in our verified data, so no figure is published here — the 13,031 figure belongs to Rochester, not Rochester Hills.</p>
   )}
-  <p class="lede">Michigan has 10,140,459 residents, a median household income of $72,875, and a median home value of $231,600 — and a housing stock that explains our call log. In {miCity}, the siding problems we see most are the three below, drawn from the city's own housing research.</p>
+  <p class="lede">Michigan has 10,140,459 residents and an ageing housing stock. In {miCity}, the siding problems that come up most are the three below, drawn from the city's own housing research.</p>
 
   <SectionHeading kicker={`Top issues in ${miCity}`} heading={`The 3 siding problems we see most in ${miCity}`} />
   <ol class="tight">
