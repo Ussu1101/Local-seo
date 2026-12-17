@@ -78,7 +78,7 @@ const jsonld = buildGraph({
     {issues.map((i: string) => <li>{i}</li>)}
   </ol>
 
-  <SectionHeading kicker="The problems we fix" heading={`What goes wrong — ${service.name}`} />
+  <SectionHeading kicker="The problems local providers fix" heading={`What goes wrong — ${service.name}`} />
   <ul class="tight">
     {service.problems.map((p: string) => <li>{p}</li>)}
   </ul>
@@ -105,7 +105,7 @@ const jsonld = buildGraph({
   <p><a href={cityUrl(entry.slug)}>{isSiding ? `All siding services in ${city}` : `All services in ${city}`} →</a> · <a href={serviceUrl(service.slug)}>{service.name} in all 110 cities →</a></p>
 
   <SectionHeading kicker="Get started" heading={`Call to book your inspection in ${city}`} />
-  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the problem, and whether there is an HOA or inspection deadline. {isSiding ? 'Your price is fixed after an opened-wall inspection, in writing — never from a photo.' : 'Your price is fixed after inspection, in writing — never from a photo.'}</p>
+  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and give the problem, and whether there is an HOA or inspection deadline. {isSiding ? 'Your price is fixed after an opened-wall inspection, in writing — never from a photo.' : 'Your price is fixed after inspection, in writing — never from a photo.'}</p>
   <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div></section>
 </main>
