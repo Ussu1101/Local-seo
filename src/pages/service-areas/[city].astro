@@ -103,14 +103,14 @@ const miAllIssues = miRecord ? cityIssues(miRecord) : [];
 const displayProblems: string[] = stateProblems.length ? stateProblems : miAllIssues;
 const housingBits: string[] = [];
 if (research?.medianYearBuilt !== undefined && research?.medianYearBuilt !== null) {
-  housingBits.push(`The median home in ${allDisplay} was built in ${research.medianYearBuilt}${research.medianYearBuiltNote ? ` (${research.medianYearBuiltNote})` : ''}.`);
+  housingBits.push(`The median home in ${allDisplay} was built in ${research.medianYearBuilt}.`);
 }
 if (research?.pre1980Pct !== undefined && research?.pre1980Pct !== null) housingBits.push(`${research.pre1980Pct}% of homes were built before 1980.`);
 if (research?.pre1940Pct !== undefined && research?.pre1940Pct !== null) housingBits.push(`${research.pre1940Pct}% were built before 1940.`);
 if (research?.pre1960Pct !== undefined && research?.pre1960Pct !== null) housingBits.push(`${research.pre1960Pct}% were built before 1960.`);
 if (research?.freezeThawDays !== undefined && research?.freezeThawDays !== null) housingBits.push(`Freeze-thaw runs ${research.freezeThawDays} days/yr.`);
 if (research?.hailDays !== undefined && research?.hailDays !== null) housingBits.push(`${research.hailDays} hail days since 2006.`);
-const cityNotes: string[] = research?.notes ?? [];
+const cityNotes: string[] = []; // internal research notes are not published
 const allFaqs = [
   {
     q: `Can you replace just a few vinyl siding panels in ${allDisplay}, or do I need to re-side the whole house?`,
