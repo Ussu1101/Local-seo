@@ -405,9 +405,9 @@
     "name": "Wood Rot & Sheathing Restoration",
     "title": "Wood Rot & Sheathing Repair Behind Vinyl Siding",
     "category": "Siding",
-    "description": "Wood rot and sheathing restoration behind vinyl siding: open, inspect, replace rotted OSB sheathing per 4×8 sheet, patch house wrap, renew flashing, then close with matched panels. Worst in pre-1980 housing stock. Serving 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK).",
-    "answer": "Yes — rotted sheathing behind vinyl siding can be repaired without re-siding the whole house. We open the damaged run, cut out the rotted OSB, replace it per 4×8 sheet, patch the house wrap, renew the flashing, and close with matched panels. No new panel ever closes over soft wood, and a patch over rot would fail a buyer's inspection anyway.",
-    "priceNote": "Sheathing replacement is priced per 4×8 sheet, so the cost follows how much of the wall is rotted. Your fixed price comes after the wall is opened and inspected — you see exactly what the wall needed.",
+    "description": "Wood rot and sheathing restoration behind vinyl siding, explained: a local provider opens the damaged run, inspects the sheathing, replaces rotted OSB per 4×8 sheet, patches house wrap, renews flashing, then closes with matched panels. Worst in pre-1980 housing stock. This site connects homeowners in 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK) with independent local providers who carry out the work.",
+    "answer": "Yes — rotted sheathing behind vinyl siding can be repaired without re-siding the whole house. A local provider opens the damaged run, cuts out the rotted OSB, replaces it per 4×8 sheet, patches the house wrap, renews the flashing, and closes with matched panels. This site connects you with independent local providers; it does not carry out the work itself. No new panel ever closes over soft wood, and a patch over rot would fail a buyer's inspection anyway.",
+    "priceNote": "Scope follows how much of the wall is rotted, sheet by sheet. An independent local provider quotes the work after opening and inspecting the wall; this site does not set prices or carry out the work.",
     "image": "/images/vinyl_replace.webp",
     "imageAlt": "Worker installing a vinyl panel over an exposed wall with foam board and sheathing visible",
     "imageWidth": 1916,
@@ -419,7 +419,7 @@
       "A patch over rot — sealing rotted wood inside the wall. It fails the buyer's re-inspection and costs more the second time."
     ],
     "materials": [
-      "OSB sheathing — replaced per 4×8 sheet, priced per sheet so you see exactly what the wall needed.",
+      "OSB sheathing — replaced per 4×8 sheet by the local provider, so the scope follows exactly what the wall needed.",
       "House wrap and wrap tape — patched where the old wrap failed, before the wall closes.",
       "Flashing — renewed at windows, doors and hose bibs so water stops getting in at the same point.",
       "Matched panels — profile, exposure and fade matched to close over sound wood."
@@ -451,7 +451,7 @@
       }
     ],
     "benefits": [
-      "Rot priced per sheet — you see exactly how many 4×8 sheets the wall needed, not a lump sum.",
+      "Rot scoped sheet by sheet — the local provider shows exactly how many 4×8 sheets the wall needed before quoting the work.",
       "The cause is fixed, not just the rot — the water entry point is corrected so it does not come back.",
       "Dated opened-wall photos on every job — yours to keep, and the same set your buyer's inspector gets.",
       "Pre-sale ready — rot repaired properly passes a buyer's re-inspection instead of failing it."
@@ -463,7 +463,7 @@
       },
       {
         "q": "How much does wood rot repair behind siding cost?",
-        "a": "Sheathing replacement is priced per 4×8 sheet, so the cost follows how much of the wall is rotted. Your fixed price comes after the wall is opened — you see exactly what the wall needed."
+        "a": "It depends on how much of the wall is rotted, sheet by sheet. An independent local provider quotes the work after opening and inspecting the wall; this site connects you with providers and does not set prices or carry out the work."
       },
       {
         "q": "Can you just patch over the rot instead of replacing the sheathing?",
