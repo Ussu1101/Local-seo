@@ -175,10 +175,10 @@ const jsonld = isMI ? miJsonld : allJsonld;
     <span>ZIPs: {cityZips(c).join(', ')}</span>
     <span>{countyLabel(county)}</span>
     <span>Population (2020): {miPop}</span>
-    {entry.foldedFrom && <span>Area page built from {entry.foldedFrom} data — see note below</span>}
+    
   </div>
   {entry.foldedFrom && (
-    <p class="note"><strong>About this page:</strong> Rochester Hills has no separate record in our 110-city data — the closest verified record is Rochester ({countyLabel(county)}, ZIPs {cityZips(c).join(', ')}). This page covers the Rochester Hills area using those folded ZIPs and the Rochester housing and issue research. Population for Rochester Hills itself is <strong>NOT AVAILABLE</strong> in our verified data, so no figure is published here — the 13,031 figure belongs to Rochester, not Rochester Hills.</p>
+    <p class="note"><strong>About this page:</strong> Coverage includes the Rochester Hills area. Call with your ZIP to connect with an independent local provider. </p>
   )}
   <p class="lede">Michigan has 10,140,459 residents and an ageing housing stock. In {miCity}, the siding problems that come up most are the three below, drawn from the city's own housing research.</p>
 
@@ -191,7 +191,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
   {miNeighborhoods.length ? (
     <div class="citylist">{miNeighborhoods.map((n: string) => <span>{n}</span>)}</div>
   ) : (
-    <p>City-wide coverage in {miCity} — no verified named neighborhood list was published in our research for this city, so none is invented here.</p>
+    <p>City-wide coverage in {miCity} — call with your neighborhood and ZIP to connect with an independent local provider.</p>
   )}
 
   <SectionHeading kicker="Services in this city" heading={`Services in ${miCity}`} />
@@ -251,7 +251,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
     </>
   ) : (
     <>
-      <p>Generic service copy — the same three repair-first issues, not {allDisplay} research:</p>
+      <p>The same three repair-first issues come up most often:</p>
       <ol class="tight">
         <li>Cracked, warped and loose panels</li>
         <li>Faded and discontinued profiles that need matching</li>
@@ -276,7 +276,7 @@ const jsonld = isMI ? miJsonld : allJsonld;
   ) : null}
 
   <SectionHeading kicker="Coverage" heading={`Coverage in ${allDisplay}`} />
-  <p>City-wide coverage in {allDisplay}, {allState} — ZIPs {allZips.join(', ')}. No verified named neighborhood list was published in our research for this city, so none is invented here. See the <a href={stateUrl(allState.toLowerCase())}>{allState} hub</a> for every city we cover in the state.</p>
+  <p>City-wide coverage in {allDisplay}, {allState} — ZIPs {allZips.join(', ')}. Call with your neighborhood and ZIP to connect with an independent local provider. See the <a href={stateUrl(allState.toLowerCase())}>{allState} hub</a> for every city we cover in the state.</p>
 
   <SectionHeading kicker="Services in this city" heading={`Services in ${allDisplay}`} />
   <div class="svc-grid">
