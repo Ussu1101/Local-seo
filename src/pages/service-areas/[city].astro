@@ -10,7 +10,7 @@ import servicesFull from '../../data/services-full.json';
 import cityResearch from '../../data/city-research.json';
 import {
   FIRST_TEN, ALL_CITIES_ALL, BUILT_CITY_SLUGS, SIDING_PILLARS, normalizeCounty, countyLabel,
-  cityZips, cityNeighborhoods, cityIssues, populationLabel, findCityByName,
+  cityZips, cityNeighborhoods, cityIssues, populationLabel, findCityByName, cleanZips,
   displayAllCity, stateName,
 } from '../../lib/cities';
 import { CITY_PHOTOS, CONTACT } from '../../data/site';
@@ -37,9 +37,9 @@ const entry = (Astro.props as any).entry as (typeof FIRST_TEN)[number] | undefin
 const c = entry?.record;
 const county = c ? normalizeCounty(c.County) : '';
 const miCity = entry?.display ?? '';
-const miTitle = c ? `Vinyl Siding Repair in ${miCity}, MI | ${countyLabel(county)}` : '';
+const miTitle = c ? `Vinyl Siding Repair in ${miCity}, MI${countyLabel(county) ? ` | ${countyLabel(county)}` : ''}` : '';
 const miH1 = `Vinyl Siding Repair in ${miCity}, Michigan`;
-const miDescription = c ? shortDesc(`Vinyl siding repair and partial replacement in ${miCity}, MI (${countyLabel(county)}): cracked, warped and loose panels, panel matching for faded and discontinued profiles, wood rot behind siding. ZIPs ${cityZips(c).join(', ')}.`) : '';
+const miDescription = c ? shortDesc(`Vinyl siding repair and partial replacement in ${miCity}, MI${countyLabel(county) ? ` (${countyLabel(county)})` : ''}: cracked, warped and loose panels, panel matching for faded and discontinued profiles, wood rot behind siding. ZIPs ${cityZips(c).join(', ')}.`) : '';
 const miUrl = entry ? new URL(cityUrl(entry.slug), (Astro.site ?? new URL(Astro.url.origin)).origin).href : '';
 const miIssues = c ? cityIssues(c) : [];
 const miNeighborhoods = c ? cityNeighborhoods(c) : [];
@@ -53,11 +53,11 @@ const miFaqs = [
   },
   {
     q: `How much does vinyl siding repair cost in ${miCity}, Michigan?`,
-    a: `It depends on how many panels are damaged, whether trim has to come off, and whether the sheathing behind the siding is sound. Your fixed price comes after inspection, in writing — never from a photo.`,
+    a: `It depends on how many panels are damaged, whether trim has to come off, and whether the sheathing behind the siding is sound. The local provider you are connected with sets the price after inspection.`,
   },
   {
     q: `What siding problems are most common in ${miCity}?`,
-    a: miIssues[0] ? `${miIssues[0]} The other two issues we see most here: ${miIssues[1] ?? ''} ${miIssues[2] ?? ''}`.trim() : `Cracked, warped and loose panels from freeze-thaw, faded and discontinued profiles, and wood rot behind the siding.`,
+    a: miIssues[0] ? `${miIssues[0]} The other two common issues here: ${miIssues[1] ?? ''} ${miIssues[2] ?? ''}`.trim() : `Cracked, warped and loose panels from freeze-thaw, faded and discontinued profiles, and wood rot behind the siding.`,
   },
 ];
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
@@ -71,13 +71,13 @@ const miJsonld = c ? buildGraph({
   includeHowTo: false,
 }) : undefined;
 
-/* ---- Non-Michigan branch: generic template, no invented local research ---- */
+/* ---- Other-city branch ---- */
 const allCity = (Astro.props as any).allCity;
 const allDisplay = allCity ? displayAllCity(allCity) : '';
 const allStateCode: string = allCity?.State ?? '';
 const allState = allStateCode ? stateName(allStateCode) : '';
-const allZips: string[] = allCity ? allCity.ZipsList : [];
-const allPop = allCity ? populationLabel(allCity) : 'NOT AVAILABLE';
+const allZips: string[] = allCity ? cleanZips(allCity.ZipsList) : [];
+const allPop = allCity ? populationLabel(allCity) : '';
 const allTitle = allCity ? `Vinyl Siding Repair in ${allDisplay}, ${allState}` : '';
 const allH1 = allTitle;
 const allDescription = allCity ? shortDesc(`Vinyl siding repair and partial replacement in ${allDisplay}, ${allStateCode}: cracked, warped and loose panels, panel matching for faded and discontinued profiles, wood rot behind siding. ZIPs ${allZips.join(', ')}.`) : '';
@@ -88,16 +88,13 @@ const allUrl = allCity ? new URL(cityUrl(allCity.Slug), origin).href : '';
 const PHOTO_ROTATION = FIRST_TEN.map((e) => CITY_PHOTOS[e.slug]);
 const allPhotoIndex = allCity ? BUILT_CITY_SLUGS.indexOf(allCity.Slug) : 0;
 const allPhoto = PHOTO_ROTATION[((allPhotoIndex % PHOTO_ROTATION.length) + PHOTO_ROTATION.length) % PHOTO_ROTATION.length];
-/* ---- Researched unique data — state blocks + per-city housing age.
- *  Everything here comes from src/data/city-research.json; nothing is invented.
+/* ---- State blocks + per-city housing age from src/data/city-research.json.
  *  Cities with no housing-age figure simply render no housing block. */
 const research = allCity ? (cityResearch as any).cities?.[allCity.Slug] : undefined;
 const stateResearch = allStateCode ? (cityResearch as any).states?.[allStateCode] : undefined;
 const stateProblems: string[] = stateResearch?.problems ?? [];
-/* Michigan cities outside the first ten have their own top-3 issues in the
- * Michigan city data — use those instead of the generic copy. Neighborhoods
- * are NOT used here: the blueprint neighborhood names are user-supplied
- * unverified, so none are published on live pages. */
+/* Michigan cities outside the first ten use their own top-3 issues from the
+ * Michigan city data. */
 const miRecord = allStateCode === 'MI' && allCity ? findCityByName(allCity.City) : undefined;
 const miAllIssues = miRecord ? cityIssues(miRecord) : [];
 const displayProblems: string[] = stateProblems.length ? stateProblems : miAllIssues;
@@ -110,7 +107,6 @@ if (research?.pre1940Pct !== undefined && research?.pre1940Pct !== null) housing
 if (research?.pre1960Pct !== undefined && research?.pre1960Pct !== null) housingBits.push(`${research.pre1960Pct}% were built before 1960.`);
 if (research?.freezeThawDays !== undefined && research?.freezeThawDays !== null) housingBits.push(`Freeze-thaw runs ${research.freezeThawDays} days/yr.`);
 if (research?.hailDays !== undefined && research?.hailDays !== null) housingBits.push(`${research.hailDays} hail days since 2006.`);
-const cityNotes: string[] = []; // internal research notes are not published
 const allFaqs = [
   {
     q: `Can you replace just a few vinyl siding panels in ${allDisplay}, or do I need to re-side the whole house?`,
@@ -119,16 +115,16 @@ const allFaqs = [
   {
     q: `How much does vinyl siding repair cost in ${allDisplay}, ${allState}?`,
     a: stateResearch?.pricesShort
-      ? `${stateResearch.pricesShort} Your fixed price comes after inspection.`
-      : `It depends on how many panels are damaged, whether trim has to come off, and whether the sheathing behind the siding is sound. Your fixed price comes after inspection, in writing — never from a photo.`,
+      ? `${stateResearch.pricesShort} The local provider you are connected with sets the price after inspection.`
+      : `It depends on how many panels are damaged, whether trim has to come off, and whether the sheathing behind the siding is sound. The local provider you are connected with sets the price after inspection.`,
   },
   {
     q: `What siding problems are most common in ${allDisplay}?`,
     a: stateProblems.length
-      ? `The three problems we see most across ${allState} are: ${stateProblems.join('; ')}. These are state-level findings, not ${allDisplay}-only claims.${housingBits.length || cityNotes.length ? ` The city-specific facts for ${allDisplay} are the housing-age and local notes on this page.` : ''}`
+      ? `Common siding problems across ${allState} include: ${stateProblems.join('; ')}.`
       : miAllIssues.length
-        ? `The three problems we see most in ${allDisplay} are: ${miAllIssues.join('; ')}.`
-        : `The same three repair-first issues we see everywhere (generic service copy, not ${allDisplay} research): cracked, warped and loose panels; faded and discontinued profiles that need matching; and wood rot behind the siding. No city-specific issue research has been published for ${allDisplay} yet, so none is claimed here.`,
+        ? `Common siding problems in ${allDisplay} include: ${miAllIssues.join('; ')}.`
+        : `Common repair-first siding issues include cracked, warped and loose panels; faded and discontinued profiles that need matching; and wood rot behind the siding.`,
   },
 ];
 const allJsonld = allCity ? buildGraph({
@@ -165,33 +161,33 @@ const jsonld = isMI ? miJsonld : allJsonld;
 <main id="main">
 {isMI && c && entry ? (
 <section class="sec"><div class="wrap">
-  <p class="kicker">{countyLabel(county)}</p>
+  {countyLabel(county) ? <p class="kicker">{countyLabel(county)}</p> : null}
   <h1>{miH1}</h1>
-  <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {miCity} can usually be repaired or partially replaced without re-siding the whole house. A local provider fixes the damaged panels, matches your profile, exposure and fade, checks the sheathing and house wrap behind them for wood rot, and stop at a natural break — a corner, not the middle of your wall.</div>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {miCity} can usually be repaired or partially replaced without re-siding the whole house. A local provider fixes the damaged panels, matches your profile, exposure and fade, checks the sheathing and house wrap behind them for wood rot, and stops at a natural break — a corner, not the middle of your wall.</div>
   {miPhoto && (
     <figure class="page-hero-img"><img src={miPhoto.src} alt={miPhoto.alt} width={miPhoto.width} height={miPhoto.height} loading="lazy" decoding="async" /></figure>
   )}
   <div class="city-facts">
-    <span>ZIPs: {cityZips(c).join(', ')}</span>
-    <span>{countyLabel(county)}</span>
-    <span>Population (2020): {miPop}</span>
-    
+    {cityZips(c).length ? <span>ZIPs: {cityZips(c).join(', ')}</span> : null}
+    {countyLabel(county) ? <span>{countyLabel(county)}</span> : null}
+    {miPop ? <span>Population (2020): {miPop}</span> : null}
+
   </div>
   {entry.foldedFrom && (
-    <p class="note"><strong>About this page:</strong> Coverage includes the Rochester Hills area. Call with your ZIP to connect with an independent local provider. </p>
+    <p class="note">Call with your ZIP to connect with an independent local provider in the Rochester Hills area.</p>
   )}
-  <p class="lede">Michigan has 10,140,459 residents and an ageing housing stock. In {miCity}, the siding problems that come up most are the three below, drawn from the city's own housing research.</p>
+  <p class="lede">Michigan has 10,140,459 residents and an ageing housing stock. In {miCity}, the siding problems that come up most are the three below.</p>
 
-  <SectionHeading kicker={`Top issues in ${miCity}`} heading={`The 3 siding problems we see most in ${miCity}`} />
+  <SectionHeading kicker={`Top issues in ${miCity}`} heading={`The 3 most common siding problems in ${miCity}`} />
   <ol class="tight">
     {miIssues.map((i: string) => <li>{i}</li>)}
   </ol>
 
-  <SectionHeading kicker="Neighborhoods" heading={miNeighborhoods.length ? `Neighborhoods covered in ${miCity}` : `Coverage in ${miCity}`} />
+  <SectionHeading kicker="Neighborhoods" heading={miNeighborhoods.length ? `Neighborhoods in ${miCity}` : `Local providers in ${miCity}`} />
   {miNeighborhoods.length ? (
     <div class="citylist">{miNeighborhoods.map((n: string) => <span>{n}</span>)}</div>
   ) : (
-    <p>City-wide coverage in {miCity} — call with your neighborhood and ZIP to connect with an independent local provider.</p>
+    <p>Call with your neighborhood and ZIP to connect with an independent local provider in {miCity}.</p>
   )}
 
   <SectionHeading kicker="Services in this city" heading={`Services in ${miCity}`} />
@@ -204,8 +200,8 @@ const jsonld = isMI ? miJsonld : allJsonld;
   <SectionHeading kicker="Frequently asked questions" heading={`${miCity} — straight answers`} />
   <FaqAccordion faqs={miFaqs} />
 
-  <SectionHeading kicker="Get started" heading={`Call to book your inspection in ${miCity}`} />
-  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and give the problem, and whether there is an HOA or inspection deadline. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
+  <SectionHeading kicker="Get started" heading={`Connect with a local provider in ${miCity}`} />
+  <p class="lede">Call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> to connect with an independent local provider. Share the problem, and whether there is an HOA or inspection deadline. The provider you are connected with sets the price after inspection.</p>
   <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div></section>
 ) : null}
@@ -213,38 +209,29 @@ const jsonld = isMI ? miJsonld : allJsonld;
 <section class="sec"><div class="wrap">
   <p class="kicker">{allState}</p>
   <h1>{allH1}</h1>
-  <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {allDisplay} can usually be repaired or partially replaced without re-siding the whole house. A local provider fixes the damaged panels, matches your profile, exposure and fade, checks the sheathing and house wrap behind them for wood rot, and stop at a natural break — a corner, not the middle of your wall.</div>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — cracked, warped and loose vinyl siding panels in {allDisplay} can usually be repaired or partially replaced without re-siding the whole house. A local provider fixes the damaged panels, matches your profile, exposure and fade, checks the sheathing and house wrap behind them for wood rot, and stops at a natural break — a corner, not the middle of your wall.</div>
   {allPhoto && (
     <figure class="page-hero-img"><img src={allPhoto.src} alt={allPhoto.alt} width={allPhoto.width} height={allPhoto.height} loading="lazy" decoding="async" /></figure>
   )}
   <div class="city-facts">
-    <span>ZIPs: {allZips.join(', ')}</span>
+    {allZips.length ? <span>ZIPs: {allZips.join(', ')}</span> : null}
     <span>{allState}</span>
-    {allStateCode === 'MI' && allCity.County && !/^NOT AVAILABLE/i.test(allCity.County) ? <span>{countyLabel(normalizeCounty(allCity.County))}</span> : null}
-    <span>Population (2020): {allPop}</span>
+    {allStateCode === 'MI' && countyLabel(allCity.County) ? <span>{countyLabel(allCity.County)}</span> : null}
+    {allPop ? <span>Population (2020): {allPop}</span> : null}
   </div>
-  {housingBits.length ? (
-    <p class="lede">Vinyl siding repair is repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. {housingBits.join(' ')}</p>
-  ) : (
-    <p class="lede">Vinyl siding repair is repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. No city-specific housing research has been published for {allDisplay} yet — local housing age and neighborhood lists for this city are NOT AVAILABLE in our verified data, so none are claimed here.</p>
-  )}
+  <p class="lede">Vinyl siding repair is repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired.{housingBits.length ? ` ${housingBits.join(' ')}` : ''}</p>
 
-  {housingBits.length || cityNotes.length ? (
+  {housingBits.length ? (
     <>
       <SectionHeading kicker={`Housing age in ${allDisplay}`} heading={`Why ${allDisplay}'s housing stock drives its siding problems`} />
-      {housingBits.length ? <p>{housingBits.join(' ')}</p> : null}
-      {cityNotes.length ? (
-        <ul class="tight">
-          {cityNotes.map((n: string) => <li>{n}</li>)}
-        </ul>
-      ) : null}
+      <p>{housingBits.join(' ')}</p>
     </>
   ) : null}
 
-  <SectionHeading kicker={`Top issues in ${allDisplay}`} heading={`The 3 siding problems we see most in ${allDisplay}`} />
+  <SectionHeading kicker={`Top issues in ${allDisplay}`} heading={`The 3 most common siding problems in ${allDisplay}`} />
   {displayProblems.length ? (
     <>
-      <p>{stateProblems.length ? `State-level findings — the same three problems shape repair work across ${allState}, not ${allDisplay} alone:` : `The three problems we see most in ${allDisplay}, from the city's own research:`}</p>
+      <p>{stateProblems.length ? `Common problems across ${allState} include:` : `Common problems in ${allDisplay} include:`}</p>
       <ol class="tight">
         {displayProblems.map((p: string) => <li>{p}</li>)}
       </ol>
@@ -268,15 +255,15 @@ const jsonld = isMI ? miJsonld : allJsonld;
 
       <SectionHeading kicker={`Repair prices in ${allState}`} heading={`What siding repair costs in ${allState}`} />
       <p>{stateResearch.prices}</p>
-      <p>Your fixed price comes after an opened-wall inspection, in writing — never from a photo.</p>
+      <p>The local provider you are connected with sets the price after inspection.</p>
 
       <SectionHeading kicker={`HOAs in ${allState}`} heading={`HOAs and siding repair in ${allState}`} />
       <p>{stateResearch.hoa}</p>
     </>
   ) : null}
 
-  <SectionHeading kicker="Coverage" heading={`Coverage in ${allDisplay}`} />
-  <p>City-wide coverage in {allDisplay}, {allState} — ZIPs {allZips.join(', ')}. Call with your neighborhood and ZIP to connect with an independent local provider. See the <a href={stateUrl(allState.toLowerCase())}>{allState} hub</a> for every city we cover in the state.</p>
+  <SectionHeading kicker="Local providers" heading={`Local providers in ${allDisplay}`} />
+  <p>{allDisplay}, {allState}{allZips.length ? ` — ZIPs ${allZips.join(', ')}` : ''}. Call with your neighborhood and ZIP to connect with an independent local provider. See the <a href={stateUrl(allState.toLowerCase())}>{allState} hub</a> for the other cities listed in the state.</p>
 
   <SectionHeading kicker="Services in this city" heading={`Services in ${allDisplay}`} />
   <div class="svc-grid">
@@ -288,12 +275,12 @@ const jsonld = isMI ? miJsonld : allJsonld;
   <SectionHeading kicker="Frequently asked questions" heading={`${allDisplay} — straight answers`} />
   <FaqAccordion faqs={allFaqs} />
 
-  <SectionHeading kicker="Get started" heading={`Call to book your inspection in ${allDisplay}`} />
-  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and give the problem, and whether there is an HOA or inspection deadline. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
+  <SectionHeading kicker="Get started" heading={`Connect with a local provider in ${allDisplay}`} />
+  <p class="lede">Call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> to connect with an independent local provider. Share the problem, and whether there is an HOA or inspection deadline. The provider you are connected with sets the price after inspection.</p>
   <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div></section>
 ) : null}
 </main>
-<CtaBand heading={isMI ? `One cracked panel in ${miCity} is a small job — this winter, it becomes a wall` : `One cracked panel in ${allDisplay} is a small job — this winter, it becomes a wall`} text="Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you." />
+<CtaBand heading={isMI ? `One cracked panel in ${miCity} is a small job — this winter, it becomes a wall` : `One cracked panel in ${allDisplay} is a small job — this winter, it becomes a wall`} text="Call to connect with an independent local provider for a repair-first inspection. If a patch is all you need, the provider can quote just the patch." />
 <Footer />
 </BaseLayout>

@@ -32,7 +32,7 @@ const formatDate = (d: string) =>
   <p class="kicker">Blog</p>
   <h1>Vinyl Siding Repair Blog</h1>
   <p class="lede">Homeowner guides: the siding problems that come up most, what causes them, and how each one is fixed — written in plain language, with no sales talk. New posts added regularly.</p>
-  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and tell us the city and the problem. Your price is fixed after inspection, in writing — never from a photo.</p>
+  <p class="lede">Phone is the way to start: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> to be connected with an independent local siding provider, and give the city and the problem. The provider confirms the scope and price after inspection — not from a photo alone.</p>
   <div class="svc-grid">
     {posts.map((p: any, i: number) => (
       <article class="card svc">
@@ -47,6 +47,6 @@ const formatDate = (d: string) =>
   <p><a href="/services/">Browse all services →</a> · <a href="/service-areas/">See all 1,161 cities →</a></p>
 </div></section>
 </main>
-<CtaBand heading="Not sure what it needs? Start with an inspection." text="Call to book your inspection. The scope is decided in writing after inspection — never from a photo." />
+<CtaBand heading="Not sure what it needs? Start with an inspection." text="Call to connect with an independent local provider. The provider confirms the scope and price after inspection — not from a photo alone." />
 <Footer />
 </BaseLayout>

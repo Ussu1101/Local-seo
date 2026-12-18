@@ -7,7 +7,7 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import {
   ALL_CITIES_ALL, STATES, FIRST_TEN, BUILT_CITY_SLUGS,
-  citiesByState, topTenByState, displayAllCity, normalizeCounty, countyLabel,
+  citiesByState, topTenByState, displayAllCity, normalizeCounty, countyLabel, cleanZips,
 } from '../../lib/cities';
 import { buildGraph } from '../../lib/schema';
 import { cityUrl, stateUrl } from '../../lib/urls';
@@ -17,7 +17,6 @@ const description = 'Vinyl siding repair and partial replacement in 1,161 cities
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/service-areas/', origin).href;
 const built = new Set(BUILT_CITY_SLUGS);
-const fmt = (n: number) => `$${n.toFixed(2)}`;
 const jsonld = buildGraph({
   origin, url, title, description,
   cities: [],
@@ -30,6 +29,7 @@ function miByCounty() {
   const groups = new Map<string, typeof ALL_CITIES_ALL>();
   for (const c of citiesByState('MI')) {
     const county = normalizeCounty(c.County);
+    if (!county) continue;
     if (!groups.has(county)) groups.set(county, []);
     groups.get(county)!.push(c);
   }
@@ -42,10 +42,10 @@ const miCounties = miByCounty();
 <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Service Areas' }]} />
 <main id="main">
 <section class="sec"><div class="wrap">
-  <p class="kicker">Where coverage runs</p>
+  <p class="kicker">Service areas</p>
   <h1>Service Areas — Vinyl Siding Repair in 1,161 Cities Across 9 States</h1>
   <p class="lede">Vinyl siding repair and partial replacement across 9 states: 1,161 cities, 1,434 ZIP codes.</p>
-  <div class="answer-box"><strong>Direct answer:</strong> Yes — coverage runs across all 1,161 cities listed below, in Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19), Texas (9) and Oklahoma (6). 1,160 of them have their own dedicated pages — every city except USAF Academy, Colorado, a federal military base with no private homeowner market (its address redirects to the Colorado hub). The Rochester Hills area page is an additional page built from Rochester data.</div>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — the 1,161 cities listed below are in Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19), Texas (9) and Oklahoma (6), covering 1,434 ZIP codes. Call with your ZIP code to connect with an independent local siding provider.</div>
 
   <SectionHeading kicker="9 states" heading="Browse by state" />
   <div class="citylist">
@@ -63,7 +63,7 @@ const miCounties = miByCounty();
       <>
         <SectionHeading kicker={state.name} heading={`${state.name} — ${state.cities} cities`} />
         <p class="lede">{state.cities} cities · {state.zips} ZIP codes · <a href={stateUrl(state.slug)}>Vinyl siding repair in {state.name} →</a></p>
-        <p><strong>Top cities with dedicated pages:</strong></p>
+        <p><strong>Top cities:</strong></p>
         <div class="citylist">
           {topTen.map((t) => <a href={cityUrl(t.slug)}>{t.display}</a>)}
         </div>
@@ -75,7 +75,7 @@ const miCounties = miByCounty();
                 {cities.filter((c) => !topSlugs.has(c.Slug)).map((c) => (
                   <article class="card">
                     <h3><a href={cityUrl(c.Slug)}>{displayAllCity(c)}</a></h3>
-                    <p>ZIPs: {c.ZipsList.join(', ')} · {countyLabel(county)}</p>
+                    <p>{cleanZips(c.ZipsList).length ? `ZIPs: ${cleanZips(c.ZipsList).join(', ')} · ` : ''}{countyLabel(county)}</p>
                     <p><a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a></p>
                   </article>
                 ))}
@@ -87,21 +87,21 @@ const miCounties = miByCounty();
             {remaining.map((c) => (
               <article class="card">
                 <h3>{c.Slug === 'usaf-academy-co' ? displayAllCity(c) : <a href={cityUrl(c.Slug)}>{displayAllCity(c)}</a>}</h3>
-                <p>ZIPs: {c.ZipsList.join(', ')}</p>
-                <p>{c.Slug === 'usaf-academy-co'
-                  ? 'No dedicated page — the U.S. Air Force Academy is a federal military base with no private homeowner market.'
-                  : <a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a>}</p>
+                {cleanZips(c.ZipsList).length ? <p>ZIPs: {cleanZips(c.ZipsList).join(', ')}</p> : null}
+                {c.Slug === 'usaf-academy-co'
+                  ? <p>The U.S. Air Force Academy is a federal military base with no private homeowner market.</p>
+                  : <p><a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a></p>}
               </article>
             ))}
           </div>
         ) : (
-          <p>All {state.cities} cities in {state.name} have dedicated pages — no later-wave cities remain in this state.</p>
+          <p>Call with your ZIP code to connect with an independent local siding provider in {state.name}.</p>
         )}
       </>
     );
   })}
 </div></section>
 </main>
-<CtaBand heading="Your city is on the list — now get the wall looked at" text="Cracked, warped or loose panels, a faded profile nobody matches, or rot behind the siding: call for a repair-first inspection." />
+<CtaBand heading="Your city is on the list — now get the wall looked at" text="Cracked, warped or loose panels, a faded profile nobody matches, or rot behind the siding: call to connect with an independent local provider for a repair-first inspection." />
 <Footer />
 </BaseLayout>

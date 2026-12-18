@@ -4,7 +4,6 @@ import faqs from '../data/faqs.json';
 import steps from '../data/steps.json';
 import services from '../data/services.json';
 import cities from '../data/cities.json';
-import stories from '../data/homeowner-stories.json';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import { CONTACT, HERO_IMAGE, HERO_ALT } from '../data/site';
 import { buildGraph } from '../lib/schema';
@@ -126,7 +125,7 @@ const jsonld = buildGraph({
 
 <section id="services" class="sec">
 <div class="wrap">
-<p class="kicker">Our services</p>
+<p class="kicker">Services</p>
 <h2>Vinyl Siding Repair Services</h2>
 <div class="svc-grid">
 {services.map((s, i) => (
@@ -143,11 +142,11 @@ const jsonld = buildGraph({
 <p class="lede">Six problems account for nearly every call. Each one has a different cause, a different fix, and a different point where repair stops working and partial replacement starts.</p>
 <div class="grid g3">
 <article class="card"><img width="1919" height="1017" loading="lazy" decoding="async" src="/images/siding_repair.webp" alt="Small holes in a beige vinyl siding panel beside a corner post"/><h3>Cracked &amp; Holed Panels</h3><p>Cold-brittle vinyl cracks on impact — lawn equipment, ladders, hail, a basketball in January. Holes up to about 1 inch can be patched and feathered; anything larger, or a crack running through the lock, means the panel comes out and a matched panel goes in.</p></article>
-<article class="card"><img width="1916" height="1038" loading="lazy" decoding="async" src="/images/vinyl_replace.webp" alt="Worker installing a vinyl panel over an exposed wall with foam board and sheathing visible"/><h3>Warped, Buckled &amp; Melted Panels</h3><p>Two local causes: nails driven tight so the panel cannot move (a 12-foot panel can move as much as ½ inch with seasonal swings), and reflected heat — Low-E window reflection and grills are the classic melt sources, diagnosed with a temperature check before we replace anything.</p></article>
-<article class="card"><img width="1919" height="1041" loading="lazy" decoding="async" src="/images/vinyl_fixes.webp" alt="Hands locking a new vinyl siding panel into place, sheathing exposed behind it"/><h3>Loose &amp; Rattling Panels</h3><p>A panel that comes loose every year was not fixed — it was re-hung on the same failed nailing fin or torn lock. We find why it let go: split nailing slot, missed studs, wind-lift at the butt edge, or rot-softened sheathing that no longer holds a nail.</p></article>
-<article class="card"><img width="1919" height="1022" loading="lazy" decoding="async" src="/images/siding_services.webp" alt="Putty knife smoothing filler over a small repair on a vinyl siding panel"/><h3>Faded &amp; Discontinued Profiles</h3><p>Vinyl fades measurably in 5–10 years; an exact match gets harder after 15 and may be impossible after 20+. We identify profile, exposure, and thickness from a sample, source discontinued stock where it exists, and harvest a faded donor panel from a hidden wall when new stock would glare.</p></article>
-<article class="card"><img width="1919" height="1041" loading="lazy" decoding="async" src="/images/sidings_replace.webp" alt="Worker on a scaffold holding a long white vinyl siding panel, house wrap visible behind"/><h3>Wood Rot Behind the Siding</h3><p>Gutter overflow, failed flashing, and ice dams rot the OSB sheathing, soffit, and fascia behind sound-looking panels — worst in pre-1980 housing stock. We open, inspect, replace rotted sheathing, patch house wrap, re-flash, then close.</p></article>
-<article class="card"><img width="1919" height="1041" loading="lazy" decoding="async" src="/images/vinyl_cleaning.webp" alt="Worker fastening vinyl trim beside a window with a drill driver"/><h3>Soffit, Fascia, J-Channel &amp; Corner Posts</h3><p>Trim fails first and leaks worst. Cracked J-channel channels water behind the wall; split corner posts open the corner to weather. Trim repair is its own service here — measured, caulked, and re-fastened — not an afterthought on a roofing ticket.</p></article>
+<article class="card"><img width="1916" height="1038" loading="lazy" decoding="async" src="/images/vinyl_replace.webp" alt="Worker installing a vinyl panel over an exposed wall with foam board and sheathing visible"/><h3>Warped, Buckled &amp; Melted Panels</h3><p>Two local causes: nails driven tight so the panel cannot move (a 12-foot panel can move as much as ½ inch with seasonal swings), and reflected heat — Low-E window reflection and grills are the classic melt sources, diagnosed with a temperature check by the local provider before anything is replaced.</p></article>
+<article class="card"><img width="1919" height="1041" loading="lazy" decoding="async" src="/images/vinyl_fixes.webp" alt="Hands locking a new vinyl siding panel into place, sheathing exposed behind it"/><h3>Loose &amp; Rattling Panels</h3><p>A panel that comes loose every year was not fixed — it was re-hung on the same failed nailing fin or torn lock. The local provider looks for why it let go: split nailing slot, missed studs, wind-lift at the butt edge, or rot-softened sheathing that no longer holds a nail.</p></article>
+<article class="card"><img width="1919" height="1022" loading="lazy" decoding="async" src="/images/siding_services.webp" alt="Putty knife smoothing filler over a small repair on a vinyl siding panel"/><h3>Faded &amp; Discontinued Profiles</h3><p>Vinyl fades measurably in 5–10 years; an exact match gets harder after 15 and may be impossible after 20+. An independent local siding provider can identify profile, exposure, and thickness from a sample, source discontinued stock where it exists, and harvest a faded donor panel from a hidden wall when new stock would glare.</p></article>
+<article class="card"><img width="1919" height="1041" loading="lazy" decoding="async" src="/images/sidings_replace.webp" alt="Worker on a scaffold holding a long white vinyl siding panel, house wrap visible behind"/><h3>Wood Rot Behind the Siding</h3><p>Gutter overflow, failed flashing, and ice dams rot the OSB sheathing, soffit, and fascia behind sound-looking panels — worst in pre-1980 housing stock. The local provider opens the wall, inspects it, replaces rotted sheathing, patches house wrap, re-flashes, then closes it.</p></article>
+<article class="card"><img width="1919" height="1041" loading="lazy" decoding="async" src="/images/vinyl_cleaning.webp" alt="Worker fastening vinyl trim beside a window with a drill driver"/><h3>Soffit, Fascia, J-Channel &amp; Corner Posts</h3><p>Trim fails first and leaks worst. Cracked J-channel channels water behind the wall; split corner posts open the corner to weather. Trim repair is covered as its own service — measured, caulked, and re-fastened by the local provider — not an afterthought on a roofing ticket.</p></article>
 </div>
 </div>
 </section>
@@ -157,7 +156,7 @@ const jsonld = buildGraph({
 <p class="kicker">Repair vs. partial vs. full</p>
 <h2>Which Scope Does Your Wall Actually Need?</h2>
 <div class="twrap"><table>
-<tr><th>What we find</th><th>Right scope</th><th>Why</th></tr>
+<tr><th>What inspection finds</th><th>Right scope</th><th>Why</th></tr>
 <tr><td>Hole ≤ 1 inch, panel otherwise sound</td><td><strong>Patch repair</strong></td><td>Filler/patch, sanded with 220-grit, feathered, color-blended. Replacing the panel would cost more and risk a worse fade mismatch.</td></tr>
 <tr><td>Crack through the lock, brittle panel, or hole &gt; 1 inch</td><td><strong>Panel replacement</strong></td><td>The lock is what holds the wall together; a cracked lock cannot be patched back to strength.</td></tr>
 <tr><td>Same panel loose every year</td><td><strong>Panel replacement + cause fix</strong></td><td>Torn nailing fin, missed studs, or soft sheathing. Re-hanging the same panel guarantees a fourth call.</td></tr>
@@ -172,7 +171,7 @@ const jsonld = buildGraph({
 <div class="wrap">
 <p class="kicker">Repair cost — what drives it</p>
 <h2>How Much Does Vinyl Siding Repair Cost?</h2>
-<p class="lede">What a repair costs depends on the scope — how many panels are damaged, the panel match, and the condition of the wall behind the siding. The table below shows what drives the cost at each scope. Your price is fixed after inspection, in writing — never from a photo.</p>
+<p class="lede">What a repair costs depends on the scope — how many panels are damaged, the panel match, and the condition of the wall behind the siding. The table below shows what drives the cost at each scope. The local provider confirms the scope and price after inspection — not from a photo alone.</p>
 <div class="twrap"><table>
 <tr><th>Scope</th><th>How it is priced</th><th>What drives it</th></tr>
 <tr><td>Single panel replacement</td><td><strong>Fixed after inspection</strong></td><td>Profile availability, story height, fade-matching method</td></tr>
@@ -187,7 +186,7 @@ const jsonld = buildGraph({
 <section id="process" class="sec">
 <div class="wrap">
 <p class="kicker">The process</p>
-<h2>How a Repair Job Runs — 6 Steps, Published Measurements</h2>
+<h2>How a Repair Job Runs — 6 Steps</h2>
 <div class="steps">
 {steps.map((s) => (
   <div class="step"><div class="n"></div><div><h3 set:html={s.name} /><Fragment set:html={s.body} /></div></div>
@@ -196,7 +195,7 @@ const jsonld = buildGraph({
 <img width="1919" height="1025" loading="lazy" decoding="async" src="/images/vinyl_siding_repair.webp" alt="Two-story home with clean, straight beige vinyl siding after repair" style="width:100%;height:300px;object-fit:cover;border-radius:10px"/>
 <p class="src">A finished wall should read as one wall — straight courses, no waviness, no visible seam mid-elevation.</p>
 <div class="grid g2">
-<article class="card"><img width="1919" height="650" loading="lazy" decoding="async" src="/images/matching.webp" alt="Vinyl siding panels and profiles standing on a store rack, ready for profile and color matching"/><h3>Matching starts at the rack</h3><p>This is Step 2 — Match — in real life: replacement panels are picked by profile, exposure, and thickness measured from a sample of your own siding, not by color name alone. When your profile is discontinued, this is the stock we source from — and when new stock would glare against a faded wall, we harvest a weathered donor panel from a hidden wall of your house instead.</p></article>
+<article class="card"><img width="1919" height="650" loading="lazy" decoding="async" src="/images/matching.webp" alt="Vinyl siding panels and profiles standing on a store rack, ready for profile and color matching"/><h3>Matching starts at the rack</h3><p>This is Step 2 — Match — in real life: replacement panels are picked by profile, exposure, and thickness measured from a sample of your own siding, not by color name alone. When your profile is discontinued, this is the stock a local provider sources from — and when new stock would glare against a faded wall, the provider can harvest a weathered donor panel from a hidden wall of your house instead.</p></article>
 <article class="card"><img width="1919" height="801" loading="lazy" decoding="async" src="/images/wash.webp" alt="Vinyl siding being pressure washed, water spraying across the panels to wash off grime"/><h3>The finished wall, washed clean</h3><p>A repaired wall is handed back clean. Grime, algae film, and job dust wash off the locked-in panels so the match can be judged honestly in daylight — a repair that only looks right while the wall is dirty is not a match. The same wash is the yearly care vinyl asks for: rinse the grime off before it films over, and hairline cracks are far easier to spot — and seal — before winter.</p></article>
 </div>
 </div>
@@ -254,7 +253,7 @@ const jsonld = buildGraph({
 <div class="wrap">
 <p class="kicker">Before &amp; after</p>
 <h2>Drag to Compare — What a Repair Looks Like</h2>
-<p class="lede">These are example photos from the owner's supplied set, not a before-and-after pair from one job: the two photos are not the same house. They show the problem type and the finish standard. Dated before-and-after photos of one real wall will be published here only when a confirmed job provides them.</p>
+<p class="lede">These are example photos, not a before-and-after pair from one job: the two photos are not the same house. They show the problem type and the finish standard.</p>
 <BeforeAfter />
 <p class="src">Honest label: the “before” photo shows a holed panel on one house; the “after” photo shows a clean finished wall on a different house. Drag the slider to compare the problem type with the finish standard — not two stages of one job.</p>
 </div>
@@ -263,35 +262,11 @@ const jsonld = buildGraph({
 <section id="gallery" class="sec">
 <div class="wrap">
 <p class="kicker">Repair work in photos</p>
-<h2>Photos From the Owner's Own Set</h2>
-<p class="lede">Photos from the owner's own set, showing the problem types and the finish standard.</p>
+<h2>Example Repair Photos</h2>
+<p class="lede">Example photos showing the problem types and the finish standard.</p>
 <div class="grid g3">
 {GALLERY.map((g) => (
   <article class="card"><img width={g.width} height={g.height} loading="lazy" decoding="async" src={g.src} alt={g.alt} style="width:100%;height:220px;object-fit:cover;border-radius:10px" /><p>{g.caption}</p></article>
-))}
-</div>
-</div>
-</section>
-
-<section id="testimonials" class="sec">
-<div class="wrap">
-<p class="kicker">What homeowners say</p>
-<h2>What Homeowners Say About Vinyl Siding Repair</h2>
-<div class="grid g2">
-{stories.testimonials.map((t) => (
-  <article class="tst"><blockquote>“{t.quote}”<footer>{t.name}</footer></blockquote></article>
-))}
-</div>
-</div>
-</section>
-
-<section id="repair-stories" class="sec">
-<div class="wrap">
-<p class="kicker">Real repair stories</p>
-<h2>Real Repair Stories From Homeowners</h2>
-<div class="grid g2">
-{stories.cases.map((c) => (
-  <article class="case"><div class="meta"><span>{c.location}</span></div><h3>{c.title}</h3><p><strong>Problem:</strong> {c.problem}</p><p><strong>What happened:</strong> {c.happened}</p><p><strong>What this shows:</strong> {c.lesson}</p></article>
 ))}
 </div>
 </div>
@@ -318,12 +293,12 @@ const jsonld = buildGraph({
 <h2>One Cracked Panel Is a Small Job — This Winter, It Becomes a Wall</h2>
 <div class="split">
 <div>
-<h3>Inquire</h3>
-<p class="lede">Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you.</p>
+<h3>Start by phone</h3>
+<p class="lede">Call to be connected with an independent local siding provider for a repair-first inspection. If a patch is all you need, the provider can confirm that scope and price after inspecting the wall.</p>
 <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a><a class="btn btn-ghost" href="#answers">Re-read the Straight Answers</a></div>
 </div>
 <div class="findus">
-<h3>Find Us</h3>
+<h3>Phone, hours &amp; coverage</h3>
 <p><span class="lbl">Phone:</span> <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a></p>
 <p><span class="lbl">Hours:</span> Mon–Sat</p>
 <p><span class="lbl">Service area:</span> 1,161 cities across Pennsylvania, Maryland, Virginia, Ohio, Michigan, Florida, Colorado, Texas and Oklahoma.</p>

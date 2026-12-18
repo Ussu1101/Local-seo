@@ -5,10 +5,10 @@
       "Repair-first scope — a few panels is a full booking here, not a favor, and full replacement is only suggested when damage covers more than half the total siding area.",
       "Fixed written price after an opened-wall inspection, never from a photo.",
       "Dated before, during and after photos on every job — yours to keep, and the same set your HOA or buyer's inspector gets.",
-      "HOA and inspector documentation included when that is why we are there."
+      "HOA and inspector documentation from the local provider when that is the reason for the repair."
     ],
     "category": "Siding",
-    "description": "Repair-first siding repair: cracked, warped and loose panels fixed or partially replaced, with the wood behind the wall checked on every opened wall. Serving 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK).",
+    "description": "Repair-first siding repair: cracked, warped and loose panels fixed or partially replaced, with the wood behind the wall checked on every opened wall. This site connects homeowners in 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK) with independent local providers.",
     "faqs": [
       {
         "a": "Yes, a few panels can be replaced on their own. A panel unlocks from the course below with a zip tool and a matched replacement locks back in. Whole-house replacement only enters the picture when damage covers more than half the total siding area, or the sheathing behind has failed across multiple walls.",
@@ -19,7 +19,7 @@
         "q": "How much does siding repair cost?"
       },
       {
-        "a": "A repair matched by profile, exposure and fade — including a donor panel harvested from a hidden wall when new stock would glare — is invisible from the street on most jobs. The honest limit: vinyl fades measurably in 5–10 years, matching gets harder after 15, and after 20+ years a perfect invisible match may not exist. We show you the expected result before you commit.",
+        "a": "A repair matched by profile, exposure and fade — including a donor panel harvested from a hidden wall when new stock would glare — is invisible from the street on most jobs. The honest limit: vinyl fades measurably in 5–10 years, matching gets harder after 15, and after 20+ years a perfect invisible match may not exist. The expected result is shown before you commit.",
         "q": "Will the repair be visible?"
       }
     ],
@@ -93,7 +93,7 @@
     "description": "Vinyl siding repair: cracked, warped and loose panels, panel matching for faded and discontinued profiles, and wood rot behind siding. Repair-first — no full re-side required.",
     "faqs": [
       {
-        "a": "Usually, yes — by process, not luck. We measure profile, exposure and thickness from a sample; source discontinued stock where it exists; and for fade, harvest a weathered donor panel from a hidden wall (garage side, behind shrubs) so the repair matches the wall's actual color today. Honest limit: vinyl fades measurably in 5–10 years, matching gets harder after 15, and after 20+ years a perfect invisible match may not exist — we show you the expected result before you commit.",
+        "a": "Usually, yes — by process, not luck. An independent local provider measures profile, exposure and thickness from a sample; sources discontinued stock where it exists; and for fade, harvests a weathered donor panel from a hidden wall (garage side, behind shrubs) so the repair matches the wall's actual color today. Honest limit: vinyl fades measurably in 5–10 years, matching gets harder after 15, and after 20+ years a perfect invisible match may not exist — the expected result is shown before you commit.",
         "q": "Can you match my faded or discontinued vinyl siding?"
       },
       {
@@ -105,7 +105,7 @@
         "q": "Why is my vinyl siding wavy or warped?"
       },
       {
-        "a": "Because it was re-hung, not repaired. A panel that lets go every year is sitting on a failed nailing fin, a torn lock, missed studs, wind-lift at the butt edge, or rot-softened sheathing that no longer holds a nail. We find why it let go and fix that — re-hanging the same panel guarantees another call.",
+        "a": "Because it was re-hung, not repaired. A panel that lets go every year is sitting on a failed nailing fin, a torn lock, missed studs, wind-lift at the butt edge, or rot-softened sheathing that no longer holds a nail. The local provider finds why it let go and fixes that — re-hanging the same panel guarantees another call.",
         "q": "My siding panel keeps coming loose every year. Why?"
       }
     ],
@@ -129,11 +129,11 @@
     ],
     "process": [
       {
-        "body": "We map every damaged panel, profile and exposure, photograph it, and check what the damage is telling us — impact, tight nailing, heat reflection or water.",
+        "body": "The local provider maps every damaged panel, profile and exposure, photographs it, and checks what the damage indicates — impact, tight nailing, heat reflection or water.",
         "name": "Inspect"
       },
       {
-        "body": "A sample identifies profile, exposure and thickness. For faded or discontinued siding we source matching stock or plan a donor-panel harvest — and tell you honestly how visible the repair will be.",
+        "body": "A sample identifies profile, exposure and thickness. For faded or discontinued siding the local provider sources matching stock or plans a donor-panel harvest — and explains how visible the repair will be.",
         "name": "Match"
       },
       {
@@ -179,7 +179,7 @@
     "description": "Siding replacement: full-house replacement when the wall genuinely needs it, and partial replacement — one wall, one elevation — when it does not. The scope decision comes from inspection.",
     "faqs": [
       {
-        "a": "The working rule: if more than half the total siding area is damaged, full replacement enters the conversation; below that, partial replacement — one wall or one elevation, ending at an outside corner — usually wins. Rot in the sheathing across multiple walls also pushes the decision toward full replacement. We make the call in writing after inspection, not from a photo.",
+        "a": "The working rule: if more than half the total siding area is damaged, full replacement enters the conversation; below that, partial replacement — one wall or one elevation, ending at an outside corner — usually wins. Rot in the sheathing across multiple walls also pushes the decision toward full replacement. The local provider confirms the scope in writing after inspection, not from a photo.",
         "q": "How do I know if I need partial or full siding replacement?"
       },
       {
@@ -207,7 +207,7 @@
       "Damage across more than half the total siding area — at that point, patching panel by panel costs more than replacing.",
       "Sheathing failed across multiple walls — the wall behind the siding is the job, not the panels.",
       "Vinyl 25+ years old and discontinued, where no match exists and every repair would show.",
-      "Full-replacement quotes for a three-panel problem — the gap this company exists to close: we will tell you when partial replacement is enough."
+      "Full-replacement quotes for a three-panel problem — a local provider can confirm when partial replacement is enough instead."
     ],
     "process": [
       {
@@ -263,7 +263,7 @@
         "q": "Can rotted soffit and fascia be repaired, or must they be replaced?"
       },
       {
-        "a": "Usually the water source has not been fixed: gutter overflow, failed flashing at the roofline, or ice dams. Replacing the soffit without fixing the water source guarantees a repeat. We find the source first — that is the repair.",
+        "a": "Usually the water source has not been fixed: gutter overflow, failed flashing at the roofline, or ice dams. Replacing the soffit without fixing the water source guarantees a repeat. The local provider finds the source first — that is the repair.",
         "q": "Why does my soffit keep rotting?"
       }
     ],
@@ -329,8 +329,8 @@
     "name": "Panel Color Matching",
     "title": "Panel & Color Matching — Faded & Discontinued Vinyl Profiles",
     "category": "Siding",
-    "description": "Panel and color matching: profile, exposure and thickness identified from a sample of your own siding, discontinued stock sourced where it exists, and donor-panel harvest from a hidden wall when new stock would glare against a faded wall. Serving 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK).",
-    "answer": "Yes — a faded or discontinued vinyl panel can usually be matched closely enough to be invisible from the street. We measure profile, exposure and thickness from a sample, source discontinued stock where it exists, or harvest a weathered donor panel from a hidden wall of your own house when new stock would glare. The honest limit: vinyl fades measurably in 5–10 years and matching gets harder after 15 — we show you the expected result before you commit.",
+    "description": "Panel and color matching: profile, exposure and thickness identified from a sample of your own siding, discontinued stock sourced where it exists, and donor-panel harvest from a hidden wall when new stock would glare against a faded wall. This site connects homeowners in 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK) with independent local providers.",
+    "answer": "Yes — a faded or discontinued vinyl panel can usually be matched closely enough to be invisible from the street. An independent local provider measures profile, exposure and thickness from a sample, sources discontinued stock where it exists, or harvests a weathered donor panel from a hidden wall of your own house when new stock would glare. The honest limit: vinyl fades measurably in 5–10 years and matching gets harder after 15 — the expected result is shown before you commit.",
     "priceNote": "Matching is priced as part of the repair, and the cost depends on the profile, exposure and fade match the wall needs. A donor-panel harvest adds no material cost — the panel comes from your own house. Your fixed price comes after inspection.",
     "image": "/images/matching.webp",
     "imageAlt": "Vinyl siding panels and profiles standing on a store rack, ready for profile and color matching",
@@ -359,7 +359,7 @@
       },
       {
         "name": "Source",
-        "body": "Discontinued stock is sourced where it exists. If it does not exist, we say so plainly and move to the donor-panel option instead of selling a near-miss."
+        "body": "Discontinued stock is sourced where it exists. If it does not exist, that is stated plainly and the donor-panel option is used instead of a near-miss profile."
       },
       {
         "name": "Harvest the donor",
@@ -378,16 +378,16 @@
       "An honest answer to \"will it show?\" before you pay — the expected result is shown to you before you commit.",
       "Donor-panel harvest for faded walls — the match comes from your own house, so the fade already matches.",
       "Seams placed where eyes do not land — partial jobs end at an outside corner, never mid-wall.",
-      "HOA documentation — the approved profile is matched and documented for the association when that is why we are there."
+      "HOA documentation — the approved profile is matched and documented for the association when that is the reason for the repair."
     ],
     "faqs": [
       {
         "q": "Can you match my faded vinyl siding exactly?",
-        "a": "Usually closely enough to be invisible from the street — by profile, exposure and fade, including a donor panel harvested from a hidden wall when new stock would glare. The honest limit: vinyl fades measurably in 5–10 years, matching gets harder after 15, and after 20+ years a perfect invisible match may not exist. We show you the expected result before you commit."
+        "a": "Usually closely enough to be invisible from the street — by profile, exposure and fade, including a donor panel harvested from a hidden wall when new stock would glare. The honest limit: vinyl fades measurably in 5–10 years, matching gets harder after 15, and after 20+ years a perfect invisible match may not exist. The expected result is shown before you commit."
       },
       {
         "q": "What if my siding profile is discontinued?",
-        "a": "We source discontinued stock where it still exists. When it does not exist, the honest options are a donor panel harvested from a hidden wall of your own house, or replacing the whole elevation so the seam lands at a corner. We never sell a near-miss profile and call it a match."
+        "a": "Discontinued stock is sourced where it still exists. When it does not exist, the honest options are a donor panel harvested from a hidden wall of your own house, or replacing the whole elevation so the seam lands at a corner. A near-miss profile is not a match."
       },
       {
         "q": "How much does panel matching cost?",
@@ -488,7 +488,7 @@
     "category": "Siding",
     "description": "HOA cure-letter repairs matched to your approved profile and color, with dated photo documentation for the association — and fast inspector-listed repairs (cracked, warped, loose or missing panels, rotted trim, failed caulk and flashing) that keep a sale closing on time.",
     "answer": "Yes — an HOA cure letter and a pre-sale inspection list are both fixed the same way: repair the flagged panels to the approved profile, document it with dated photos, and do it before the deadline. Repair visible damage before selling, but do not do a full replacement — it rarely pays back. An inspector flags cracked or loose siding; in one real sample report it was written up as 'improperly attached', usually an afternoon's reseat — but once written up it becomes documented buyer leverage for a lower offer or repair credit, so fix it before the inspection, not after.",
-    "priceNote": "Priced after inspection — no published Michigan figure for HOA or pre-sale repair work. Your fixed price comes after the wall is inspected.",
+    "priceNote": "The local provider you are connected with confirms the scope and price after the wall is inspected, in writing — never from a photo.",
     "image": "/images/vinyl_siding_repair.webp",
     "imageAlt": "Two-story home with clean, straight beige vinyl siding after repair",
     "imageWidth": 1919,
@@ -559,30 +559,30 @@
     ]
   },
   {
-    "answer": "Yes — a single window can be replaced on its own; there is no need to replace every window in the house at once. We measure the opening, check the frame for rot, fit an Energy Star rated window with Low-E Argon gas-filled glass, and flash and seal it so it does not leak.",
+    "answer": "Yes — a single window can be replaced on its own; there is no need to replace every window in the house at once. An independent local provider measures the opening, checks the frame for rot, fits an Energy Star rated window with Low-E Argon gas-filled glass, and flashes and seals it so it does not leak.",
     "benefits": [
       "One window at a time — replace the failed unit only, not the whole house.",
       "Energy Star rated windows with Low-E Argon gas-filled glass — the energy-efficient option, fitted to the opening.",
       "Measured from the opening, not the old window — a window ordered to the wrong size is a leak, not a saving.",
-      "Free estimates — the opening is measured, the frame checked for rot, and the price is set in writing before the unit is ordered."
+      "Price confirmed after inspection — an independent local provider measures the opening, checks the frame for rot, and confirms the scope and price in writing before the unit is ordered."
     ],
     "category": "Windows",
-    "description": "Replacement windows: Energy Star rated windows with Low-E Argon gas-filled glass, measured and fitted to the opening, flashed and sealed — one window at a time or the whole house. Serving 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK).",
+    "description": "Replacement windows: Energy Star rated windows with Low-E Argon gas-filled glass, measured and fitted to the opening, flashed and sealed — one window at a time or the whole house. This site connects homeowners in 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK) with independent local providers.",
     "faqs": [
       {
         "a": "Just one. A failed window — fogged glass, a rotted frame, a sash that will not stay up — is replaced on its own. The rest of the house keeps its windows until they fail.",
         "q": "Can you replace just one window, or do I have to replace them all?"
       },
       {
-        "a": "Low-E is a low-emissivity coating on the glass and argon is the gas sealed between the panes — together they are the energy-efficient glass option we fit. Energy Star rated windows use this glass.",
+        "a": "Low-E is a low-emissivity coating on the glass and argon is the gas sealed between the panes — together they are the energy-efficient glass option. Energy Star rated windows use this glass.",
         "q": "What is Low-E Argon glass?"
       },
       {
-        "a": "Yes — free estimates. The opening is measured, the frame is checked, and the fixed price is set in writing after inspection.",
-        "q": "Do you offer free estimates for window replacement?"
+        "a": "The local provider you are connected with measures the opening and checks the frame, then confirms the scope and price in writing after inspection.",
+        "q": "How is the price confirmed for window replacement?"
       },
       {
-        "a": "The frame color and the glass tint are matched to the windows you already have, and the grid pattern is matched where the old windows have one. Where the old windows are a style no longer made, we show you the closest option and the difference before you commit.",
+        "a": "The frame color and the glass tint are matched to the windows you already have, and the grid pattern is matched where the old windows have one. Where the old windows are a style no longer made, the local provider shows you the closest option and the difference before you commit.",
         "q": "Will a new window match the rest of my house?"
       },
       {
@@ -603,7 +603,7 @@
       "note": "The federal Energy Star program's own page on rated windows, doors and skylights — what the rating means and how to read it.",
       "url": "https://www.energystar.gov/products/res_windows_doors_skylights"
     },
-    "priceNote": "Priced after inspection — no published figure for window replacement. Your fixed price comes after the opening is measured and the frame is checked, in writing — never from a photo.",
+    "priceNote": "The local provider you are connected with confirms the scope and price after the opening is measured and the frame is checked, in writing — never from a photo.",
     "problems": [
       "Fogged or cloudy glass — the seal between the panes has failed and moisture is inside the unit.",
       "Frames that have gone soft — a frame that gives under a thumb press, or paint that bubbles at the sill, means the wood underneath is wet and the opening has to be rebuilt before a new unit goes in.",
@@ -647,15 +647,15 @@
     "title": "Replacement Windows — Energy Star Windows, Measured & Fitted"
   },
   {
-    "answer": "Yes — a single door can be replaced on its own. We measure the opening, check the frame for rot, fit an entry, storm or patio door, hang it square, and weatherstrip and seal it so it does not draft or leak.",
+    "answer": "Yes — a single door can be replaced on its own. An independent local provider measures the opening, checks the frame for rot, fits an entry, storm or patio door, hangs it square, and weatherstrips and seals it so it does not draft or leak.",
     "benefits": [
       "One door at a time — replace the failed door only, not every door in the house.",
       "Entry, storm and patio doors — the three door types the old business fitted, hung square and sealed.",
       "Measured from the opening, not the old door — a door ordered to the wrong size drafts and sticks.",
-      "Free estimates — the door, the frame and the threshold are checked in person, and the price is set in writing before anything is ordered."
+      "Price confirmed after inspection — an independent local provider checks the door, the frame and the threshold in person, and confirms the scope and price in writing before anything is ordered."
     ],
     "category": "Doors",
-    "description": "Replacement doors: entry, storm and patio doors, measured and fitted to the opening, hung square, weatherstripped and sealed. Serving 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK).",
+    "description": "Replacement doors: entry, storm and patio doors, measured and fitted to the opening, hung square, weatherstripped and sealed. This site connects homeowners in 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK) with independent local providers.",
     "faqs": [
       {
         "a": "Yes — one door on its own. A failed entry, storm or patio door is replaced without touching the other doors in the house.",
@@ -666,15 +666,15 @@
         "q": "What is the difference between an entry door and a storm door?"
       },
       {
-        "a": "Yes — free estimates. The opening is measured, the frame is checked, and the fixed price is set in writing after inspection.",
-        "q": "Do you offer free estimates for door replacement?"
+        "a": "The local provider you are connected with measures the opening and checks the frame, then confirms the scope and price in writing after inspection.",
+        "q": "How is the price confirmed for door replacement?"
       },
       {
         "a": "Not always. A door that sticks is often a hinge or frame problem, and a lock that will not catch is often the strike plate. Inspection decides whether the door, the frame, or just the hardware needs attention.",
         "q": "My door sticks and will not lock — does it need replacing?"
       },
       {
-        "a": "The slab style, the glass, and the hardware finish are matched to the doors you already have. Where the old doors are a style no longer made, we show you the closest option and the difference before you commit.",
+        "a": "The slab style, the glass, and the hardware finish are matched to the doors you already have. Where the old doors are a style no longer made, the local provider shows you the closest option and the difference before you commit.",
         "q": "Will a new door match the rest of my house?"
       }
     ],
@@ -691,7 +691,7 @@
       "note": "The federal Energy Star program's own page on rated windows, doors and skylights — what the rating means and how to read it.",
       "url": "https://www.energystar.gov/products/res_windows_doors_skylights"
     },
-    "priceNote": "Priced after inspection — no published figure for door replacement. Your fixed price comes after the opening is measured and the frame is checked, in writing — never from a photo.",
+    "priceNote": "The local provider you are connected with confirms the scope and price after the opening is measured and the frame is checked, in writing — never from a photo.",
     "problems": [
       "Doors that stick, drag or will not lock — warped slabs, sagging hinges, or a frame that has moved.",
       "Drafts at the edges — failed weatherstripping and thresholds letting air and water in.",
@@ -740,10 +740,10 @@
       "Repair when repair is enough — a few shingles or a flashing failure does not need a new roof.",
       "Flashing first — most roof leaks start at flashing, valleys and vents, not in the middle of the field.",
       "Decking checked — soft or rotted decking is found while the roof is open, with photos.",
-      "Free estimates — the roof and the attic underneath are looked at in person, and the price is set in writing before any shingle comes off."
+      "Price confirmed after inspection — an independent local provider looks at the roof and the attic underneath in person, and confirms the scope and price in writing before any shingle comes off."
     ],
     "category": "Roofing",
-    "description": "Roofing: repair and replacement, with flashing, underlayment and venting done as part of the job — not as an afterthought. Serving 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK).",
+    "description": "Roofing: repair and replacement, with flashing, underlayment and venting done as part of the job — not as an afterthought. This site connects homeowners in 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK) with independent local providers.",
     "faqs": [
       {
         "a": "Local damage — a few shingles, one flashing point — is a repair. Damage across the roof, or decking that has failed, pushes toward replacement. The decision is made in writing after inspection.",
@@ -754,8 +754,8 @@
         "q": "Where do most roof leaks start?"
       },
       {
-        "a": "Yes — free estimates. The roof and the decking are inspected, and the fixed price is set in writing after inspection.",
-        "q": "Do you offer free estimates for roofing?"
+        "a": "The local provider you are connected with inspects the roof and the decking, then confirms the scope and price in writing after inspection.",
+        "q": "How is the price confirmed for roofing?"
       },
       {
         "a": "A leak can be covered to stop water getting in; the permanent repair is scheduled when the weather allows the work to be done properly. Inspection decides the order.",
@@ -774,7 +774,7 @@
       "Decking — replaced where it is soft or rotted, found while the roof is open."
     ],
     "name": "Roofing",
-    "priceNote": "Priced after inspection — no published figure for roofing. Your fixed price comes after the roof and the decking are inspected, in writing — never from a photo.",
+    "priceNote": "The local provider you are connected with confirms the scope and price after the roof and the decking are inspected, in writing — never from a photo.",
     "problems": [
       "Missing or lifted shingles after wind — a few shingles is a repair, a whole slope is not.",
       "Leaks at flashing, valleys, chimneys and vents — the most common leak points on a roof.",
@@ -818,15 +818,15 @@
     "title": "Roofing — Repair & Replacement, Flashing First"
   },
   {
-    "answer": "Yes — seamless gutters are formed as one continuous run, so there are no seams along the length to leak — only at corners and downspouts. We measure the run, form the gutter on site, hang it with the right fall, and place the downspouts so water moves away from the wall.",
+    "answer": "Yes — seamless gutters are formed as one continuous run, so there are no seams along the length to leak — only at corners and downspouts. An independent local provider measures the run, forms the gutter on site, hangs it with the right fall, and places the downspouts so water moves away from the wall.",
     "benefits": [
       "One continuous run — no seams along the length, so fewer places to leak.",
       "Formed on site — measured to the run, not cut to a guess.",
       "Hung with the right fall — water moves to the downspout instead of pooling.",
-      "Free estimates — every run and downspout is walked in person, and the price is set in writing before anything is formed."
+      "Price confirmed after inspection — an independent local provider walks every run and downspout in person, and confirms the scope and price in writing before anything is formed."
     ],
     "category": "Gutters",
-    "description": "Seamless gutters: one continuous run formed on site, hung with the right fall, with downspouts placed to move water away from the wall. Serving 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK).",
+    "description": "Seamless gutters: one continuous run formed on site, hung with the right fall, with downspouts placed to move water away from the wall. This site connects homeowners in 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK) with independent local providers.",
     "faqs": [
       {
         "a": "It is formed as one continuous run on site, with no seams along the length — only at corners and downspouts, where sections join.",
@@ -837,8 +837,8 @@
         "q": "Why do my gutters overflow?"
       },
       {
-        "a": "Yes — free estimates. The runs are measured, the fascia is checked, and the fixed price is set in writing after inspection.",
-        "q": "Do you offer free estimates for gutters?"
+        "a": "The local provider you are connected with measures the runs and checks the fascia, then confirms the scope and price in writing after inspection.",
+        "q": "How is the price confirmed for gutters?"
       },
       {
         "a": "Yes — one run at a time. The rest of the house keeps its gutters until they fail.",
@@ -857,7 +857,7 @@
       "Splash blocks or extensions — where the downspout needs to carry water further from the wall."
     ],
     "name": "Seamless Gutters",
-    "priceNote": "Priced after inspection — no published figure for gutters. Your fixed price comes after the runs are measured and the fascia is checked, in writing — never from a photo.",
+    "priceNote": "The local provider you are connected with confirms the scope and price after the runs are measured and the fascia is checked, in writing — never from a photo.",
     "problems": [
       "Overflowing gutters — blockages, the wrong fall, or too few downspouts.",
       "Runs that pull away from the house — hangers that have worked loose, or a fascia board too soft to hold them, lets the run sag and the water pool instead of running to the downspout.",
@@ -906,10 +906,10 @@
       "One job, one scope — siding, windows, doors and trim scoped together instead of four separate call-outs.",
       "Scope in writing — the whole job is priced after inspection, never from a photo.",
       "The wall system done together — wrap, flashing, trim and panels renewed as one system, not patched in pieces.",
-      "Free estimates — the whole exterior is walked in person, and the price is set in writing before any work is scheduled."
+      "Price confirmed after inspection — an independent local provider walks the whole exterior in person, and confirms the scope and price in writing before any work is scheduled."
     ],
     "category": "Remodeling",
-    "description": "Remodeling and home improvements: exterior remodeling work — siding, windows, doors, trim and roofing — scoped in writing after inspection. Serving 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK).",
+    "description": "Remodeling and home improvements: exterior remodeling work — siding, windows, doors, trim and roofing — scoped in writing after inspection. This site connects homeowners in 1,161 cities across 9 states (PA, MD, VA, OH, MI, FL, CO, TX, OK) with independent local providers.",
     "faqs": [
       {
         "a": "Exterior remodeling: siding, windows, doors, trim and roofing done together as one job — the outside of the house, scoped as a whole.",
@@ -920,8 +920,8 @@
         "q": "Is remodeling just a bigger repair?"
       },
       {
-        "a": "Yes — free estimates. The whole scope is inspected, and the fixed price is set in writing after inspection.",
-        "q": "Do you offer free estimates for remodeling?"
+        "a": "The local provider you are connected with inspects the whole scope, then confirms the scope and price in writing after inspection.",
+        "q": "How is the price confirmed for remodeling?"
       },
       {
         "a": "Yes — the scope is written so the job can be staged: the worst elevation first, the rest when you are ready. Inspection sets the order.",
@@ -940,7 +940,7 @@
       "Roofing and gutters where the scope includes them — flashed and hung as part of the same job."
     ],
     "name": "Remodeling & Home Improvements",
-    "priceNote": "Priced after inspection — no published figure for remodeling. Your fixed price comes after the whole scope is inspected, in writing — never from a photo.",
+    "priceNote": "The local provider you are connected with confirms the scope and price after the whole scope is inspected, in writing — never from a photo.",
     "problems": [
       "A house that needs several trades at once — siding, windows, doors and trim, each pointing at the others.",
       "Piecemeal repairs that never add up — each fix solves one symptom while the wall system behind it keeps failing.",

@@ -52,8 +52,8 @@ const heroAltFallback = isSiding
   ? 'Damaged siding on a home — the kind of exterior damage homeowners call about'
   : 'Exterior damage on a home — the kind of damage homeowners call about';
 const heroCaptionFallback = isSiding
-  ? 'Photo: damaged siding (hero image shows peeling painted wood siding, captioned as damaged siding, not vinyl)'
-  : 'Photo: exterior damage (hero image shows peeling painted wood siding, captioned as exterior damage, not the service shown)';
+  ? 'Photo: damaged siding'
+  : 'Photo: exterior damage';
 const jsonld = buildGraph({
   origin, url, title: metaTitle, description: metaDescription,
   faqs: service.faqs, services: [{ name: service.name, desc: service.description }],

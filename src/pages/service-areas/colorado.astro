@@ -7,18 +7,17 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import {
   STATES, FIRST_TEN, ALL_CITIES_ALL, citiesByState, topTenByState, builtCitiesByState,
-  displayAllCity, normalizeCounty, countyLabel, populationLabel,
+  displayAllCity, countyLabel, populationLabel, cleanZips,
 } from '../../lib/cities';
 import { buildGraph, shortDesc } from '../../lib/schema';
 import { cityUrl, stateUrl } from '../../lib/urls';
 
 const state = STATES.find((s) => s.code === 'CO')!;
 const stateCities = citiesByState('CO');
-const fmt = (n: number) => `$${n.toFixed(2)}`;
 const popLabel = (c: (typeof ALL_CITIES_ALL)[number]) => populationLabel(c as any);
-// Top 10 with dedicated pages: Michigan uses the existing first-10 wave
-// (Rochester Hills area page built from Rochester data, population NOT AVAILABLE);
-// other states use top 10 by payout, then 2020 population.
+// Featured cities: Michigan uses the existing first-10 wave (the Rochester
+// Hills area page uses the Rochester record, population row omitted); other
+// states are ranked by topTenByState.
 const topTen = state.code === 'MI'
   ? FIRST_TEN.map((e) => ({
       slug: e.slug,
@@ -55,23 +54,22 @@ const jsonld = buildGraph({
   <div class="city-facts">
     <span>Colorado cities: {state.cities}</span>
     <span>ZIP codes: {state.zips}</span>
-    <span>City pages built: {builtCitiesByState(state.code).length} of {state.cities}</span>
   </div>
-  <p class="lede">Vinyl Siding Repair &amp; Partial Replacement — repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. No Google Business Profile; phone-only booking.</p>
+  <p class="lede">Vinyl Siding Repair &amp; Partial Replacement — repair-first work: cracked, warped and loose panels fixed or partially replaced, discontinued and faded profiles matched, and wood rot behind the siding repaired. Call with your ZIP code to connect with an independent local siding provider in Colorado.</p>
 
-  <SectionHeading kicker="Cities with dedicated pages" heading={`Top ${topTen.length} cities in ${state.name} with dedicated pages`} />
+  <SectionHeading kicker="Featured cities" heading={`Top ${topTen.length} cities in ${state.name}`} />
   <div class="area-grid">
     {topTen.map((t) => (
       <article class="card">
         <h3><a href={cityUrl(t.slug)}>{t.display}</a></h3>
-        <p>ZIPs: {t.record.ZipsList.join(', ')} · Population (2020): {t.pop}</p>
+        <p>{cleanZips(t.record.ZipsList).length ? `ZIPs: ${cleanZips(t.record.ZipsList).join(', ')}` : ''}{t.pop ? `${cleanZips(t.record.ZipsList).length ? ' · ' : ''}Population (2020): ${t.pop}` : ''}</p>
         <p><a class="go" href={cityUrl(t.slug)}>Vinyl siding repair in {t.display} →</a></p>
       </article>
     ))}
   </div>
 
-  <SectionHeading kicker="What we do not publish yet" heading="Honest limits for Colorado" />
-  <p class="lede">County is NOT AVAILABLE for Colorado cities in our verified data, so no county groupings are shown here. State housing ages, climate details, HOA rules, and local repair prices are published on each city page below; city-level prices and HOA shares are NOT AVAILABLE and none are invented. The cost figures on this site are published Southeast Michigan contractor figures unless a Colorado figure is shown on the city page; your fixed price comes after inspection.</p>
+  <SectionHeading kicker="Independent local providers" heading="Connect with a local siding provider in Colorado" />
+  <p class="lede">Call with your ZIP code to connect with an independent local siding provider in Colorado. The provider you are connected with can discuss inspection and repair options and set the price for any work you choose.</p>
 
   <SectionHeading kicker="All cities" heading={`All ${state.cities} cities in ${state.name}`} />
   <div class="area-grid">
@@ -80,18 +78,18 @@ const jsonld = buildGraph({
       return (
         <article class="card">
           <h3>{isBuilt ? <a href={cityUrl(c.Slug)}>{displayAllCity(c)}</a> : displayAllCity(c)}</h3>
-          <p>ZIPs: {c.ZipsList.join(', ')}{state.code === 'MI' ? ` · ${countyLabel(normalizeCounty(c.County))}` : ''}</p>
-          <p>{isBuilt
-            ? <a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a>
+          {cleanZips(c.ZipsList).length || (state.code === 'MI' && countyLabel(c.County)) ? <p>{cleanZips(c.ZipsList).length ? `ZIPs: ${cleanZips(c.ZipsList).join(', ')}` : ''}{state.code === 'MI' && countyLabel(c.County) ? `${cleanZips(c.ZipsList).length ? ' · ' : ''}${countyLabel(c.County)}` : ''}</p> : null}
+          {isBuilt
+            ? <p><a class="go" href={cityUrl(c.Slug)}>Vinyl siding repair in {displayAllCity(c)} →</a></p>
             : c.Slug === 'usaf-academy-co'
-              ? 'No dedicated page — the U.S. Air Force Academy is a federal military base with no private homeowner market.'
-              : 'No dedicated page.'}</p>
+              ? <p>The U.S. Air Force Academy is a federal military base with no private homeowner market.</p>
+              : null}
         </article>
       );
     })}
   </div>
 </div></section>
 </main>
-<CtaBand heading={`Vinyl siding repair in ${state.name} — start with a call`} text="Cracked, warped or loose panels, a faded profile nobody matches, or rot behind the siding: call for a repair-first inspection." />
+<CtaBand heading={`Vinyl siding repair in ${state.name} — start with a call`} text="Cracked, warped or loose panels, a faded profile nobody matches, or rot behind the siding: call to connect with an independent local provider for a repair-first inspection." />
 <Footer />
 </BaseLayout>

@@ -21,11 +21,15 @@ export const ALL_CITIES = cities as unknown as CityRecord[];
 
 /** "Washtenaw County" in cities.json -> "Washtenaw", so schema never says "Washtenaw County County". */
 export function normalizeCounty(county: string): string {
-  return county.replace(/\s+County$/i, '').trim();
+  const c = (county || '').trim();
+  if (!c || /^NOT AVAILABLE/i.test(c)) return '';
+  return c.replace(/\s+County$/i, '').trim();
 }
 
+/** '' when the county is missing, so callers omit the row entirely. */
 export function countyLabel(county: string): string {
-  return `${normalizeCounty(county)} County`;
+  const c = normalizeCounty(county);
+  return c ? `${c} County` : '';
 }
 
 export function slugifyCity(name: string): string {
@@ -41,8 +45,13 @@ export function displayCity(name: string): string {
   return name === 'Saint Clair Shores' ? 'St. Clair Shores' : name;
 }
 
+/** Drop blank/placeholder entries so missing ZIPs are omitted, never rendered. */
+export function cleanZips(zips: string[]): string[] {
+  return (zips || []).map((z) => (z || '').trim()).filter((z) => z && !/^NOT AVAILABLE/i.test(z));
+}
+
 export function cityZips(c: CityRecord): string[] {
-  return c.Zips.split(';').map((z) => z.trim()).filter(Boolean);
+  return c.Zips.split(';').map((z) => z.trim()).filter((z) => z && !/^NOT AVAILABLE/i.test(z));
 }
 
 export function cityNeighborhoods(c: CityRecord): string[] {
@@ -51,13 +60,15 @@ export function cityNeighborhoods(c: CityRecord): string[] {
 }
 
 export function cityIssues(c: CityRecord): string[] {
-  return [c.Top_Issue_1, c.Top_Issue_2, c.Top_Issue_3].filter(Boolean);
+  return [c.Top_Issue_1, c.Top_Issue_2, c.Top_Issue_3].filter((i) => i && !/^NOT AVAILABLE/i.test(i.trim()));
 }
 
+/** '' when no population figure exists, so callers omit the row entirely. */
 export function populationLabel(c: CityRecord): string {
   const p = (c.Population_2020 || '').trim();
-  if (!p || /^NOT AVAILABLE/i.test(p)) return 'NOT AVAILABLE';
-  return Number(p).toLocaleString('en-US');
+  if (!p || /^NOT AVAILABLE/i.test(p)) return '';
+  const n = Number(p.replace(/,/g, ''));
+  return Number.isFinite(n) ? n.toLocaleString('en-US') : '';
 }
 
 export function findCityByName(name: string): CityRecord | undefined {
@@ -65,10 +76,10 @@ export function findCityByName(name: string): CityRecord | undefined {
 }
 
 /**
- * First-10 cities (Phase 1 wave). Rochester Hills has NO record in
- * cities.json — only Rochester (Oakland, ZIPs 48306/48307/48309, $141.50,
- * pop 13,031). The Rochester Hills area page is built from those folded
- * ZIPs with population NOT AVAILABLE — never invented.
+ * First-10 cities (Phase 1 wave). Rochester Hills has no record of its own
+ * in cities.json — only Rochester (Oakland, ZIPs 48306/48307/48309). The
+ * Rochester Hills area page uses that record, with the population row
+ * omitted rather than showing Rochester's figure.
  */
 export interface FirstTenCity {
   slug: string;
@@ -87,7 +98,7 @@ function firstTenEntry(display: string, recordName: string, foldedFrom?: string)
     display,
     record,
     foldedFrom,
-    populationOverride: foldedFrom ? 'NOT AVAILABLE' : undefined,
+    populationOverride: foldedFrom ? '' : undefined,
   };
 }
 
@@ -124,7 +135,7 @@ export const SIDING_PILLARS = [
   'remodeling-home-improvements',
 ] as const;
 
-export const COUNTIES = [...new Set(ALL_CITIES.map((c) => normalizeCounty(c.County)))].sort();
+export const COUNTIES = [...new Set(ALL_CITIES.map((c) => normalizeCounty(c.County)).filter(Boolean))].sort();
 
 export function citiesByCounty(county: string): CityRecord[] {
   return ALL_CITIES.filter((c) => normalizeCounty(c.County) === county);
@@ -171,7 +182,7 @@ function popNum(c: AllCityRecord): number {
 }
 /** Top 10 built city pages per state: MI = the existing FIRST_TEN (rich data);
  *  other states = highest payout, then largest 2020 population. Kept for the
- *  "top cities" featured sections and the service pages' "where we work" lists.
+ *  "top cities" featured sections and the service pages' city lists.
  *  USAF Academy (CO) is EXCLUDED by user decision (28 Nov 2026): a federal
  *  military base with no private homeowner market. The filter runs AFTER the
  *  slice, so CO returns 9 built pages and the #11 city is NOT promoted. */

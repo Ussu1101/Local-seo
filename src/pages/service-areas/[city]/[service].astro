@@ -30,7 +30,7 @@ const city = entry.display;
 const pop = entry.populationOverride ?? populationLabel(c);
 const issues = cityIssues(c);
 const title = `${service.name} in ${city}, MI`;
-const description = shortDesc(`${service.name} in ${city}, Michigan (${countyLabel(county)}): ${service.description} ZIPs ${cityZips(c).join(', ')}.`);
+const description = shortDesc(`${service.name} in ${city}, Michigan${countyLabel(county) ? ` (${countyLabel(county)})` : ''}: ${service.description} ZIPs ${cityZips(c).join(', ')}.`);
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL(comboUrl(entry.slug, service.slug), origin).href;
 const otherServices = (servicesFull as any[]).filter(
@@ -60,20 +60,20 @@ const jsonld = buildGraph({
 ]} />
 <main id="main">
 <section class="sec"><div class="wrap">
-  <p class="kicker">{city} · {countyLabel(county)}</p>
+  <p class="kicker">{city}{countyLabel(county) ? ` · ${countyLabel(county)}` : ''}</p>
   <h1>{service.name} in {city}, Michigan</h1>
-  <div class="answer-box"><strong>Direct answer:</strong> Yes — {service.answer} {isSiding ? `In ${city}, the work is done the same repair-first way: inspection first, scope in writing, and a match shown to you before you commit.` : `In ${city}, the work is done the same way: inspection first, scope in writing, and an honest answer before you commit.`}</div>
+  <div class="answer-box"><strong>Direct answer:</strong> Yes — {service.answer} {isSiding ? `In ${city}, an independent local provider can inspect first, explain the scope, and show a panel match before you commit.` : `In ${city}, an independent local provider can inspect first and explain the scope before you commit.`}</div>
   <div class="city-facts">
-    <span>ZIPs: {cityZips(c).join(', ')}</span>
-    <span>{countyLabel(county)}</span>
-    <span>Population (2020): {pop}</span>
+    {cityZips(c).length ? <span>ZIPs: {cityZips(c).join(', ')}</span> : null}
+    {countyLabel(county) ? <span>{countyLabel(county)}</span> : null}
+    {pop ? <span>Population (2020): {pop}</span> : null}
   </div>
   {service.image && (
     <figure class="page-hero-img"><img src={service.image} alt={service.imageAlt} width={service.imageWidth} height={service.imageHeight} loading="lazy" decoding="async" /></figure>
   )}
   <div class="price-note"><strong>Cost:</strong> {service.priceNote}</div>
 
-  <SectionHeading kicker={`Why ${city}`} heading={`What we see most in ${city}`} />
+  <SectionHeading kicker={`Why ${city}`} heading={`Most common siding problems in ${city}`} />
   <ol class="tight">
     {issues.map((i: string) => <li>{i}</li>)}
   </ol>
@@ -104,11 +104,11 @@ const jsonld = buildGraph({
   </div>
   <p><a href={cityUrl(entry.slug)}>{isSiding ? `All siding services in ${city}` : `All services in ${city}`} →</a> · <a href={serviceUrl(service.slug)}>{service.name} in all 110 cities →</a></p>
 
-  <SectionHeading kicker="Get started" heading={`Call to book your inspection in ${city}`} />
-  <p class="lede">Phone is the way to book: call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> and give the problem, and whether there is an HOA or inspection deadline. {isSiding ? 'Your price is fixed after an opened-wall inspection, in writing — never from a photo.' : 'Your price is fixed after inspection, in writing — never from a photo.'}</p>
+  <SectionHeading kicker="Get started" heading={`Connect with a local provider in ${city}`} />
+  <p class="lede">Call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> to connect with an independent local provider. Share the problem, and whether there is an HOA or inspection deadline. The provider you are connected with sets the price after inspection.</p>
   <div class="cta-row"><a class="btn btn-call" href={`tel:${CONTACT.phoneTel}`}>Call {CONTACT.phoneDisplay}</a></div>
 </div></section>
 </main>
-<CtaBand heading={isSiding ? `One cracked panel in ${city} is a small job — this winter, it becomes a wall` : `Not sure what it needs in ${city}? Start with an inspection.`} text={isSiding ? 'Call for a repair-first inspection. If a patch is honestly all you need, that is what we will sell you.' : 'Call to book your inspection. The scope is decided in writing after inspection — never from a photo.'} />
+<CtaBand heading={isSiding ? `One cracked panel in ${city} is a small job — this winter, it becomes a wall` : `Not sure what it needs in ${city}? Start with an inspection.`} text={isSiding ? 'Call to connect with an independent local provider for a repair-first inspection. If a patch is all you need, the provider can quote just the patch.' : 'Call to connect with an independent local provider. The provider sets the scope and price after inspection.'} />
 <Footer />
 </BaseLayout>

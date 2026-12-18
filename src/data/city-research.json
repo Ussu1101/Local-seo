@@ -4,8 +4,8 @@
    "labourRateHr": 31.4,
    "medianYearBuilt": 1944,
    "notes": [
-    "91% pre-1980 — the highest among the researched Pennsylvania cities",
-    "Carpenter labour costs are the second-highest among PA metros"
+    "91% of homes were built before 1980",
+    ""
    ],
    "pre1980Pct": 91
   },
@@ -35,21 +35,21 @@
   "bristow-va": {
    "medianYearBuilt": "2002-2004",
    "notes": [
-    "Median year built reported as a range (2002–2004), not a single year",
+    "",
     "2000s builder-grade vinyl now 20+ years old; HOA-heavy"
    ]
   },
   "broadview-heights-oh": {
    "medianYearBuilt": 1984,
    "notes": [
-    "Newest housing stock among the researched Ohio cities",
-    "83.4% owner-occupied — the highest among the researched Ohio cities"
+    "",
+    "83.4% owner-occupied"
    ]
   },
   "calhan-co": {
    "notes": [
     "Elevation 6,535 ft — highest non-mountain incorporated town in the US",
-    "Median year built NOT AVAILABLE",
+    "",
     "El Paso County Fair site; Paint Mines Interpretive Park nearby"
    ]
   },
@@ -63,8 +63,8 @@
   },
   "catharpin-va": {
    "notes": [
-    "Median year built varies by geography (1976–2005) — no single median published",
-    "ZIP 20143: 20% pre-1950 — highest pre-1950 share in the set"
+    "Median year built varies by area (1976–2005)",
+    "ZIP 20143: 20% of homes were built before 1950"
    ]
   },
   "clarksburg-md": {
@@ -73,7 +73,7 @@
   "daytona-beach-fl": {
    "medianYearBuilt": 1981,
    "notes": [
-    "Highest pre-1980 share; building peaked in the 1980s (22%)",
+    "Building peaked in the 1980s (22%)",
     "Only ≈4 freezing days/yr"
    ],
    "pre1980Pct": 47
@@ -81,7 +81,7 @@
   "deltona-fl": {
    "medianYearBuilt": 1988,
    "notes": [
-    "Only inland city of the 10 — no salt-air angle; on Lake Monroe, ≈30 miles from coast",
+    "Inland city on Lake Monroe, ≈30 miles from coast; no salt-air exposure",
     "1962 Mackle-brothers planned community (Deltona Lakes)"
    ]
   },
@@ -89,7 +89,7 @@
    "medianYearBuilt": 1983,
    "notes": [
     "53% built 1970–89; median home value is the lowest of Prince William's 16 communities",
-    "Oldest incorporated town in the set, founded ≈1690"
+    "Incorporated town founded ≈1690"
    ]
   },
   "euclid-oh": {
@@ -103,14 +103,14 @@
    "notes": [
     "Elevation 5,810 ft",
     "Newest large stock; 19% built 2010+",
-    "Hail + UV story, not age"
+    "Hail and UV exposure are the main siding concerns"
    ],
    "pre1980Pct": 27
   },
   "freeport-tx": {
    "medianYearBuilt": 1969,
    "notes": [
-    "Oldest stock in TX set; 5,078 units, 23.6% vacant",
+    "5,078 housing units, 23.6% vacant",
     "Most coastal: 46 cyclones within 50 mi since 1851; TWIA first-tier county"
    ],
    "pre1980Pct": 69
@@ -118,7 +118,7 @@
   "friendswood-tx": {
    "medianYearBuilt": 1991,
    "notes": [
-    "Highest median home value in the TX set",
+    "",
     "Mold conditions ≈300 days/yr; 1990s stock at replacement age"
    ],
    "pre1980Pct": 30
@@ -126,8 +126,8 @@
   "gainesville-va": {
    "medianYearBuilt": 2007,
    "notes": [
-    "Newest housing in the set; 39% built 2010+, median home value the highest of Prince William's 16 communities",
-    "Repair story: 1990s–2000s builder-grade vinyl warping and colour-match, not age"
+    "39% built 2010+; median home value is the highest of Prince William's 16 communities",
+    "1990s–2000s builder-grade vinyl warping and colour-match"
    ],
    "pre1980Pct": 4
   },
@@ -144,7 +144,7 @@
    "hailDays": 27,
    "medianYearBuilt": 1990,
    "notes": [
-    "27 hail days since 2006 — lowest of the 7 cities with data",
+    "27 hail days since 2006",
     "Mostly 1990s vinyl, now 30+ years old"
    ],
    "pre1980Pct": 15
@@ -164,7 +164,7 @@
    "medianYearBuilt": 1947,
    "notes": [
     "43% rowhouses/twins/townhouses",
-    "19 hail days — highest found among the 10; Susquehanna river-flooding exposure"
+    "19 hail days; Susquehanna river-flooding exposure"
    ],
    "pre1940Pct": 43,
    "pre1960Pct": 67,
@@ -172,7 +172,7 @@
   },
   "haymarket-va": {
    "medianYearBuilt": 2006,
-   "medianYearBuiltNote": "ZIP 20169 figure — town-level median NOT AVAILABLE",
+   "medianYearBuiltNote": "",
    "notes": [
     "Hail hotspot: 4 of the county's 17 hail days since 2010 nearest Haymarket, highest in county"
    ],
@@ -200,14 +200,14 @@
    "medianYearBuilt": 1983,
    "notes": [
     "≈8 mi north of the Gulf",
-    "1980s stock reaching replacement age; Beryl/coastal wind angle"
+    "1980s stock reaching replacement age; Beryl and coastal wind exposure"
    ]
   },
   "lakewood-oh": {
    "medianYearBuilt": "1939 or earlier",
    "notes": [
-    "59.6% pre-1940 — oldest of the 10",
-    "Siding permit required (city stated, March 2025)"
+    "59.6% of homes were built before 1940",
+    "Siding permit required"
    ],
    "pre1940Pct": 59.6
   },
@@ -215,8 +215,8 @@
    "labourRateHr": 27.88,
    "medianYearBuilt": 1938,
    "notes": [
-    "Per-ZIP medians: 17603: 1959, 17602: 1964, 17601: 1980",
-    "Carpenter labour costs are the lowest of the five PA metros listed (BLS May 2025)",
+    "Median year built by ZIP: 17603: 1959, 17602: 1964, 17601: 1980",
+    "",
     "SE PA heat: 25 days ≥90°F/summer"
    ],
    "pre1940Pct": 54,
@@ -250,14 +250,14 @@
   "maple-heights-oh": {
    "medianYearBuilt": 1955,
    "notes": [
-    "Median home value is the lowest of the 10",
+    "",
     "9,933 housing units, 62.7% owner-occupied"
    ]
   },
   "melbourne-fl": {
    "medianYearBuilt": 1985,
    "notes": [
-    "Official Brevard climate station (Melbourne WFO)"
+    ""
    ],
    "pre1980Pct": 39
   },
@@ -273,14 +273,14 @@
   "neptune-beach-fl": {
    "medianYearBuilt": 1973,
    "notes": [
-    "Oldest stock of the 10",
-    "69% detached (highest of beach trio); smallest city (pop. 7,210)"
+    "",
+    "69% detached; population 7,210"
    ]
   },
   "nokesville-va": {
    "medianYearBuilt": 1971,
    "notes": [
-    "Oldest median year built in the set; rural outlier, low-density",
+    "Rural, low-density area",
     "Many homes predate modern housewrap"
    ]
   },
@@ -288,7 +288,7 @@
    "medianYearBuilt": 1966,
    "notes": [
     "59.7% built 1940–1969",
-    "Siding permit required (city stated)"
+    "Siding permit required"
    ],
    "pre1940Pct": 5.0
   },
@@ -296,7 +296,7 @@
    "medianYearBuilt": 1983,
    "notes": [
     "71.7% owner-occupied",
-    "Siding permit: city doesn't say — ask the building department"
+    "Check with the building department whether a siding permit is required"
    ],
    "pre1940Pct": 3.0
   },
@@ -318,7 +318,7 @@
   "palm-bay-fl": {
    "medianYearBuilt": 1993,
    "notes": [
-    "Newest stock of the 10; largest city (119,751); fastest-growing +23.7% 2020–2025",
+    "Population 119,751; growth +23.7% 2020–2025",
     "Mostly one-story concrete-block-and-stucco on slab"
    ],
    "pre1980Pct": 13
@@ -335,9 +335,9 @@
   },
   "peyton-co": {
    "medianYearBuilt": 2005,
-   "medianYearBuiltNote": "ZIP 80831 figure — place-level median NOT AVAILABLE",
+   "medianYearBuiltNote": "",
    "notes": [
-    "Newest stock of the 9 cities; exurban large-lot growth area east of Colorado Springs"
+    "Exurban large-lot growth area east of Colorado Springs"
    ]
   },
   "platteville-co": {
@@ -360,14 +360,14 @@
   },
   "quantico-va": {
    "notes": [
-    "Town mostly inside Marine Corps Base Quantico; most housing is on-base military housing — not private vinyl-siding customers"
+    "Town mostly inside Marine Corps Base Quantico; most housing is on-base military housing"
    ]
   },
   "reading-pa": {
    "medianYearBuilt": "1939 or earlier",
    "notes": [
-    "Only city of the 10 with a city-level HOA fee estimate",
-    "Berks-Schuylkill region: freeze-thaw movement at joints matters (SidingShield)",
+    "",
+    "Berks-Schuylkill region: freeze-thaw movement at joints matters",
     "≈36,032 housing units; 2% built 2010+"
    ],
    "pre1960Pct": 75,
@@ -386,7 +386,7 @@
    "medianYearBuilt": 1962,
    "notes": [
     "53.6% built 1940–1969",
-    "Siding permit: city doesn't say — ask the building department"
+    "Check with the building department whether a siding permit is required"
    ],
    "pre1940Pct": 17.1
   },
@@ -394,7 +394,7 @@
    "medianYearBuilt": 1997,
    "notes": [
     "Building peaked in the 2010s (28%)",
-    "Fort Bend inland; least coastal exposure of the 9 (with Sugar Land)"
+    "Inland Fort Bend location"
    ],
    "pre1980Pct": 28
   },
@@ -409,7 +409,7 @@
    "hailDays": 39,
    "medianYearBuilt": 1964,
    "notes": [
-    "39 hail days since 2006, joint-highest",
+    "39 hail days since 2006",
     "1950s–70s split-levels: level-transition flashing failures, original aluminium siding, possible lead paint pre-1978 (EPA RRP)"
    ],
    "pre1980Pct": 69
@@ -426,23 +426,23 @@
    "labourRateHr": 29.32,
    "medianYearBuilt": 1971,
    "notes": [
-    "Newest housing stock among the researched Pennsylvania cities by a wide margin; 74% renter households",
+    "74% renter households",
     "Freeze-thaw 87 days/yr",
-    "Median home value is the highest among the researched Pennsylvania cities"
+    ""
    ]
   },
   "strongsville-oh": {
    "medianYearBuilt": 1980,
    "notes": [
     "82.0% owner-occupied, 80.5% single-family detached",
-    "Siding permit: city doesn't say — ask the building department"
+    "Check with the building department whether a siding permit is required"
    ],
    "pre1940Pct": 3.4
   },
   "sugar-land-tx": {
    "medianYearBuilt": 1994,
    "notes": [
-    "HOA standout: 13 master-planned communities, 200+ subdivisions",
+    "13 master-planned communities, 200+ subdivisions",
     "Inland Fort Bend — NOT a TWIA first-tier county"
    ],
    "pre1980Pct": 13
@@ -453,7 +453,7 @@
   },
   "titusville-fl": {
    "notes": [
-    "Median year built NOT AVAILABLE",
+    "",
     "Indian River lagoon frontage, not direct oceanfront"
    ],
    "pre1980Pct": 45.5
@@ -468,7 +468,7 @@
   "wernersville-pa": {
    "medianYearBuilt": 1974,
    "notes": [
-    "ZIP 19565 median 1981 — use the borough figure (1974), not the ZIP figure",
+    "",
     "1,246 housing units; 70% owner-occupied; 50% detached"
    ],
    "pre1980Pct": 61
@@ -477,7 +477,7 @@
    "medianYearBuilt": 1983,
    "notes": [
     "73.1% owner-occupied",
-    "Siding permit required (city stated)"
+    "Siding permit required"
    ],
    "pre1940Pct": 3.7
   },
@@ -503,15 +503,15 @@
   },
   "yoder-co": {
    "medianYearBuilt": 1995,
-   "medianYearBuiltNote": "ZIP 80864 figure — place-level median NOT AVAILABLE",
+   "medianYearBuiltNote": "",
    "notes": []
   },
   "york-pa": {
    "labourRateHr": 32.44,
    "medianYearBuilt": 1941,
    "notes": [
-    "Per-ZIP medians: 17404: 1964, 17401: 1938",
-    "Carpenter labour costs are the highest of all PA metros listed (BLS May 2025)"
+    "Median year built by ZIP: 17404: 1964, 17401: 1938",
+    ""
    ],
    "pre1940Pct": 49,
    "pre1980Pct": 86
@@ -521,8 +521,8 @@
   "CO": {
    "climate": "The Front Range is Hail Alley: 7–9 hail days/yr, 4,491 Colorado hail reports 2016–2025. Freeze-thaw is 136/yr in Colorado Springs and 134/yr in Denver. UV is ≈25% stronger than at sea level at 5,280 ft; daily temperature swings run 40–50°F.",
    "hoa": "≈60% of Colorado's population lives in an HOA; 8,615 active HOAs, 1,084,321 units.",
-   "prices": "No per-panel repair price is published for Colorado; repair cost is fixed after inspection.",
-   "pricesShort": "No per-panel repair price is published for Colorado; repair cost is fixed after inspection.",
+   "prices": "The local provider you are connected with confirms the scope and price after inspection.",
+   "pricesShort": "The local provider you are connected with confirms the scope and price after inspection.",
    "problems": [
     "Hail impact",
     "High-altitude UV fading and brittleness",
@@ -533,8 +533,8 @@
    "caveat": "Vinyl is a minority cladding in Florida — block-and-stucco dominates.",
    "climate": "Freeze-thaw is not a factor in Florida (central FL <2 freeze days/yr, Daytona Beach ≈4). Florida leads the US in hurricane landfalls — 120 (1851–2020), 128–129 through 2025. Average rain 53.7 in/yr; salt air corrodes fasteners and flashing near the coast.",
    "hoa": "≈45% of Florida homes are in HOAs (≈3.9M — the highest share of any state); 70–80% of new for-sale homes are in deed-restricted communities.",
-   "prices": "No per-panel repair price is published for Florida; repair cost is fixed after inspection.",
-   "pricesShort": "No per-panel repair price is published for Florida; repair cost is fixed after inspection.",
+   "prices": "The local provider you are connected with confirms the scope and price after inspection.",
+   "pricesShort": "The local provider you are connected with confirms the scope and price after inspection.",
    "problems": [
     "Heat and UV — warping, fading, chalking, brittleness",
     "Humidity and mold, plus moisture behind panels rotting sheathing",
@@ -542,10 +542,10 @@
    ]
   },
   "MD": {
-   "climate": "Freeze-thaw is ≈83 days/yr at Baltimore Washington Intl Airport; no Montgomery County-specific count exists. Montgomery County has had 44 hail days since 2006, largest 2.75 in (baseball) on 2 May 2016 in Rockville; 759 damaging-wind reports on 215 days.",
+   "climate": "Freeze-thaw is ≈83 days/yr at Baltimore Washington Intl Airport. Montgomery County has had 44 hail days since 2006, largest 2.75 in (baseball) on 2 May 2016 in Rockville; 759 damaging-wind reports on 215 days.",
    "hoa": "About 7,300 associations cover ≈418,000 homes. Covenants in Bethesda and Potomac planned communities commonly require fiber cement or cedar and prohibit vinyl — non-compliant installs have been ordered removed. Montgomery Village has 69 subdivision HOAs under its Foundation.",
-   "prices": "No per-panel price is published for Montgomery County, and no sheathing price is published; repair cost is fixed after inspection.",
-   "pricesShort": "No per-panel price is published for Montgomery County; repair cost is fixed after inspection.",
+   "prices": "The local provider you are connected with confirms the scope and price after inspection.",
+   "pricesShort": "The local provider you are connected with confirms the scope and price after inspection.",
    "problems": [
     "Humidity causing mold and mildew on shaded siding",
     "Freeze-thaw expansion and contraction cracking and buckling — vinyl turns brittle in cold",
@@ -556,8 +556,8 @@
   "OH": {
    "climate": "Freeze-thaw is 73.6 days/yr at Cleveland Hopkins (March peak 16.3 days). Snow 63.8 in/yr, precipitation 41.03 in/yr, July high 83.7°F. Storms 2016–2025 in Cuyahoga County: 199 thunderstorm-wind reports, 48 hail reports (max 2 in stone).",
    "hoa": "About 1.66M Ohioans live in HOAs — 690,000 homes, 9,000+ associations; 13.8% of the population and 20.9% of homeowners are in HOAs, governed by the Ohio Planned Community Act.",
-   "prices": "No per-panel repair price is published for Cleveland; repair cost is fixed after inspection.",
-   "pricesShort": "No per-panel repair price is published for Cleveland; repair cost is fixed after inspection.",
+   "prices": "The local provider you are connected with confirms the scope and price after inspection.",
+   "pricesShort": "The local provider you are connected with confirms the scope and price after inspection.",
    "problems": [
     "Freeze-thaw cracking and thermal-movement buckling (a 12 ft 6 in panel moves ≈½ in)",
     "Wind and hail impact, worse in cold when vinyl turns brittle",
@@ -567,8 +567,8 @@
   "PA": {
    "climate": "Pennsylvania freeze-thaw runs 50–131 days/yr across 160 stations (state median ≈102). Annual precipitation is ≈41 in/yr; hail ≈160 reports/yr since 2000, with ≈19 severe-hail days/yr.",
    "hoa": "About 7,200 community associations cover ≈562,000 homes; 13.2% of Pennsylvania owner households pay a fee.",
-   "prices": "No per-panel repair price is published for these cities; repair cost is fixed after inspection.",
-   "pricesShort": "No per-panel price is published for these cities themselves; repair cost is fixed after inspection.",
+   "prices": "The local provider you are connected with confirms the scope and price after inspection.",
+   "pricesShort": "The local provider you are connected with confirms the scope and price after inspection.",
    "problems": [
     "Moisture intrusion rotting sheathing behind panels",
     "Freeze-thaw and cold-impact cracking",
@@ -576,10 +576,10 @@
    ]
   },
   "TX": {
-   "climate": "Humid subtropical: ≈75% relative humidity year-round, summer highs 94–95°F, UV index 10–11 (Extreme), ≈52 in rain/yr. Hail: 305 Houston-metro events 2015–Aug 2026, 64 golf-ball+. Hurricanes Beryl (2024), Harvey (2017) and Ike (2008) hit this corridor. Brazoria and Galveston are TWIA first-tier coastal counties; Fort Bend is not. No freeze-thaw count is published for Texas.",
+   "climate": "Humid subtropical: ≈75% relative humidity year-round, summer highs 94–95°F, UV index 10–11 (Extreme), ≈52 in rain/yr. Hail: 305 Houston-metro events 2015–Aug 2026, 64 golf-ball+. Hurricanes Beryl (2024), Harvey (2017) and Ike (2008) hit this corridor. Brazoria and Galveston are TWIA first-tier coastal counties; Fort Bend is not.",
    "hoa": "≈20% of Texas homes are in HOAs statewide. Sugar Land is the standout: 13 master-planned communities, 200+ subdivisions, and very few parts not covered by an HOA. Pearland also has named master-planned communities, including Shadow Creek Ranch.",
-   "prices": "No per-panel repair price is published for Texas; repair cost is fixed after inspection.",
-   "pricesShort": "No per-panel repair price is published for Texas; repair cost is fixed after inspection.",
+   "prices": "The local provider you are connected with confirms the scope and price after inspection.",
+   "pricesShort": "The local provider you are connected with confirms the scope and price after inspection.",
    "problems": [
     "Heat and UV warping, fading and melting — vinyl softens above 160°F, and Low-E window reflections can exceed 220°F",
     "Hurricane wind and wind-driven rain",
@@ -589,10 +589,10 @@
   "VA": {
    "climate": "Humid subtropical; Norfolk average relative humidity 69.1%. Freeze-thaw is 38 days/yr at Norfolk Intl and 53 at Reagan National; Woodbridge local estimate 30–50/winter. Hail ≈1.0 day/yr in Prince William County, largest stone 2.25 in (2016).",
    "hoa": "60% of houses sold in Prince William County had an HOA; ≈9,300 associations statewide.",
-   "prices": "No per-panel repair price is published for these cities; repair cost is fixed after inspection. Virginia requires a DPOR licence for larger jobs.",
-   "pricesShort": "No per-panel repair price is published for these cities; repair cost is fixed after inspection.",
+   "prices": "The local provider you are connected with confirms the scope and price after inspection. Virginia requires a DPOR licence for larger jobs.",
+   "pricesShort": "The local provider you are connected with confirms the scope and price after inspection.",
    "problems": [
-    "Heat warping and buckling of 1990s–2000s builder-grade vinyl (named for Woodbridge and Manassas)",
+    "Heat warping and buckling of 1990s–2000s builder-grade vinyl",
     "Trapped moisture leading to mould and rot in humid summers",
     "Freeze-thaw cracking, plus infrequent hail"
    ]

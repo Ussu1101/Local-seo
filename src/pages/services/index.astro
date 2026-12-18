@@ -31,10 +31,10 @@ const groups = [...new Set((servicesFull as any[]).map((s) => s.category))].map(
 <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Services' }]} />
 <main id="main">
 <section class="sec"><div class="wrap">
-  <p class="kicker">Our services</p>
+  <p class="kicker">Services</p>
   <h1>Vinyl Siding Repair Services — 1,161 Cities, 9 States</h1>
-  <p class="lede">Repair-first siding work is what this company is built on — cracked, warped and loose panels, partial replacement, panel matching and wood rot restoration. Every service below is done by the same crew, the same inspection-first method, and the same honest scope: priced after inspection, never from a photo. Repair and partial replacement are the core — and the same crew also handles replacement windows and doors, roofing, seamless gutters, and remodeling.</p>
-  <p class="lede">We work in <strong>1,161 cities across 9 states</strong> — Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19), Texas (9) and Oklahoma (6) — with dedicated city pages for the top 10 cities in each state. Michigan is where our research is deepest; the other states are served the same way, with the same inspection-first method. <a href="/service-areas/">See all service areas →</a></p>
+  <p class="lede">Repair-first siding work is the focus here — cracked, warped and loose panels, partial replacement, panel matching and wood rot restoration. Each service below is carried out by an independent local siding provider, starting with an inspection: the provider confirms the scope and price after inspecting the wall, not from a photo alone. Repair and partial replacement are the core — and local providers also cover replacement windows and doors, roofing, seamless gutters, and remodeling.</p>
+  <p class="lede">Coverage listed here runs across <strong>1,161 cities in 9 states</strong> — Pennsylvania (373), Maryland (269), Virginia (259), Ohio (80), Michigan (110), Florida (36), Colorado (19), Texas (9) and Oklahoma (6) — with dedicated city pages for the top 10 cities in each state. Callers are connected with independent local siding providers; this site is not the siding company itself. <a href="/service-areas/">See all service areas →</a></p>
   <div class="answer-box"><strong>Direct answer:</strong> Yes — most damaged siding can be repaired without re-siding the whole house, and most trim problems are local too. Every service below starts with an inspection that decides the scope in writing: repair, replace, or nothing yet.</div>
   {groups.map((g) => (
     <>
@@ -46,9 +46,9 @@ const groups = [...new Set((servicesFull as any[]).map((s) => s.category))].map(
       </div>
     </>
   ))}
-  <div class="price-note"><strong>Cost:</strong> What a job costs depends on the scope — how many panels are damaged, the panel match, and the condition of the wall behind the siding. All {servicesFull.length} services below are priced after inspection, in writing — never from a photo.</div>
+  <div class="price-note"><strong>Cost:</strong> What a job costs depends on the scope — how many panels are damaged, the panel match, and the condition of the wall behind the siding. For all {servicesFull.length} services below, the local provider confirms the scope and price after inspection — not from a photo alone.</div>
 </div></section>
 </main>
-<CtaBand heading="Not sure which service you need?" text="Describe the problem — cracked panels, a leak, rotted trim — and we will tell you honestly which service fits, after inspection." />
+<CtaBand heading="Not sure which service you need?" text="Describe the problem — cracked panels, a leak, rotted trim — when you call. The independent local provider you are connected with inspects the wall and confirms which service fits, along with the scope and price." />
 <Footer />
 </BaseLayout>

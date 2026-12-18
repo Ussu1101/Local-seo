@@ -7,26 +7,26 @@ import SectionHeading from '../components/SectionHeading.astro';
 import { CONTACT } from '../data/site';
 import { buildGraph } from '../lib/schema';
 
-const title = 'Contact Us — Vinyl Siding Repair & Partial Replacement';
-const description = 'Contact Vinyl Siding Repair by phone: (888) 555-0147, Mon–Sat. No online form — phone is the only way to book a repair-first inspection.';
+const title = 'Contact — Vinyl Siding Repair & Partial Replacement';
+const description = 'Contact Vinyl Siding Repair by phone: (888) 555-0147, Mon–Sat. No online form — phone is the only way to be connected with an independent local siding provider.';
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
 const url = new URL('/contact/', origin).href;
 const jsonld = buildGraph({
   origin, url, title, description,
-  breadcrumbs: [{ name: 'Contact Us' }],
+  breadcrumbs: [{ name: 'Contact' }],
   includeFaq: false, includeHowTo: false,
 });
 ---
 <BaseLayout title={title} description={description} jsonld={jsonld}>
 <Header />
-<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Contact Us' }]} />
+<Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Contact' }]} />
 <main id="main">
 <section class="sec"><div class="wrap">
-  <p class="kicker">Contact us</p>
-  <h1>Call Us — That Is How You Reach Us</h1>
-  <div class="answer-box"><strong>Direct answer:</strong> Phone is the only way to contact us. There is no online form, no email address and no account on this site. Call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> to be connected with an independent local siding provider who can book a repair-first inspection at your home.</div>
+  <p class="kicker">Contact</p>
+  <h1>Call to Connect With a Local Provider</h1>
+  <div class="answer-box"><strong>Direct answer:</strong> Phone is the only contact method on this site. There is no online form, no email address and no account on this site. Call <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> to be connected with an independent local siding provider who can book a repair-first inspection at your home.</div>
 
-  <p class="lede">Call <a href={`tel:${CONTACT.phoneTel}`}><strong>{CONTACT.phoneDisplay}</strong></a> — Mon–Sat. Your price is fixed after an opened-wall inspection, in writing — never from a photo.</p>
+  <p class="lede">Call <a href={`tel:${CONTACT.phoneTel}`}><strong>{CONTACT.phoneDisplay}</strong></a> — Mon–Sat. The local provider confirms the scope and price after inspecting the wall — not from a photo alone.</p>
 
   <SectionHeading kicker="Coverage" heading="Hours & coverage" />
   <ul class="tight">
@@ -40,12 +40,12 @@ const jsonld = buildGraph({
     <li><strong>Your city and ZIP code</strong> — so coverage in your area can be confirmed and a local provider who covers it can be identified.</li>
     <li><strong>The problem</strong> — cracked, warped or loose panels, a faded or discontinued profile, rot behind the siding, or a HOA / inspection letter.</li>
     <li><strong>How many panels, and where</strong> — one panel, one wall, or the whole elevation; ground floor or second story.</li>
-    <li><strong>Photos, if you have them</strong> — a photo of the damage helps the provider understand the job, but it is never the quote: your price is fixed after inspection, in writing.</li>
+    <li><strong>Photos, if you have them</strong> — a photo of the damage helps the provider understand the job, but it is not the quote by itself: the provider confirms the scope and price after inspection.</li>
     <li><strong>Any deadline</strong> — a HOA cure date, a sale closing, or an inspection contingency, so the job can be prioritised honestly.</li>
   </ul>
 
   <SectionHeading kicker="What happens next" heading="What happens after you call" />
-  <p>Your call connects you with an independent local siding provider. The provider takes the details above, books an inspection at your home, and inspects the wall — panels, profile, sheathing, house wrap and flashing — before fixing anything. If a patch is honestly all you need, that is what a repair-first provider will quote you for. There is no online form to fill in and nothing to submit on this site.</p>
+  <p>Your call connects you with an independent local siding provider. The provider takes the details above, books an inspection at your home, and inspects the wall — panels, profile, sheathing, house wrap and flashing — before fixing anything. If a patch is all you need, the provider can confirm that scope and price after inspection. There is no online form to fill in and nothing to submit on this site.</p>
 </div></section>
 </main>
 <Footer />
