@@ -12,8 +12,8 @@ export const SITE = {
 };
 
 export const CONTACT = {
-  phoneDisplay: '(888) 555-0147',
-  phoneTel: '+18885550147',
+  phoneDisplay: '(321) 447-2328',
+  phoneTel: '+13214472328',
   address: '',
   street: '',
   city: '',
