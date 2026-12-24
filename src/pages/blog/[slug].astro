@@ -61,7 +61,7 @@ const jsonld = buildGraph({
   {post.sections.map((sec: any) => (
     <>
       <SectionHeading kicker={sec.kicker} heading={sec.heading} />
-      {sec.body.split(/\n\s*\n/).map((para: string) => <p>{para}</p>)}
+      {sec.body.split(/\n\s*\n/).map((para: string) => <p>{para.split(/(\[[^\]]+\]\([^)]+\))/g).map((part: string) => { const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/); return m ? <a href={m[2]}>{m[1]}</a> : part; })}</p>)}
     </>
   ))}
 
